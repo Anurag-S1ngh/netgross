@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Suryodaya Software Solutions Private Limited",
+    "tan": "PNES45678L",
+    "pan": "AABCS9012F"
+  },
+  "payment": {
+    "date": "2026-06-17",
+    "amount_paise": 49680000,
+    "mode": "NEFT",
+    "reference": "KKBKN52026061700456789"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1043",
+      "invoice_no": "INV-2026-1043",
+      "gross_paise": 14750000,
+      "tds_paise": 1250000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 13500000,
+      "other_deductions": [],
+      "quote": "| INV-2026-1043 | 02-Jun-2026 | 1,25,000.00 | 22,500.00 | 1,47,500.00 | 12,500.00 | 1,35,000.00 |"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1044",
+      "invoice_no": "INV-2026-1044",
+      "gross_paise": 28320000,
+      "tds_paise": 2400000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 25920000,
+      "other_deductions": [],
+      "quote": "| INV-2026-1044 | 05-Jun-2026 | 2,40,000.00 | 43,200.00 | 2,83,200.00 | 24,000.00 | 2,59,200.00 |"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1045",
+      "invoice_no": "INV-2026-1045",
+      "gross_paise": 11210000,
+      "tds_paise": 950000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 10260000,
+      "other_deductions": [],
+      "quote": "| INV-2026-1045 | 09-Jun-2026 | 95,000.00 | 17,100.00 | 1,12,100.00 | 9,500.00 | 1,02,600.00 |"
+    }
+  ],
+  "stated_total_paise": null,
+  "instructions_found": []
+}

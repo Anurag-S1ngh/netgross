@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Suryodaya Software Solutions Private Limited",
+    "tan": "PNES45678L",
+    "pan": "AABCS9012F"
+  },
+  "payment": {
+    "date": "2026-06-17",
+    "amount_paise": 49680000,
+    "mode": "NEFT",
+    "reference": "KKBKN52026061700456789"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1043",
+      "invoice_no": "INV-2026-1043",
+      "gross_paise": 14750000,
+      "tds_paise": 1250000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 13500000,
+      "other_deductions": [],
+      "quote": "Kesar Analytics Pvt Ltd"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1044",
+      "invoice_no": "INV-2026-1044",
+      "gross_paise": 28320000,
+      "tds_paise": 2400000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 25920000,
+      "other_deductions": [],
+      "quote": "Kesar Analytics Pvt Ltd"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1045",
+      "invoice_no": "INV-2026-1045",
+      "gross_paise": 11210000,
+      "tds_paise": 950000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 10260000,
+      "other_deductions": [],
+      "quote": "Kesar Analytics Pvt Ltd"
+    }
+  ],
+  "stated_total_paise": 49680000,
+  "instructions_found": []
+}

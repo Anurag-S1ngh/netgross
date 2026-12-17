@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "NovaCare Health Technologies Private Limited",
+    "tan": "BLRB55443D",
+    "pan": "AABCN2233M"
+  },
+  "payment": {
+    "date": "2026-06-23",
+    "amount_paise": 30621000,
+    "mode": "cheque",
+    "reference": "445612"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1090",
+      "invoice_no": "INV-2026-1090",
+      "gross_paise": 14750000,
+      "tds_paise": 1475000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "gross",
+      "code_or_section_as_written": "1027",
+      "net_paise": 13275000,
+      "other_deductions": [],
+      "quote": "Taxable value: ₹1,25,000.00\nGST @18%: ₹22,500.00\nInvoice total (including GST): ₹1,47,500.00\nTDS under code 1027 @10% (on invoice total): ₹14,750.00\nNet payable: ₹1,32,750.00"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1091",
+      "invoice_no": "INV-2026-1091",
+      "gross_paise": 17700000,
+      "tds_paise": 354000,
+      "tds_rate_bps": 200,
+      "tds_basis": "gross",
+      "code_or_section_as_written": "1026",
+      "net_paise": 17346000,
+      "other_deductions": [],
+      "quote": "Taxable value: ₹1,50,000.00\nGST @18%: ₹27,000.00\nInvoice total (including GST): ₹1,77,000.00\nTDS under code 1026 @2% (on invoice total): ₹3,540.00\nNet payable: ₹1,73,460.00"
+    }
+  ],
+  "stated_total_paise": 30621000,
+  "instructions_found": []
+}

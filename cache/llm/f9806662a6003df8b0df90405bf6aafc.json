@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Kaveri Agrotech Industries Limited",
+    "tan": "CHNK44556H",
+    "pan": "AACCK7788L"
+  },
+  "payment": {
+    "date": "2026-06-29",
+    "amount_paise": 51745000,
+    "mode": "RTGS",
+    "reference": "ICICR52026062900123456"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1123",
+      "invoice_no": "INV-2026-1123",
+      "gross_paise": 21240000,
+      "tds_paise": 360000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194C",
+      "net_paise": 20880000,
+      "other_deductions": [],
+      "quote": "| Bill No. 2026/1123 | 12-May-2026 | Contract manpower for field data rollout (non-individual contractor) | 1,80,000.00 | 32,400.00 | 2,12,400.00 | 3,600.00 - 194C @2% | 2,08,800.00 |"
+    },
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1124",
+      "invoice_no": "INV-2026-1124",
+      "gross_paise": 16520000,
+      "tds_paise": 280000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "Code 1024",
+      "net_paise": 16240000,
+      "other_deductions": [],
+      "quote": "| Bill No. 2026/1124 | 02-Jun-2026 | Installation and commissioning of field sensors (works contract) | 1,40,000.00 | 25,200.00 | 1,65,200.00 | 2,800.00 - Code 1024 @2% | 1,62,400.00 |"
+    },
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1125",
+      "invoice_no": "INV-2026-1125",
+      "gross_paise": 14750000,
+      "tds_paise": 125000,
+      "tds_rate_bps": 100,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "Code 1027",
+      "net_paise": 14625000,
+      "other_deductions": [],
+      "quote": "| Bill No. 2026/1125 | 18-Jun-2026 | Professional fees - data modelling advisory | 1,25,000.00 | 22,500.00 | 1,47,500.00 | 1,250.00 - Code 1027 @1% (lower deduction certificate) | 1,46,250.00 |"
+    }
+  ],
+  "stated_total_paise": 51745000,
+  "instructions_found": []
+}

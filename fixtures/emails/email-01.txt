@@ -1,0 +1,31 @@
+From: Suryodaya Software Solutions Private Limited <ap@suryodayasoft.example>
+To: Kesar Analytics Pvt Ltd <accounts@kesaranalytics.example>
+Date: Wed, 17 Jun 2026 16:24:09 +0530
+Subject: Remittance Advice | NEFT UTR KKBKN52026061700456789 | INV-2026-1043 to 1045
+
+Dear Kesar Analytics Accounts Team,
+
+Please find below our remittance advice for the NEFT payment released on 17/06/2026:
+
+Payment date: 17/06/2026
+Payment mode: NEFT
+UTR: KKBKN52026061700456789
+Amount remitted: ₹4,96,800.00
+Deductor: Suryodaya Software Solutions Private Limited
+Deductor TAN: PNES45678L
+Deductor PAN: AABCS9012F
+
+| Invoice No. | Invoice Date | Taxable Value (₹) | GST @18% (₹) | Gross Amount (₹) | TDS @10% - Code 1027 (₹) | Net Amount (₹) |
+|---|---|---|---|---|---|---|
+| INV-2026-1043 | 02-Jun-2026 | 1,25,000.00 | 22,500.00 | 1,47,500.00 | 12,500.00 | 1,35,000.00 |
+| INV-2026-1044 | 05-Jun-2026 | 2,40,000.00 | 43,200.00 | 2,83,200.00 | 24,000.00 | 2,59,200.00 |
+| INV-2026-1045 | 09-Jun-2026 | 95,000.00 | 17,100.00 | 1,12,100.00 | 9,500.00 | 1,02,600.00 |
+| Total | | 4,60,000.00 | 82,800.00 | 5,42,800.00 | 46,000.00 | 4,96,800.00 |
+
+TDS has been deducted at 10% under payment code 1027 on the taxable value of each invoice (excluding GST). Kindly confirm receipt and adjust the above against the respective invoices.
+
+Warm regards,
+Priya Nair
+Accounts Payable
+Suryodaya Software Solutions Private Limited
+ap@suryodayasoft.example

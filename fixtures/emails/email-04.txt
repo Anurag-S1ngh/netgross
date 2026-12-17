@@ -1,0 +1,35 @@
+From: Sandeep Kulkarni <sandeep.kulkarni@godavariretail.example>
+To: Kesar Analytics Accounts <accounts@kesaranalytics.example>
+Date: Tue, 16 Jun 2026 09:47:12 +0530
+Subject: Re: Remittance advice - NEFT - INV-2026-1072 & INV-2026-1073
+
+Hi,
+
+PFA, please confirm.
+
+Thanks & regards,
+Sandeep Kulkarni
+Finance Manager
+Godavari Retail Ventures Private Limited
+
+-----Original Message-----
+From: Sandeep Kulkarni <sandeep.kulkarni@godavariretail.example>
+Sent: Monday, 15 June 2026 18:32
+To: Kesar Analytics Accounts <accounts@kesaranalytics.example>
+Subject: Remittance advice - NEFT - INV-2026-1072 & INV-2026-1073
+
+Dear Accounts Team,
+
+This is to confirm the NEFT remittance made on June 15th, 2026 (UTR SBINN52026061500112233) against the following invoices:
+
+- INV-2026-1072 - Professional fees (analytics advisory): taxable ₹1,50,000 + GST ₹27,000 = gross ₹1,77,000; TDS u/s 194J @10% = ₹15,000; net paid ₹1,62,000.
+- INV-2026-1073 - Rent for 3rd floor office premises, Kesar Annexe: taxable ₹1,35,000 + GST ₹24,300 = gross ₹1,59,300; TDS u/s 194-I @10% = ₹13,500; net paid ₹1,45,800.
+
+Total NEFT released: ₹3,07,800.
+
+Our TAN is HYDR67890Q and PAN is AABCG3456T. Kindly adjust the above amounts against the respective invoices and confirm.
+
+Regards,
+Sandeep Kulkarni
+Finance Manager
+Godavari Retail Ventures Private Limited

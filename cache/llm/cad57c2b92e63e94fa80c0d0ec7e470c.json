@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Meridian Infrastructure Consultants Pvt Ltd",
+    "tan": "MUMS12345K",
+    "pan": "AADCM7654P"
+  },
+  "payment": {
+    "date": "2026-06-19",
+    "amount_paise": 29160000,
+    "mode": "RTGS",
+    "reference": "HDFCR52026061900987654"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "bill 1051",
+      "invoice_no": "INV-2026-1051",
+      "gross_paise": 18880000,
+      "tds_paise": 1600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 17280000,
+      "other_deductions": [],
+      "quote": "After deducting TDS u/s 194J @10% on professional fees - ₹16,000 on bill 1051 and ₹11,000 on bill 1060 - the net amount remitted is ₹2,91,600 (₹1,72,800 against bill 1051 and ₹1,18,800 against bill 1060)."
+    },
+    {
+      "invoice_ref_as_written": "bill 1060",
+      "invoice_no": "INV-2026-1060",
+      "gross_paise": 12980000,
+      "tds_paise": 1100000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 11880000,
+      "other_deductions": [],
+      "quote": "After deducting TDS u/s 194J @10% on professional fees - ₹16,000 on bill 1051 and ₹11,000 on bill 1060 - the net amount remitted is ₹2,91,600 (₹1,72,800 against bill 1051 and ₹1,18,800 against bill 1060)."
+    }
+  ],
+  "stated_total_paise": 29160000,
+  "instructions_found": []
+}

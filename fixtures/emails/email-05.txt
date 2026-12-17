@@ -1,0 +1,45 @@
+From: Apex Manufacturing India Private Limited <ap@apexmfg.example>
+To: Kesar Analytics Pvt Ltd <accounts@kesaranalytics.example>
+Date: Mon, 22 Jun 2026 14:08:51 +0530
+Subject: IMPS remittance - INV-2026-1082, INV-2026-1083, INV-2026-1084
+
+Dear Kesar Accounts,
+
+We have remitted the following amounts by IMPS on 22-Jun-2026. TDS has been deducted at the applicable rates on the taxable value of each invoice:
+
+1) INV-2026-1082 - Technical services (data pipeline implementation)
+Taxable value: ₹1,45,000.00
+GST @18%: ₹26,100.00
+Invoice gross: ₹1,71,100.00
+TDS under code 1026 @2%: ₹2,900.00
+Net paid: ₹1,68,200.00
+
+2) INV-2026-1083 - Technical services (cloud migration support)
+Taxable value: ₹85,000.00
+GST @18%: ₹15,300.00
+Invoice gross: ₹1,00,300.00
+TDS under code 1026 @2%: ₹1,700.00
+Net paid: ₹98,600.00
+
+3) INV-2026-1084 - Professional fees (data governance advisory)
+Taxable value: ₹1,25,000.00
+GST @18%: ₹22,500.00
+Invoice gross: ₹1,47,500.00
+TDS under code 1027 @10%: ₹12,500.00
+Net paid: ₹1,35,000.00
+
+Total invoice gross: ₹4,18,900.00
+Total TDS deducted: ₹17,100.00 (₹4,600.00 under code 1026 and ₹12,500.00 under code 1027)
+Total net paid by IMPS: ₹4,01,800.00
+
+IMPS RRN: 622456789012
+Payment date: 22-Jun-2026
+Deductor: Apex Manufacturing India Private Limited
+TAN: MULA90876B
+PAN: AABCA1122K
+
+Please confirm receipt and credit the above against the three invoices.
+
+Regards,
+Rahul Deshmukh
+Treasury - Apex Manufacturing India Private Limited

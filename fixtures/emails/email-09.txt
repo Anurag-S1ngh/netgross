@@ -1,0 +1,30 @@
+From: Kaveri Agrotech Industries Limited <accounts@kaveriagrotech.example>
+To: Kesar Analytics Pvt Ltd <accounts@kesaranalytics.example>
+Date: Mon, 29 Jun 2026 11:42:16 +0530
+Subject: RTGS remittance advice - Bill No. 2026/1123, 2026/1124, 2026/1125
+
+Dear Kesar Team,
+
+This is to confirm our RTGS remittance dated 29/06/2026 for the following bills. TDS has been deducted as indicated against each invoice:
+
+| Invoice Reference | Invoice Date | Nature of Payment | Taxable Value (₹) | GST @18% (₹) | Invoice Gross (₹) | TDS (₹) | Net Paid (₹) |
+|---|---|---|---|---|---|---|---|
+| Bill No. 2026/1123 | 12-May-2026 | Contract manpower for field data rollout (non-individual contractor) | 1,80,000.00 | 32,400.00 | 2,12,400.00 | 3,600.00 - 194C @2% | 2,08,800.00 |
+| Bill No. 2026/1124 | 02-Jun-2026 | Installation and commissioning of field sensors (works contract) | 1,40,000.00 | 25,200.00 | 1,65,200.00 | 2,800.00 - Code 1024 @2% | 1,62,400.00 |
+| Bill No. 2026/1125 | 18-Jun-2026 | Professional fees - data modelling advisory | 1,25,000.00 | 22,500.00 | 1,47,500.00 | 1,250.00 - Code 1027 @1% (lower deduction certificate) | 1,46,250.00 |
+| Total | | | 4,45,000.00 | 80,100.00 | 5,25,100.00 | 7,650.00 | 5,17,450.00 |
+
+Note: Bill No. 2026/1125 is covered by our lower deduction certificate @1% (valid up to 31-Mar-2027), hence TDS has been deducted at 1% on that bill.
+
+RTGS UTR: ICICR52026062900123456
+Payment date: 29/06/2026
+Deductor: Kaveri Agrotech Industries Limited
+TAN: CHNK44556H
+PAN: AACCK7788L
+
+Kindly confirm receipt.
+
+Regards,
+S. Ramakrishnan
+Manager - Finance
+Kaveri Agrotech Industries Limited

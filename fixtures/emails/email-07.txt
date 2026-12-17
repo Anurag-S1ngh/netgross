@@ -1,0 +1,33 @@
+From: Trident Logistics Solutions Pvt Ltd <payables@tridentlogistics.example>
+To: Kesar Analytics Pvt Ltd <accounts@kesaranalytics.example>
+Date: Thu, 25 Jun 2026 12:36:05 +0530
+Subject: Remittance advice - NEFT UTR UTIBN52026062500778899 - credit note adjustment
+
+Dear Kesar Team,
+
+We have processed the NEFT payment for the undermentioned invoices on 25-Jun-2026. Two adjustments have been made:
+- A credit note CN-2026-014 dated 20-Jun-2026 for ₹2,360.00 has been adjusted against invoice INV-2026-1102 for a billing error in the May cycle.
+- A prompt-payment discount of ₹1,500.00 has been availed on invoice INV-2026-1105 as per our agreed MSA terms.
+
+TDS has been deducted on the original taxable value of each invoice before these adjustments.
+
+| Invoice | Taxable Value (₹) | GST @18% (₹) | Gross (₹) | TDS (₹) | Other deduction (₹) | Net Paid (₹) |
+|---|---|---|---|---|---|---|
+| INV-2026-1102 | 1,40,000.00 | 25,200.00 | 1,65,200.00 | 14,000.00 (Code 1027 @10%) | CN-2026-014: 2,360.00 | 1,48,840.00 |
+| INV-2026-1105 | 1,30,000.00 | 23,400.00 | 1,53,400.00 | 2,600.00 (Code 1026 @2%) | Prompt-payment discount: 1,500.00 | 1,49,300.00 |
+| Total | 2,70,000.00 | 48,600.00 | 3,18,600.00 | 16,600.00 | 3,860.00 | 2,98,140.00 |
+
+Payment date: 25-Jun-2026
+Payment mode: NEFT
+UTR: UTIBN52026062500778899
+Amount remitted: Rs. 298140
+Deductor: Trident Logistics Solutions Pvt Ltd
+TAN: KOLT33221E
+PAN: AABCT4455H
+
+Kindly confirm receipt and adjust the credit note in your books.
+
+Regards,
+Deepak Verma
+Accounts Receivable
+Trident Logistics Solutions Pvt Ltd

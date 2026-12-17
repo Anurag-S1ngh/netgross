@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Godavari Retail Ventures Private Limited",
+    "tan": "HYDR67890Q",
+    "pan": "AABCG3456T"
+  },
+  "payment": {
+    "date": "2026-06-15",
+    "amount_paise": 30780000,
+    "mode": "NEFT",
+    "reference": "SBINN52026061500112233"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1072",
+      "invoice_no": "INV-2026-1072",
+      "gross_paise": 17700000,
+      "tds_paise": 1500000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "TDS u/s 194J",
+      "net_paise": 16200000,
+      "other_deductions": [],
+      "quote": "INV-2026-1072 - Professional fees (analytics advisory): taxable ₹1,50,000 + GST ₹27,000 = gross ₹1,77,000; TDS u/s 194J @10% = ₹15,000; net paid ₹1,62,000."
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1073",
+      "invoice_no": "INV-2026-1073",
+      "gross_paise": 15930000,
+      "tds_paise": 1350000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "TDS u/s 194-I",
+      "net_paise": 14580000,
+      "other_deductions": [],
+      "quote": "INV-2026-1073 - Rent for 3rd floor office premises, Kesar Annexe: taxable ₹1,35,000 + GST ₹24,300 = gross ₹1,59,300; TDS u/s 194-I @10% = ₹13,500; net paid ₹1,45,800."
+    }
+  ],
+  "stated_total_paise": 30780000,
+  "instructions_found": []
+}

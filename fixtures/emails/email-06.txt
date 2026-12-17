@@ -1,0 +1,39 @@
+From: NovaCare Health Technologies Private Limited <finance@novacarehealth.example>
+To: Kesar Analytics Pvt Ltd <accounts@kesaranalytics.example>
+Date: Tue, 23 Jun 2026 15:10:27 +0530
+Subject: Cheque remittance - INV-2026-1090 and INV-2026-1091
+
+Dear Kesar Team,
+
+Please find below the details of the payment released vide cheque no. 445612 dated 23-Jun-2026 for the invoices mentioned below. As per our accounts team, TDS has been computed on the total invoice value including GST.
+
+Invoice: INV-2026-1090
+Nature of service: Professional fees - clinical analytics advisory
+Taxable value: ₹1,25,000.00
+GST @18%: ₹22,500.00
+Invoice total (including GST): ₹1,47,500.00
+TDS under code 1027 @10% (on invoice total): ₹14,750.00
+Net payable: ₹1,32,750.00
+
+Invoice: INV-2026-1091
+Nature of service: Technical services - FHIR integration
+Taxable value: ₹1,50,000.00
+GST @18%: ₹27,000.00
+Invoice total (including GST): ₹1,77,000.00
+TDS under code 1026 @2% (on invoice total): ₹3,540.00
+Net payable: ₹1,73,460.00
+
+Total cheque amount: ₹3,06,210.00
+Cheque No.: 445612
+Cheque date: 23-Jun-2026
+Payment date: 23-Jun-2026
+Deductor: NovaCare Health Technologies Private Limited
+TAN: BLRB55443D
+PAN: AABCN2233M
+
+Kindly acknowledge receipt.
+
+Regards,
+Anita Rao
+Finance Controller
+NovaCare Health Technologies Private Limited

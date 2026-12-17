@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Apex Manufacturing India Private Limited",
+    "tan": "MULA90876B",
+    "pan": "AABCA1122K"
+  },
+  "payment": {
+    "date": "2026-06-22",
+    "amount_paise": 40180000,
+    "mode": "IMPS",
+    "reference": "622456789012"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1082",
+      "invoice_no": "INV-2026-1082",
+      "gross_paise": 17110000,
+      "tds_paise": 290000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1026",
+      "net_paise": 16820000,
+      "other_deductions": [],
+      "quote": "1) INV-2026-1082 - Technical services (data pipeline implementation)\nTaxable value: ₹1,45,000.00\nGST @18%: ₹26,100.00\nInvoice gross: ₹1,71,100.00\nTDS under code 1026 @2%: ₹2,900.00\nNet paid: ₹1,68,200.00"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1083",
+      "invoice_no": "INV-2026-1083",
+      "gross_paise": 10030000,
+      "tds_paise": 170000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1026",
+      "net_paise": 9860000,
+      "other_deductions": [],
+      "quote": "2) INV-2026-1083 - Technical services (cloud migration support)\nTaxable value: ₹85,000.00\nGST @18%: ₹15,300.00\nInvoice gross: ₹1,00,300.00\nTDS under code 1026 @2%: ₹1,700.00\nNet paid: ₹98,600.00"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1084",
+      "invoice_no": "INV-2026-1084",
+      "gross_paise": 14750000,
+      "tds_paise": 1250000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 13500000,
+      "other_deductions": [],
+      "quote": "3) INV-2026-1084 - Professional fees (data governance advisory)\nTaxable value: ₹1,25,000.00\nGST @18%: ₹22,500.00\nInvoice gross: ₹1,47,500.00\nTDS under code 1027 @10%: ₹12,500.00\nNet paid: ₹1,35,000.00"
+    }
+  ],
+  "stated_total_paise": 40180000,
+  "instructions_found": []
+}

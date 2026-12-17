@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Bharat Bazaar Retail Limited",
+    "pan": null,
+    "tan": "DELB23456M"
+  },
+  "instructions_found": [],
+  "lines": [
+    {
+      "code_or_section_as_written": "194J",
+      "gross_paise": 20650000,
+      "invoice_no": "INV-2026-1004",
+      "invoice_ref_as_written": "Bill 1004",
+      "net_paise": 18900000,
+      "other_deductions": [],
+      "quote": "Bill 1004 (analytics consulting - professional fees): taxable ₹1,75,000 + GST ₹31,500 = gross ₹2,06,500. TDS 194J @10% kaat ke ₹17,500. Net ₹1,89,000.",
+      "tds_basis": "taxable",
+      "tds_paise": 1750000,
+      "tds_rate_bps": 1000
+    },
+    {
+      "code_or_section_as_written": "194H",
+      "gross_paise": 10620000,
+      "invoice_no": "INV-2026-1005",
+      "invoice_ref_as_written": "Bill 1005",
+      "net_paise": 10440000,
+      "other_deductions": [],
+      "quote": "Bill 1005 (channel sales commission): taxable ₹90,000 + GST ₹16,200 = gross ₹1,06,200. TDS 194H @2% kaat ke ₹1,800. Net ₹1,04,400.",
+      "tds_basis": "taxable",
+      "tds_paise": 180000,
+      "tds_rate_bps": 200
+    }
+  ],
+  "payment": {
+    "amount_paise": null,
+    "date": "2026-03-24",
+    "mode": "UPI",
+    "reference": "431827650912"
+  },
+  "stated_total_paise": 29340000
+}
