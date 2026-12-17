@@ -16,6 +16,13 @@ export type OpenInvoice = {
    * labelled with the first such rate listed here.
    */
   allowedRatesBps: number[];
+  /**
+   * Explicit candidate deductions. When present, these replace `allowedRatesBps × tdsBase`:
+   * each option settles the invoice with exactly this TDS (cash = outstanding − tds). Used when
+   * the deductor may have used a different base (GST-inclusive), rounding or catch-up amount.
+   * `rateBps` is a label carried through to the solution.
+   */
+  options?: { rateBps: number; tds: Paise }[];
 };
 
 /**

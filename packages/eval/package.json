@@ -1,0 +1,7 @@
+{
+  "name": "@netgross/eval",
+  "private": true,
+  "type": "module",
+  "exports": { "./*": "./src/*" },
+  "dependencies": { "@netgross/core": "workspace:*" }
+}

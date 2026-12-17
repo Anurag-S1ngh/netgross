@@ -63,6 +63,9 @@ export function validateInput(input: AllocationInput): void {
       throw new Error(`invoices[${i}].outstanding must be >= 0, got ${inv.outstanding}`);
     }
     assertPaise(inv.tdsBase, `invoices[${i}].tdsBase`);
+    for (const o of inv.options ?? []) {
+      assertPaise(o.tds, `invoices[${i}].options.tds`);
+    }
     if (inv.tdsBase < 0) {
       throw new Error(`invoices[${i}].tdsBase must be >= 0, got ${inv.tdsBase}`);
     }
@@ -95,8 +98,7 @@ export function prepare(input: AllocationInput): Prepared {
   input.invoices.forEach((invoice, invoiceIndex) => {
     const seen = new Set<string>();
     const choices: EffectiveChoice[] = [];
-    for (const rateBps of invoice.allowedRatesBps) {
-      const tds = roundToRupee(bpsOf(invoice.tdsBase, rateBps));
+    for (const { rateBps, tds } of optionsOf(invoice)) {
       const cash = invoice.outstanding - tds;
       const key = `${tds}:${cash}`;
       if (seen.has(key)) continue;
@@ -107,6 +109,14 @@ export function prepare(input: AllocationInput): Prepared {
     invoices.push({ invoiceIndex, invoice, choices });
   });
   return { input, invoices, choiceCount };
+}
+
+/** The (rate label, tds) candidates of an invoice: explicit options, else rates × base rounded to the rupee. */
+export function optionsOf(invoice: OpenInvoice): { rateBps: number; tds: Paise }[] {
+  if (invoice.options) {
+    return invoice.options;
+  }
+  return invoice.allowedRatesBps.map((rateBps) => ({ rateBps, tds: roundToRupee(bpsOf(invoice.tdsBase, rateBps)) }));
 }
 
 export function sumCash(lines: readonly AllocationLine[]): Paise {
@@ -163,12 +173,14 @@ export function verifyAllocation(
       violations.push(`${label}: unknown invoice "${String(line.invoiceId)}"`);
       return;
     }
-    if (!inv.allowedRatesBps.includes(line.rateBps)) {
+    const opts = optionsOf(inv);
+    if (!opts.some((o) => o.rateBps === line.rateBps)) {
       violations.push(
-        `${label}: rate ${String(line.rateBps)} bps is not allowed (allowed: ${inv.allowedRatesBps.join(", ") || "none"})`,
+        `${label}: rate ${String(line.rateBps)} bps is not allowed (allowed: ${opts.map((o) => o.rateBps).join(", ") || "none"})`,
       );
     }
-    const expectedTds = roundToRupee(bpsOf(inv.tdsBase, line.rateBps));
+    const match = opts.find((o) => o.rateBps === line.rateBps && o.tds === line.tds) ?? opts.find((o) => o.rateBps === line.rateBps);
+    const expectedTds = match ? match.tds : roundToRupee(bpsOf(inv.tdsBase, line.rateBps));
     const expectedCash = inv.outstanding - expectedTds;
     if (line.tds !== expectedTds) {
       violations.push(

@@ -13,6 +13,13 @@
       "name": "@netgross/core",
       "dependencies": {
         "highs": "^1.16.0",
+        "unpdf": "^3.1.0",
+      },
+    },
+    "packages/eval": {
+      "name": "@netgross/eval",
+      "dependencies": {
+        "@netgross/core": "workspace:*",
       },
     },
     "packages/synth": {
@@ -28,6 +35,8 @@
   },
   "packages": {
     "@netgross/core": ["@netgross/core@workspace:packages/core"],
+
+    "@netgross/eval": ["@netgross/eval@workspace:packages/eval"],
 
     "@netgross/synth": ["@netgross/synth@workspace:packages/synth"],
 
