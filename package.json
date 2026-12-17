@@ -5,7 +5,8 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "test": "bun test",
-    "check-types": "tsc --noEmit -p packages/core"
+    "check-types": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/synth",
+    "gen": "bun scripts/gen.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",

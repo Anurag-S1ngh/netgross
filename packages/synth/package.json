@@ -1,0 +1,16 @@
+{
+  "name": "@netgross/synth",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@netgross/core": "workspace:*",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "unpdf": "^3.1.0"
+  }
+}
