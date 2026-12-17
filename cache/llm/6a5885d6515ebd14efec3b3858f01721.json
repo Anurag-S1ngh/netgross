@@ -1,0 +1,14 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_g7gg0nuv0d0mkiths7y0f87z",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0032 (₹86,448.00, 2026-02-20) is smaller than the net receivable of every open invoice (smallest net ≈ ₹1,97,107.00 from INV-2026-1007), so solveAllocation over all five open invoices is infeasible; it is not a full settlement of any invoice or combination. No 26AS/Form 168 statement rows exist for TAN AHMA96525C in any queried window (including 2026-01-01→2026-04-30 and FY 2025-26→2026-27), so no statement row can be cited to single out a match. TDS certificate lines show deductions near this date (notably 2026-02-18 for INV-2026-1078, and a 2026-02-19 line: amountPaid 13,120,000/TDS 1,312,000) but these do not reconcile to ₹86,448.00. Human should check whether this RTGS is a part payment/advance against a specific invoice (likely one of INV-2026-1078/1064 given February timing) and obtain the invoice-level payment advice or customer ledger; also reconcile the 2026-02-19 certificate line.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed. No statement rows at all. Give up.\n\nReason: receipt ₹86,448.00 is far smaller than every open invoice's net receivable (smallest ~₹1,97,107.00), so no exact subset exists. Certificate lines show TDS entries dated around the receipt, including 2026-02-19 amountPaid 13120000 tds 1312000, which might relate to a short-paid/part-paid invoice, but no 26AS/Form168 statement rows exist in any window. A human should check whether this RTGS is a part payment / advance against a specific invoice (maybe INV-2026-1078 or one of the Feb invoices) and obtain invoice-level payment advice/ledger. Certificate line 2026-02-19 (amountPaid 13120000, TDS 1312000) may indicate TDS deducted on a part payment of ₹1,31,200? Wait amountPaid 13120000 = ₹1,31,200, TDS 1312000 = ₹13,120. Hmm, that's one. Receipt 86448 doesn't match 131200 either.\n\nLet's give up."
+}

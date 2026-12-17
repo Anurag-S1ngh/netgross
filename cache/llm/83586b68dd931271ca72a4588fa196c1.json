@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_5ca75ef5384b400f92578416",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"C15 has only one open invoice, INV-2026-1005 (gross ₹2,26,914.00; TDS candidates 3,84,600 / 4,53,828 / 4,53,800 / 0 paise), whose net values (₹2,23,068.00 / ₹2,22,375.72 / ₹2,22,376.00 / ₹2,26,914.00) cannot equal the ₹83,000.00 receipt; solveAllocation is infeasible with the single invoice. No 26AS/Form 168 statement rows exist for Jan–Mar 2026. A certificate line dated 2026-01-05 (amountPaid 19,230,000, TDS 384,600, 194C) corresponds to the invoice's own TDS, not this receipt. A human should confirm whether RCPT-0018 is a part payment/on-account advance against INV-2026-1005 (and obtain the invoice/bill reference or payment advice), since no exact invoice settlement is possible from available records.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed infeasible. No statement rows. Certificate line at 2026-01-05 with 384600 TDS likely relates to invoice, but doesn't help settle this receipt. The receipt is a part payment of ₹83,000 against a ₹226,914 invoice. No exact combination. Need human to check whether it's part payment or on-account. There is only one open invoice so cannot propose a match. giveUp."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Orchid Software Labs Limited",
+    "tan": "PNEA18101X",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-21",
+    "amount_paise": 2419000,
+    "mode": "NEFT",
+    "reference": "BARBN52026052111305995"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1169",
+      "invoice_no": "INV-2026-1169",
+      "gross_paise": 2419000,
+      "tds_paise": 0,
+      "tds_rate_bps": 0,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1024",
+      "net_paise": 2419000,
+      "other_deductions": [],
+      "quote": "- INV-2026-1169: invoice gross ₹24,190.00; TDS u/s 1024 @0%: ₹0.00; net paid ₹24,190.00"
+    }
+  ],
+  "stated_total_paise": 2419000,
+  "instructions_found": []
+}

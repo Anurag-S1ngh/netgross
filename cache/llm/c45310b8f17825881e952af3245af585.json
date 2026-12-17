@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6d4dbe78154844f8817cdf82",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-05-15\"}"
+      }
+    },
+    {
+      "id": "call_649274d05606451288bd939f",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 19000000 on 2026-04-08. Let's look at invoices. Need combinations where sum(gross - tds) = 19000000, i.e., sum cash received = 19000000. Each invoice contributes gross minus its TDS.\n\nLet me list net values for each invoice:\n\nINV-2026-1034: gross 20980400, tds options: 355600 -> net 20624800; 419608 -> 20560792; 419600 -> 20560800; 0 -> 20980400.\n\nINV-2026-1060: gross 38397200, tds: 3254000 -> 35143200; 3839720 -> 34557480; 3839700 -> 34557500; 650800 -> 37746400; 0 -> 38397200.\n\nINV-2026-1130: gross 35813000, tds: 607000 -> 35206000; 716260 -> 35096740; 716300 -> 35096700; 0 -> 35813000.\n\nINV-2026-1187: gross 14655600, tds: 248400 -> 14407200; 293112 -> 14362488; 293100 -> 14362500; 0 -> 14655600.\n\nReceipt 19000000. No single invoice nets near 19000000. Combination of multiple invoices would exceed. Wait 19000000 is smaller than each gross individually except... all gross are > 19000000. So no combination of full invoices could equal 19000000 unless partial payment. So engine said no combination. This is a part payment or single invoice partial? Hmm.\n\nWait the invoice amounts: 20980400, 38397200, 35813000, 14655600. All except 14655600 exceed 19000000. 14655600 nets less than 19000000 (max 14655600). So no combination equals 19000000. So it's a partial payment or... maybe receipt relates to some subset? Actually maybe the receipt is a part payment on an invoice, and TDS is deducted on the full invoice? Hmm.\n\nLet's think: invoice gross = cash received + TDS deducted. If part payment, invoice gross would be larger. But the equation is per invoice settlement... Actually the task: \"A receipt can settle several invoices at once; each invoice's TDS must be one of its listed candidate amounts.\" So receipt settling full invoices. But no combination nets to 19000000. Hmm.\n\nWait maybe the receipt settles invoices where gross = cash + tds. If cash received is this receipt 19000000, then sum gross - sum tds = 19000000. Let's check: single invoice with gross minus tds? None equal 19000000. Let me check each: 20980400 - tds options (355600,419608,419600,0) -> 20624800, 20560792,20560800,20980400. No.\n\nHmm so all nets > 19000000 except INV-1187 nets 14407200-14655600. Combination? Can't sum to 19000000 since all others >19000000.\n\nWait unless several invoices and TDS larger? No.\n\nLet me reconsider: maybe the receipt is one payment among several, and there are statement rows that match. Let me check statement rows around 2026-04-08, and certificates, emails.\n\nActually the review says no combination nets to 1,90,000. Note 19000000 paise = ₹1,90,000. The invoices are in paise: 20980400 = ₹2,09,804. Wait gross 20980400 paise = ₹2,09,804.00. Hmm that's bigger than ₹1,90,000. 38397200 = ₹3,83,972. 35813000 = ₹3,58,130. 14655600 = ₹1,46,556.\n\nSo all bigger except 14655600. So indeed no combination nets to 19000000. Unless combination of INV-1187 plus a smaller... no.\n\nWait, maybe TDS can be such that... no, TDS deducted reduces net cash. Cash = gross - tds. To get 19000000 cash, need gross >= 19000000. INV-1034 gross 20980400, tds needed = 20980400 - 19000000 = 1980400. But tds candidates max 419608. No.\n\nHmm. So there's genuinely no full-invoice combination. This is a part payment. The task says \"Investigate... Review reason: no combination of C09's open invoices nets to ₹1,90,000.00 (part payment or other deduction?).\"\n\nSo maybe the receipt settles an invoice partially? But the instruction: propose match when statement rows single out one combination. Maybe the statement rows show a TDS amount matching one invoice's TDS, and the cash is part payment... Hmm but our proposeMatch settles full invoices.\n\nLet me look at statement rows around April 2026 and emails."
+}

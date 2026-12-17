@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9403aeb3081a479e871c3e11",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"RCPT-0188 (₹2,45,596.00, 2026-06-21, narration \\\"INV 1144\\\") cannot be settled against any combination of C21's open invoices: the two smallest open invoices (INV-2026-1285 ₹1,37,706 and INV-2026-1131 ₹1,71,336) already sum to more than the receipt, and every single invoice gross exceeds the receipt amount, so solveAllocation is infeasible over C21's invoices with or without INV-2026-1285. This looks like a part payment toward INV-2026-1144 (gross ₹4,46,158; net ₹4,38,596 under the 194C 2% TDS of ₹7,562 per certificate JRZKSPH dated 2026-04-03), but nothing ties that amount to a specific invoice: the 26AS/Form 168 statement row query for 2026-04-01..2026-09-30 returned zero unlinked rows, and the parsed certificates only cover the Q4 FY2025-26 and Q1 TY2026-27 aggregate credits (no 2026-06-21 line). Human should check the actual Form 26AS/168 line for the June 2026 IMPS credit and confirm with the customer whether this is an ad-hoc advance/part payment toward INV-2026-1144, or whether an invoice or credit note is missing from the open-invoice list.\"}"
+      }
+    }
+  ]
+}

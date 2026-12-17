@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Sahyadri Power LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-07-04",
+    "amount_paise": 6480000,
+    "mode": "IMPS",
+    "reference": "618597861256"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1301",
+      "invoice_no": "INV-2026-1301",
+      "gross_paise": 7080000,
+      "tds_paise": 600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "u/s 1009",
+      "net_paise": 6480000,
+      "other_deductions": [],
+      "quote": "Your invoice no. 1301: invoice gross ₹70,800.00; TDS u/s 1009 @10% ₹6,000.00; net paid ₹64,800.00."
+    }
+  ],
+  "stated_total_paise": 6480000,
+  "instructions_found": []
+}

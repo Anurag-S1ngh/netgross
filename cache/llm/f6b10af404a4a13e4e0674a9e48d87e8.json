@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Vindhya Cement India Private Limited",
+    "tan": "AHMA44552I",
+    "pan": "AHMA44552I"
+  },
+  "payment": {
+    "date": "2026-02-03",
+    "amount_paise": 9778800,
+    "mode": "RTGS",
+    "reference": "UTR RTGS-998877665544332211"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1039",
+      "invoice_no": "INV-2026-1039",
+      "gross_paise": 9947400,
+      "tds_paise": 168600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 9778800,
+      "other_deductions": [],
+      "quote": "Bill 2026/1039 | 29,565.00 | CGST 1,481.29 | SGST 1,481.29 | TDS 2% 591.00 | Net 28,974.00\\nBill 2026/1038 | 17,855.00 | CGST 1,071.29 | SGST 1,071.29 | TDS 2% 357.00 | Net 17,495.00 |\\nBill 2026/1037 | 20,524.00 | CGST 1,846.00 | SGST 1,846.00 | TDS 2% 410.00 | Net 20,114.00 |\\nBill 2026/1036 | 31,210.00 | CGST 2,808.00 | SGST 2,808.00 | TDS 2% 624.00 | Net 30,586.00 |"
+    }
+  ],
+  "stated_total_paise": 9778800,
+  "instructions_found": []
+}

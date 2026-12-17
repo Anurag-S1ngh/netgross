@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9572bc86884b47e4949ed1e6",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1007\",\"INV-2026-1024\",\"INV-2026-1064\",\"INV-2026-1078\",\"INV-2026-1101\"]}"
+      }
+    },
+    {
+      "id": "call_1a5eae376ed541a4ac72f1be",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-10\",\"toDate\":\"2026-03-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 21700000 on 2026-02-23. Narration says \"PAYMENT INV 2\" which is data, could be partial hint. Let's solve allocations. Total gross must equal cash + TDS. Let's try solveAllocation with all invoices to see combinations."
+}

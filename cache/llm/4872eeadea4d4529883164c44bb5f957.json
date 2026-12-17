@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_553238388c334bb19c5f0508",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty. Certificates give monthly TDS. But rules say strongest evidence is TDS row in statements (26AS/168). Certificates are a different tool, not statement rows, and proposeMatch requires citedRowIds from statement rows. No statement rows found. So we cannot cite statement rows. Also certificate lines don't include invoice IDs and there's no row for June 8 payment date (they are monthly first-of-month). The 2026-06-01 invoice date... certificate date 2026-06-01 amount 6,000,000 tds 600,000. Hmm.\n\nBut no statement rows at all. So we cannot call proposeMatch with citedRowIds. Must giveUp. Let me double check maybe statement rows in earlier window? The customer's TAN is MUMS65734U. Statement rows empty for Apr-Sep. Let me maybe check wider 2026-01-01 to 2026-12-31 to be safe."
+}

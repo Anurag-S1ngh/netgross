@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_cb0f89b38fa24f9283eedfe7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty across Jul-Sep. Hmm. getStatementRows returned empty. Maybe statement rows exist in wider window or different window? Let me check the whole relevant period. Actually maybe 26AS rows only certain dates. Let me query a wide window, e.g., 2026-01-01 to 2026-12-31.\n\nBut wait, the certificate line dated 2026-08-10 amountPaid 25650000 tds 513000 matches invoice exactly. But rules say only proposeMatch with cited statement rows. \"Only call proposeMatch if you cite statement rows\". Statement rows are from getStatementRows. Certificate lines aren't statement rows. Hmm.\n\nBut the rules mention \"TDS row in the statements (26AS / Form 168) of this customer's TAN\". getStatementRows gives unlinked rows. It's returning empty. Let me try wider window.\n\nAlso there might be a subtlety: the \"review reason\" says 2+ combinations. Maybe listOpenInvoices is only showing one because the others are closed? Or maybe there are multiple invoices but the tool only returned one. Let me not assume. Actually listOpenInvoices says \"This customer's open invoices\" and returned one. If only one, then the review reason is stale? Odd.\n\nLet me query statement rows in large window."
+}

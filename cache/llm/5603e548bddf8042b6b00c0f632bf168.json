@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2b160ff924514458bec4e884",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1c31be2b3ad943a681658843",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_26cced9ef45e4c2b9e6a687c",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No exact combination. So it's a part payment or other deduction. Let me check emails and certificates, and statement rows wider window. Also maybe receipt settles one invoice partially. Let's see emails."
+}

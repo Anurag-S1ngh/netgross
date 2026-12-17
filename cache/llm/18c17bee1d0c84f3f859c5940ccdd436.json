@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2090db360deb4a26b9002e96",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-12-15\",\"toDate\":\"2026-02-15\"}"
+      }
+    },
+    {
+      "id": "call_b10680e70036484cba78fd53",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_9ea54b20cd6646d6a13b23a8",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "There's only one open invoice, gross 33252400. Receipt 13700000. Not enough to settle. But narration says \"PAYMENT INV 20\". Hmm. Maybe there are other invoices? listOpenInvoices only returned one. Let me check statement rows and certificates around the date. Also maybe other invoices are already... Actually the review says \"no combination of C05's open invoices nets to ₹1,37,000\". With one invoice gross 33252400, no match.\n\nLet me look at statement rows around 2026-01-15, and certificate lines, and emails."
+}

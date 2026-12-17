@@ -1,0 +1,21 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_efddddad144f453592e9eb22",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1106\", \"INV-2026-1127\", \"INV-2026-1131\", \"INV-2026-1144\", \"INV-2026-1150\"]}"
+      }
+    },
+    {
+      "id": "call_dd5f398120524100b3b50783",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1106\", \"INV-2026-1127\", \"INV-2026-1131\", \"INV-2026-1144\", \"INV-2026-1150\", \"INV-2026-1285\"]}"
+      }
+    }
+  ]
+}

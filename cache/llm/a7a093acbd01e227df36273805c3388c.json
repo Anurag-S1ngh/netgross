@@ -1,0 +1,29 @@
+{
+  "content": "Three invoices each fit alone (gross 70,800.00 − TDS 6,000.00 = 64,800.00). I need the customer's 26AS/168 rows around the payment date.",
+  "tool_calls": [
+    {
+      "id": "call_e0ba2ec207f045f5b748c6c0",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-03-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_03afd26286594b848f010f81",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_9cc8b9cadf994079bae4e820",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

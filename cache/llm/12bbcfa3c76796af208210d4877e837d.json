@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2484e7a925f04d79a52e28c5",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1002\",\"INV-2026-1246\",\"INV-2026-1297\"]}"
+      }
+    },
+    {
+      "id": "call_38541da6320b443aa4de7ad7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-25\",\"toDate\":\"2026-06-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Open invoices: three invoices, all gross 7,080,000. Receipt 6,480,000.\n\nOne invoice settled: gross - tds = 7,080,000 - 600,000 = 6,480,000 (law model). So a single invoice with TDS 600,000 fits exactly. But also combinations of multiple invoices? Let's check.\n\nActually 3+ combinations of C21's open invoices fit exactly. Let's solveAllocation.\n\nAlso there are 3 invoices each with tds 600,000 → net 6,480,000. Three combinations each picking one invoice. Plus possibly other combos.\n\nLet me solve."
+}

@@ -1,0 +1,14 @@
+{
+  "content": "All five invoices are identical (₹70,800 gross, ₹6,000 TDS law model), so a single invoice with TDS 600000 gives exactly ₹64,800 cash. Let me check statement rows around the payment date.",
+  "tool_calls": [
+    {
+      "id": "call_5e8545462501402a97476fd6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-10-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "All invoices gross 7080000, cash = gross - tds. Options: tds 600000 → cash 6480000 (exactly receipt!). tds 708000 → cash 6372000. tds 0 → cash 7080000.\n\nSo an invoice alone with tds 600000 gives exactly 6480000. Or two invoices summing: 6480000... single invoice with 600000 tds. Two invoices: gross sum = 6480000 + tds sum. Two grosses = 14160000 min, cash portions min 2*6372000 = 12744000 > 6480000. So only single-invoice combos: 5 invoices each with tds=600000.\n\nNow I need statement rows around 2026-09-05 to identify which invoice's TDS was deducted."
+}

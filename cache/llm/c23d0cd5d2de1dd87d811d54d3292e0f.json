@@ -1,0 +1,33 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_7100c684ff934e61b9d46486",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-04-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call_d97c37887479480da19b73c4",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call_1323e8f564934905a7accace",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible. So indeed no full combination. Maybe the receipt settles a subset with net amounts... all nets are > 16M, so infeasible trivially.\n\nSo likely part payment, or there might be other open invoices? listOpenInvoices returned all 6. Hmm.\n\nWait, maybe I misread amount: 9243200 paise = ₹92,432. Invoice gross 17,511,200 = ₹175,112. Yes.\n\nMaybe the receipt settles part of one invoice, and TDS is deducted... Hmm. Let me look at statements and emails around the date.\n\nActually maybe the intended scenario: receipt is a part payment; TDS statement shows TDS deducted on invoice 1131 (the narration \"1131\" at the end! \"SAHYADRI POWER P LTD/1131\"). That looks like reference 1131, matching invoice INV-2026-1131. Hmm but narration could be data.\n\nWait, the receipt reference ends with \"/1131\". Invoice INV-2026-1131. Interesting. But the receipt amount 9,243,200 is not matching invoice 1131 net (16,843,200). Part payment maybe ~ half.\n\nLet me think: maybe the receipt combines part... Hmm, the task framework: \"Equation: invoice gross = cash received + TDS deducted. A receipt can settle several invoices at once.\" The solveAllocation is over open invoices with full netting. Infeasible means not full settlement.\n\nLet me look at statement rows, emails, certificates."
+}

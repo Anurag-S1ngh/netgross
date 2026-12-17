@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7169cec67d4243358c905e1e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-05-15\"}"
+      }
+    },
+    {
+      "id": "call_8e4b5cd862ac4ef78d34f039",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d4a2869cf1fe4377a694b5f4",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible. Let me solve for pairs. Perhaps receipt combines invoices. Let me try pairs.\n\nInvoice net amounts possible:\n1009 gross 29205000, tds options: 2475000 → 26730000; 2920500 → 26284500; 495000 → 28710000; 0 → 29205000.\n1045 gross 35754000: 3030000→32724000; 3575400→32178600; 606000→35148000; 0→35754000.\n1177 gross 16248600: 1377000→14871600; 1624860→14623740; 1624900→14623700; 275400→15973200; 0→16248600.\n1213 gross 32438200: 2749000→29689200; 3243820→29194380; 3243800→29194400; 549800→31888400; 0→32438200.\n\nReceipt 20324000. Sums:\n1177 net 14871600 + something? 20324000-14871600=5452400 no.\nTry 1177 15973200 + others no.\nHmm. Try combination of two small invoices? 1177+? 1177 min net 14623700. 20324000-14623700=5700300. no invoice that small.\n1009 net 26284500 min > 20324000. 1045 > . \nOnly 1177 can be part of combination alone? 1177 alone none equals 20324000.\n\nSo no combination. It's a part payment. Narration mentions INV 1045. So receipt 20324000 is part payment toward INV 1045 (gross 35754000).\n\nHmm but task says receipt can settle several invoices; each invoice TDS candidate. Here no exact combination. Review reason says no combination. So it's part payment or other deduction. We need statement rows to single out.\n\nWait maybe 1177 + partial? No, each invoice fully settled. Since only full settlements allowed, partial isn't representable.\n\nLet me look at statement rows around 2026-04-23."
+}

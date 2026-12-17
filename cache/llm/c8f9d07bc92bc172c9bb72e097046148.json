@@ -1,0 +1,14 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_zdq61f4q7pyoxfbujtjt9i7g",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1106\", \"INV-2026-1127\", \"INV-2026-1131\", \"INV-2026-1144\", \"INV-2026-1150\", \"INV-2026-1285\", \"INV-2026-1349\", \"INV-2026-1406\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 4476400 paise = ₹44,764. We need combinations where cash received = gross - tds = 4476400.\n\nLet me look at invoices. We need sum over invoices of (gross - tds) = 4476400.\n\nLet me think about candidate invoices. Small invoice? Actually let's just solveAllocation over all.\n\nActually, wait, the net amounts are large. Let me consider subsets. Let's just call solveAllocation with all invoice ids."
+}

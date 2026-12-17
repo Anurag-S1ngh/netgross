@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_51a58a43b24348c18e199727",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice. Hmm, the review reason says 2+ combinations fit. Let me solveAllocation over this invoice.\n\nWait, invoice gross is 7080000, receipt 6480000, so TDS = 600000. That's a candidate. So unique?\n\nLet me run solveAllocation."
+}

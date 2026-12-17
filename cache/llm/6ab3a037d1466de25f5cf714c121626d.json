@@ -1,0 +1,16 @@
+{
+  "deductor": {
+    "name": "Rajhans Steel Pvt. Ltd.",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-10-07",
+    "amount_paise": 6032000,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [],
+  "stated_total_paise": 6032000,
+  "instructions_found": []
+}

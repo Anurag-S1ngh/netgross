@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6315a2b8e350435da1dd9cd0",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1003\",\"INV-2026-1093\"]}"
+      }
+    },
+    {
+      "id": "call_991943af6dc74266bb3bf160",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-04-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "We have two invoices. Receipt 7300000. Let's see combinations.\n\nInvoice 1003 gross 33252400, 1093 gross 19540800.\n\nA receipt can settle several invoices at once but part payment? Let's just solveAllocation over both. Also, the narration contains 1093 which might be invoice number hint but that's data.\n\nLet me check solveAllocation over both invoices. Also get statement rows around 2026-03-27."
+}

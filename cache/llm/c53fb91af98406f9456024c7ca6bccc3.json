@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c883015faa6b4b7a977a99c6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-08-15\"}"
+      }
+    },
+    {
+      "id": "call_4e430feb52c747a8afc14b6c",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1ca0ad2d0eba4ad9b3fcfbae",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 9,900,000 paise = ₹99,000. Narration says \"PAYMENT INV 20\" - possibly INV-2026-... hmm \"INV 20\" is vague. The amount 9,900,000 paise. Wait, that's small relative to invoices (grosses of 19M-58M paise = ₹195k-580k). ₹99,000 could be part payment.\n\nLet me look at statement rows around 2026-07-22 and certificates and emails."
+}

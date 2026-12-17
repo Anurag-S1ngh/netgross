@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c66a602ce3cc4dd7a8db789f",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1095\",\"INV-2026-1143\",\"INV-2026-1235\",\"INV-2026-1288\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 6,480,000 paise. Invoices gross 7,080,000. If TDS = 600,000, net = 6,480,000. So each invoice alone settles with TDS 600,000. Also combinations of multiple invoices? gross sums too big. Wait 4 open invoices each 7,080,000. Net with tds 600,000 = 6,480,000. So any single invoice with law tds fits. Multiple invoices sum way over 6,480,000. But the reason says 4+ combinations. Let me solveAllocation.\n\nActually maybe combination of invoice with net... each invoice net 6,480,000 with tds 600,000, or net 7,080,000 with 0, or net 6,372,000 with 708,000. None equals 6,480,000 except tds 600,000. So 4 invoices each could be the one. That's 4 combinations.\n\nLet me solve."
+}

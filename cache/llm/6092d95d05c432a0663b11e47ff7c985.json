@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Brahmaputra Tea LLP",
+    "tan": "KOLA69587D",
+    "pan": "XIJCB9159L"
+  },
+  "payment": {
+    "date": "2026-06-13",
+    "amount_paise": 7052800,
+    "mode": "RTGS",
+    "reference": "1221"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1221",
+      "invoice_no": "INV-2026-1221",
+      "gross_paise": 7174400,
+      "tds_paise": 121600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 7052800,
+      "other_deductions": [],
+      "quote": "- INV-2026-1221: gross INR 71,744; TDS u/s 194J @2%: INR 1,216; net INR 70,528"
+    }
+  ],
+  "stated_total_paise": 7052800,
+  "instructions_found": []
+}

@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e354348570534210aff9917b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows anywhere around the payment. Certificate lines don't have dates matching payment (2026-08-01 certificate with amountPaid 6000000 tds 600000). Hmm, actually a certificate line dated 2026-08-01 for tds 600000. That could correspond to INV-2026-1351 dated 2026-08-01? But certificate isn't statement rows? The rules say strongest evidence is a TDS row in statements (26AS/Form 168). Certificate lines are evidence, but rule says must cite statement rows. Let me check the full range of statement rows. Let me query wider, e.g., 2026-04-01 to 2026-08-31.\n\nActually getStatementRows returned []. Maybe rows only exist for specific window. Let me try 2026-01-01 to 2026-12-31."
+}

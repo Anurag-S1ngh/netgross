@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a21b61da6715463a91e85f49",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No exact allocation exists: the receipt (₹1,88,000 = 18,800,000 paise) is smaller than the net cash (gross − any listed TDS candidate) of every open invoice for TAN DELA36829F — the smallest is INV-2026-1403 at ~₹1.58 L net (16,213,200 gross) — so no subset works even allowing all TDS models (solveAllocation infeasible with all 7 invoices). Statement (26AS/Form 168) rows for this TAN are empty in Sep-2026 and all of 2026, so no row can be cited. Certificate lines only show 26Q-style entries for INV-2026-1383 (paid 2026-09-06, TDS 538,800) and INV-2026-1403 (paid 2026-09-18, TDS 274,800), neither matching ₹1,88,000. Likely the receipt is a part payment/advance, or belongs to another customer, or the narration's \\\"1383\\\" is coincidental. A human should check the bank credit advice/remittance advice and C05's ledger for a part payment or advance against a new invoice.\"}"
+      }
+    }
+  ]
+}

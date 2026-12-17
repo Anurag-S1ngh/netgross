@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_879168d913584a7ca0717ed5",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all. So the strongest evidence type is unavailable. Certificate lines are not statement rows. The rules say only call proposeMatch if you cite statement rows. Since none exist, we must giveUp. But wait—maybe there's an email that clarifies? But rules say only statement rows can be cited. Let me check emails anyway... Actually emails cannot be cited for proposeMatch. The verifier only re-checks cited statement rows. Without rows, proposeMatch would be rejected.\n\nBut hold on—maybe certificate lines count as statement rows? The tool is getStatementRows for 26AS/Form 168. The rule explicitly: \"Only call proposeMatch if you cite statement rows\". The certificate lines are Form 131/16A, not statement rows. And citedRowIds must be statement rows. Since statement rows are empty, we can't cite any.\n\nLet me check emails for evidence—not for citing, but to decide if human needed. Actually the date logic: INV-1143 dated 2026-04-01 is after payment date 2026-03-06, so a payment on 2026-03-06 couldn't settle an invoice dated 2026-04-01... but the engine treats it as candidate anyway? Hmm, invoice date after receipt date is suspicious. But solveAllocation included both. Regardless, we cannot propose without statement rows.\n\nWait, let me reconsider. Perhaps the certificate line dated 2026-03-01 corresponds to a TDS deduction for a February invoice or something. But not matching. We need statement rows. Let me check emails to see if any document could decide—maybe the email mentions a challan. But can't cite.\n\nActually, maybe I should reconsider whether getStatementRows returns rows only \"unlinked\". All empty could mean no statement data. Given the harness, likely the intended answer: The certificate lines might be the evidence? But rule explicitly says statement rows. Hmm.\n\nLet me check emails quickly to be thorough. And maybe query statement rows around 2026-04-01 too (already covered by broad). Let me get emails."
+}

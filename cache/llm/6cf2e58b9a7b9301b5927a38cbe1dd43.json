@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_40105c205ba24998bd1538f3",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0108 (₹65,144.00) cannot fully settle any invoice or combination of C21's open invoices: solveAllocation over all 6 open invoices is infeasible because every invoice's net (gross minus any candidate TDS, minimum ~₹1,67,909) is far larger than the receipt. No unlinked 26AS/Form 168 statement rows exist (Jan–Jun 2026 and full FY windows both returned empty), so there is no statement-row evidence to cite. The only same-date TDS evidence is a Form 131/16A certificate line dated 2026-04-16: amount paid ₹3,59,400, TDS ₹7,188 @2% — but no open invoice has taxable ₹3,59,400 (its gross would be ₹4,24,092) and ₹7,188 matches none of the listed TDS candidates of any open invoice. A human should check: (1) whether this is a part payment/advance against one of the open invoices (likely candidates: INV-2026-1010 or INV-2026-1131, the smallest) and whether customer remittance advice allocates it; (2) whether the 2026-04-16 certificate line refers to an invoice not yet on the open list (taxable ₹3,59,400, gross ₹4,24,092) — obtain that invoice or the payment advice to confirm.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "I've investigated. Statement rows: empty (all date windows). Certificate lines: 2026-04-16 row (35940000 paid, 718800 TDS) doesn't correspond to any open invoice or its TDS candidates (no candidate equals 718800; no invoice taxable is 35940000). solveAllocation over all 6 open invoices: infeasible. Every open invoice's net exceeds the receipt amount (min net 16.79M vs 6.51M), so no full settlement exists. No statement rows exist to cite (verifier requires citedRowIds = statement rows). So giveUp."
+}

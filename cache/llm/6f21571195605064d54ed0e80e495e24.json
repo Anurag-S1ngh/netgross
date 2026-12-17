@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ab9cbb778875495eadc2ed74",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_dd39a29ac4cc4b5788e80dd6",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_3c30c2f30f86489b87c36aeb",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice for C15: INV-2026-1005, gross 22,691,400 paise (₹226,914.00). Receipt 8,300,000 paise (₹83,000.00). Not enough alone. Maybe part payment or other deduction. Let's check statement rows around 2026-02-10, certificates, emails.\n\nLet's get statement rows within a window and certificates and emails."
+}

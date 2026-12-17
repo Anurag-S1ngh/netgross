@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2c21c70179974b9d94832e3d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_adfc9a35a0574d6d93156b09",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me widen window and get certificate lines."
+}

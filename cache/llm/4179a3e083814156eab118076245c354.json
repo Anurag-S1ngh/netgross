@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_aeb088545a4c4246a06a0ff2",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1049\",\"INV-2026-1118\"]}"
+      }
+    },
+    {
+      "id": "call_052eeb76f9c247dcada18b1c",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let's analyze. Receipt amount 27800000. Two open invoices.\n\nINV-2026-1049 gross 54586800, TDS candidates: 4626000, 5458680, 5458700, 925200, 0. Net = gross - tds.\n- 54586800-4626000 = 49960800\n- 54586800-5458680 = 49128120\n- 54586800-5458700 = 49128100\n- 54586800-925200 = 53661600\n- 54586800-0 = 54586800\n\nINV-2026-1118 gross 52569000, TDS candidates: 1051380, 1051400, 0. Net:\n- 52569000-1051380 = 51517620\n- 52569000-1051400 = 51517600\n- 52569000-0 = 52569000\n\nReceipt 27800000. No combination matches (single invoice min net ~49M, and both exceed). Wait, receipt 27.8M is less than either invoice. So it's part payment. Maybe partial settlement? But solveAllocation only handles full settlement of chosen invoices? Let's check solveAllocation with both invoices.\n\nActually solveAllocation says \"Exact allocation over chosen open invoices.\" Let's run it. Also get statement rows around date."
+}

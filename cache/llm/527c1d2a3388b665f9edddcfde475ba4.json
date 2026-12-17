@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b77387999c394e67afb5e36c",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"No exact allocation exists and no statement rows are available to cite. Receipt RCPT-0079 is ₹1,24,248.00 (12,424,800 paise), which is smaller than the net of every open C09 invoice even at the largest candidate TDS: INV-2026-1034 (gross 20,980,400) nets at least 20,560,792 paise (~₹2,05,608); INV-2026-1060 (gross 38,397,200) nets at least 34,557,480 paise; INV-2026-1130 (gross 35,813,000) nets at least 35,096,700 paise. solveAllocation is infeasible for each invoice alone and for all three together, and getStatementRows returned no unlinked 26AS/Form 168 rows for TAN KOLA82676A for Jan–Jun 2026. So this cannot be a full settlement of any open invoice — it looks like a part payment/advance, or the payment references an invoice not in the open list (narration says \\\"PAYMENT INV 20-…\\\", ambiguous). Candidate invoices (all too large): INV-2026-1034, INV-2026-1060, INV-2026-1130. A human should check: (1) the customer's remittance advice/ledger or the actual invoice cited in the narration (HDFCR52026032544814705 / \\\"INV 20\\\") to see which invoice this part-pays and whether it is an advance; (2) whether the receipt belongs to a different customer/TAN; (3) the certificate line dated 2026-05-03 (amountPaid 12,420,000, TDS 248,400, cert YWPPPXR) is close to but not equal to the receipt, so it does not prove an allocation. No statement row exists to distinguish any combination, so a proposal cannot be justified.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "All single invoices infeasible. No combination possible. Also no statement rows returned. So giveUp."
+}

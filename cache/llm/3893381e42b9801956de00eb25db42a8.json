@@ -1,0 +1,21 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e2ddb9ea641c4c4088d7b220",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_e70d1f5106a14c7d95956cd7",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

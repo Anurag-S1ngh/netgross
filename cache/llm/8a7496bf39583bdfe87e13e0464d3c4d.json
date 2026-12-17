@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_66ffa1842c4548418e3c8754",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-15\",\"toDate\":\"2026-08-20\"}"
+      }
+    },
+    {
+      "id": "call_2c0a8a684063454482877cb7",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two open invoices, both 7080000 gross. Receipt amount 6480000. Wait, gross = cash + TDS. If one invoice gross 7080000, cash = 7080000 - tds. For tds=600000, cash=6480000. That's exactly the receipt! So two invoices each single. But is there a combination? Two invoices gross total 14160000, too big. So single invoice fits: INV-1154 with tds 600000, or INV-1351 with tds 600000. Both are exact solutions (two combinations). So multiple.\n\nNeed statement rows to distinguish which invoice's TDS deducted around this payment. Payment date 2026-08-05. Let's get statement rows around that date and certificate lines."
+}

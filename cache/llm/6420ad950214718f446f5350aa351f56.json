@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e5706a75bc764eb39cb9ce83",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty? getStatementRows returned []. But certificate lines given.\n\nWe need statement rows (26AS/Form 168). Statement rows empty for Apr-01 to May-15. Let me query wider? Actually maybe getStatementRows returns only unlinked rows. Let me try around different window. Receipt date 2026-04-23.\n\nNotice certificate line dated 2026-04-19 amountPaid 13770000, tds 1377000 section 1027 (194J). That matches INV-1177: taxable 13770000, law tds 1377000. Invoice date 2026-04-19. So INV-1177 TDS deducted 1377000. Net = 16248600 - 1377000 = 14871600.\n\nReceipt is 20324000. 20324000 - 14871600 = 5452400. Not matching anything.\n\nHmm. But rule: only cite statement rows. Statement rows returned empty. Certificate lines are not statement rows? The task says strongest evidence is TDS row in statements (26AS/Form 168). getStatementRows returns unlinked rows of the customer's TAN in merchant's 26AS/Form 168. Empty.\n\nLet me try wider date range for statement rows."
+}

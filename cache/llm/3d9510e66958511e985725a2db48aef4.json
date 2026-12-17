@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_77bc1ef5c591423ba7a59389",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_39a6f358f71b4ee8ab0f21e8",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_76ba692c561d44ae86b324f1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No solutions over both invoices. Statement rows empty in that window. Let's check single invoices and possibly part payments. solveAllocation requires full settlement? \"Exact allocation over chosen open invoices.\" Presumably full settlement each invoice gross = receipt portion + tds. Let's test each invoice alone.\n\nInvoice 1093 gross 19540800, net = gross - tds. Candidates TDS 331200 -> 19209600, 390816 -> 19149984, 390800 -> 19150000, 0 -> 19540800. None 7300000. Invoice 1003 gross 33252400, nets much larger. So no.\n\nWait, part payment. The receipt is 7300000, much less than either invoice net. So maybe allocation is partial? Let's check: 7300000... hmm. Maybe there's another invoice? listOpenInvoices only shows two. Perhaps the receipt covers part payment.\n\nLet me look at emails and certificate lines. Also check statement rows wider window."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Indus Health Services LLP",
+    "tan": "DELD11898Y",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-29",
+    "amount_paise": 3209600,
+    "mode": "IMPS",
+    "reference": "614966665342"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1163",
+      "invoice_no": "INV-2026-1163",
+      "gross_paise": 3209600,
+      "tds_paise": 0,
+      "tds_rate_bps": 0,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1027",
+      "net_paise": 3209600,
+      "other_deductions": [],
+      "quote": "Inv 1163: invoice gross Rs. 32096; TDS u/s 1027 @0% Rs. 0; net paid Rs. 32096."
+    }
+  ],
+  "stated_total_paise": 3209600,
+  "instructions_found": []
+}

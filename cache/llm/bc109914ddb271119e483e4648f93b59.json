@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_819962cdef8f49c5961c2649",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_9045a31b42e748dfa612b042",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_de7c737f69af413fbd898ca2",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-08-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in window. No exact combination at all. Let's check emails and certificate lines, and maybe statements wider window. Also maybe the amount corresponds to a single invoice with a TDS not in candidates (e.g., part payment). Let's inspect emails and certs."
+}

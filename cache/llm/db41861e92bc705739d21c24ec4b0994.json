@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_02552917a5ff441eb2361241",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_d64567c12b4d4a6688b95c4d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-04-10\"}"
+      }
+    },
+    {
+      "id": "call_05d68f3d1548476aad67b80b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Interesting. Statement rows returned empty for both windows. Certificate lines show monthly entries with amountPaid 6000000 tds 600000. These are certificates, not statement rows.\n\nThe receipt is 2026-04-06 for 6480000. Invoice INV-2026-1154 dated 2026-04-01 gross 7080000, tds candidate 600000 (law). Cash = 6480000. The certificate line dated 2026-04-01, amountPaid 6000000, tds 600000, section 1009. That aligns with invoice INV-2026-1154 (taxable 6000000, tds 600000, rent_building). But rules require citing statement rows (26AS / Form 168), not certificate lines per se... Actually \"The strongest evidence is a TDS row in the statements (26AS / Form 168)\". The proposeMatch requires citedRowIds must be statement rows. We have no statement rows available (empty). Without statement rows, we cannot call proposeMatch.\n\nBut wait, maybe getStatementRows can search different date windows. It returned [] for full year 2026. Perhaps the TAN rows are in a different year? The certificate has Q4 FY2025-26 Jan-Mar 2026 and Q1 TY2026-27 Apr-Jun 2026. Statement window 2026-01-01 to 2026-12-31 returned nothing. Maybe the rows are dated 2026 only but the function requires narrower window? That seems unlikely; it returned []. Let me try a narrow window around specific dates, e.g., 2026-04-01 to 2026-04-10, and around 2026-03-01 to 2026-03-10, maybe a bug where full year returns nothing? Already tried 2026-03-15 to 2026-04-30 returned []. Let me try 2025-04-01 to 2026-03-31 (FY2025-26) maybe rows there. Actually date of deduction may be 2026-04-01. Let me try a few windows in parallel."
+}

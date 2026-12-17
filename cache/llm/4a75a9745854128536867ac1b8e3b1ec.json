@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c6c7b8d26f7f49c991c46e57",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"No exact settlement is possible and no statement evidence exists. RCPT-0033 (₹2,17,000, 2026-02-23, IMPS ref 605472705123, narration \\\"PAYMENT INV 2\\\") is infeasible against every open invoice INDF-2026-1007/1024/1064/1078/1101, individually and jointly: solveAllocation returns infeasible for each and for all five (every invoice's smallest possible net is either > ₹2,17,000, e.g. 1024 min net ₹3,43,769, or, for 1007, ₹1,97,107.20–₹2,19,008, which never equals ₹2,17,000 under any listed TDS candidate). getStatementRows for C07's TAN AHMA96525C returned no rows for any window (2026-02-01→28, 2026-01-01→2026-04-30, and 2025-04-01→2027-03-31), so there is no statement row to cite. Certificate lines (JUXROLF) match the individual open invoices and an already-paid INV-1080 (2026-02-19, taxable ₹1,31,200, TDS ₹13,120) but contain nothing tying ₹2,17,000 to a combination. A human should check whether RCPT-0033 is a part payment (possibly against INV-2026-1007, whose gross ₹2,19,008 is closest) or has an unlisted deduction, and obtain the customer's 26AS/Form 168 row or payment advice for 2026-02-23 / ref 605472705123.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "All single invoices infeasible. Two or more: minimal net sum > 21700000 because each invoice net minimum values... let's confirm minimum net: 1007 min 19710720; any other invoice min net: 1024 min 34376900; so pair min ~54M. Actually pair of 1007+anything > 19710720 + 26677440 (1078 min) = 46388160. No pair works. So no combination.\n\nStatement rows empty in all windows. Certificate lines exist but can't be cited as statement rows. Per rules, cannot proposeMatch without cited statement rows. So giveUp.\n\nNote candidates and what document would decide: statement rows for TAN AHMA96525C around 2026-02-23, or clarification that this receipt is a part payment. Provide concise note."
+}

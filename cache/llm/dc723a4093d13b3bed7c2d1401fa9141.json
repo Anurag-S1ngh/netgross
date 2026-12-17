@@ -1,0 +1,45 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b8507ad34ffe4d1481d54316",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d29834ab537d428fb0e1a2db",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c442e6fec7e4476db883b420",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-06-11\", \"toDate\": \"2026-07-01\"}"
+      }
+    },
+    {
+      "id": "call_eae58b095149409e925d877b",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_890b25782e7d4cd88fd8dc55",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

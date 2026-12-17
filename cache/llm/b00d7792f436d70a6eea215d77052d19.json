@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_188fac8d05834b1cbfbcfe89",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1034\",\"INV-2026-1060\",\"INV-2026-1130\",\"INV-2026-1187\",\"INV-2026-1224\",\"INV-2026-1264\",\"INV-2026-1327\"]}"
+      }
+    },
+    {
+      "id": "call_aba73d56fba84b5cbb779ce7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-08-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 19,400,000 paise. Narration references INV 1264. Let me solve allocation over all invoices.\n\nLet me also fetch statement rows around 2026-07-13."
+}

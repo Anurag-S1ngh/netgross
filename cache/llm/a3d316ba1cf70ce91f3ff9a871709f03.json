@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2367ba3d9e25466b8fbee7ff",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1002\"]}"
+      }
+    },
+    {
+      "id": "call_802baeefb9864e92912cf700",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-12-25\",\"toDate\":\"2026-01-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice, INV-2026-1002, gross 70,800,000? Wait gross=7080000 paise = ₹70,800. TDS candidates: 600,000 or 708,000 or 0.\n\nReceipt is 6,480,000 paise = ₹64,800. Net = gross - TDS. 7,080,000 - 600,000 = 6,480,000. Yes! So INV-2026-1002 with TDS 600,000 fits.\n\nBut the review says 2+ combinations. Wait, only one invoice listed. Hmm, maybe listOpenInvoices only shows one. With one invoice, solveAllocation might show multiple TDS candidates. Let me check: gross 7080000, cash 6480000, so TDS = 600000. Only one candidate matches 600000. But maybe there are other combinations? With one invoice, only one invoice, so only one solution with tds 600000.\n\nWait, but review says 2+ combinations of C21's open invoices fit. Maybe listOpenInvoices returned only one because... hmm. Let me call solveAllocation to see.\n\nActually maybe there are multiple solutions because multiple invoices? Only one shown. Let me run solveAllocation."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_172e57a4e99a48ccaf3d67b7",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1175\"]}"
+      }
+    },
+    {
+      "id": "call_3ed1ced44db4456db5996b6e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-05-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice? Gross 31458800. Let me check: cash received 28792800. Gross - cash = 31458800 - 28792800 = 2666000. That matches tds candidate 2666000 (law). So the invoice settles with TDS 2666000.\n\nWait but the review says 2+ combinations. Only one invoice listed though. Let me run solveAllocation to check. Maybe there are other invoices not open? listOpenInvoices returned one invoice. Hmm. Maybe multiple TDS candidates for same invoice create combinations? Each TDS candidate differs, so gross - cash differs. Only tds 2666000 matches exactly.\n\nWait, solveAllocation over this single invoice. Let me call solveAllocation and get statement rows.\n\nActually the review reason says 2+ combinations of C16's open invoices fit. But list shows only 1 invoice. Strange. Maybe listOpenInvoices is filtered somehow. Let me solveAllocation with the invoice.\n\nLet me get statement rows around the payment date and solve."
+}

@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d86e50f83f8446d78abe9f6d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-02-28\"}"
+      }
+    },
+    {
+      "id": "call_db527d7e37ba4df58d776ca0",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_247629042d774cb3a0cc5a95",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt narration says \"PAYMENT INV 2026 1024\". So INV-2026-1024 is hinted. Let's check: gross 45630600; receipt 20200000; TDS would be 25430600, which is not a candidate. So it's likely a part payment or the receipt settles INV-2026-1024 plus something? Let's think.\n\nActually receipt amount 20200000. Open invoices two. Invoice 1075 dated 2026-02-22, which is AFTER receipt date 2026-02-15. So invoice 1075 couldn't be paid on 2026-02-15 (well, date is after receipt). Hmm, but the invoice date is after payment date. Could be advance? Unlikely.\n\nLet's check combinations. 1024 gross 45630600, tds candidates {773400, 912612, 912600, 0}. Net = 44911800, 44718000, 44718000?, etc. None equals 20200000.\n\n1024 + 1075? Gross 45630600+38916400=84547000, minus TDS ~ 1.5M, net ~83M. Not 20.2M. So no combination nets to 20200000. Review reason says so.\n\nMaybe part payment: receipt 20200000 could be a partial payment for INV-2026-1024. But we need statement rows.\n\nLet's get statement rows around the date and emails and certificates. List open invoices shows both invoices; the solveAllocation over both won't produce 20200000. But maybe part payment—we need find evidence.\n\nLet me check statement rows 2026-02-01 to 2026-02-28. Also emails, certificates."
+}

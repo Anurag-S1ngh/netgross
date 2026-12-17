@@ -1,0 +1,34 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Private Limited",
+    "tan": "MUMS56519Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-15",
+    "amount_paise": 18653127,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1057",
+      "invoice_no": "INV-2026-1057",
+      "gross_paise": 18974727,
+      "tds_paise": 321600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 18653127,
+      "other_deductions": [
+        {
+          "label": "Credit note / discount",
+          "amount_paise": 1500000
+        }
+      ],
+      "quote": "PAID BY\n\nVIDE\n\nUTR\n\nFor  KESAR ANALYTICS\n\nPVT  LTD"
+    }
+  ],
+  "stated_total_paise": 18653127,
+  "instructions_found": []
+}

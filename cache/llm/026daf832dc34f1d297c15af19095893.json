@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_f333d5ba32bf48cdbf5d7584",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1096\",\"INV-2026-1191\",\"INV-2026-1286\",\"INV-2026-1328\"]}"
+      }
+    },
+    {
+      "id": "call_24daf5cc82bc4ca6880fa683",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-25\",\"toDate\":\"2026-07-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6480000 paise = ₹64,800. Invoices gross 7080000 = ₹70,800. Cash received = gross - TDS. For single invoice: 7080000 - 600000 = 6480000. Yes! That matches with TDS 600000. So each invoice alone fits with tds 600000. Also maybe multiple combinations? Let's solve allocation.\n\nWait, each invoice is 7080000 gross, so with cash 6480000 only one invoice can settle with tds 600000. But review says 4+ combinations. Hmm, maybe multiple invoices? Actually 4 invoices each individually fit. Let me solve all."
+}

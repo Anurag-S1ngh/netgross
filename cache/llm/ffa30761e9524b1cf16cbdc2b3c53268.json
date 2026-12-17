@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Brahmaputra Tea Private Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-10-24",
+    "amount_paise": 56922708,
+    "mode": "RTGS",
+    "reference": "YESBR52026102474255869"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your inv 1407",
+      "invoice_no": "INV-2026-1407",
+      "gross_paise": 19812200,
+      "tds_paise": 335800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "under 1026 @2%",
+      "net_paise": 19476400,
+      "other_deductions": [],
+      "quote": "1) your inv 1407\nTaxable value: Rs. 167900\nGST: Rs. 30222\nInvoice gross: Rs. 198122\nTDS under 1026 @2%: Rs. 3358\nNet paid: Rs. 194764"
+    },
+    {
+      "invoice_ref_as_written": "your inv 1385",
+      "invoice_no": "INV-2026-1385",
+      "gross_paise": 23719508,
+      "tds_paise": 402000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "under 1026 @2%",
+      "net_paise": 23317508,
+      "other_deductions": [],
+      "quote": "2) your inv 1385\nTaxable value: Rs. 201012.78\nGST: Rs. 36182.30\nInvoice gross: Rs. 237195.08\nTDS under 1026 @2%: Rs. 4020\nNet paid: Rs. 233175.08"
+    },
+    {
+      "invoice_ref_as_written": "our PO PO-7021 / your inv 1410",
+      "invoice_no": "INV-2026-1410",
+      "gross_paise": 14372400,
+      "tds_paise": 243600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "under 1026 @2%",
+      "net_paise": 14128800,
+      "other_deductions": [],
+      "quote": "3) our PO PO-7021 / your inv 1410\nTaxable value: Rs. 121800\nGST: Rs. 21924\nInvoice gross: Rs. 143724\nTDS under 1026 @2%: Rs. 2436\nNet paid: Rs. 141288"
+    }
+  ],
+  "stated_total_paise": 56922708,
+  "instructions_found": []
+}

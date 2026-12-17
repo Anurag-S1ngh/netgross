@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4bd7a11713484b9e92b69fca",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_a39fe3404e4e439b8e3779f3",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_4dd9c2a336744d71912c2c04",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in June-July. Let's widen the statement window. Also get certificate lines and emails.\n\nWait, receipt nets: 26900000. Narration says \"PAYMENT INV 20...\" maybe INV-2026-...? Could be part payment. Let's check statement rows wider window and certificates."
+}

@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7aab0c60a70446ae8ea55170",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 19300000, narration mentions INV 1144. Hmm, but gross of 1144 is 44615800, so it's a larger invoice. Wait, narration says \"INV 1144\". Could be partial payment? But rule says invoice gross = cash + TDS, full settlement? Let's solve allocation over all invoices. Note the receipt is 19,300,000. Which combinations net to that?\n\nLet's compute net amounts (gross - tds) for each invoice with each candidate:\n\nINV-1010 gross 17,511,200:\n- tds 296,800 → net 17,214,400\n- tds 350,224 → 17,160,976\n- tds 350,200 → 17,161,000\n- tds 0 → 17,511,200\n\nINV-1106 gross 38,774,800 — too big alone? net min ~34,897,320. Larger than 19.3M. So 1106 and 1127 (51.8M) can't be in a sum of 19.3M unless part payments aren't allowed. So candidates: 1010, 1131, 1144, 1150.\n\nINV-1131 gross 17,133,600:\n- 290,400 → 16,843,200\n- 342,672 → 16,790,928\n- 342,700 → 16,790,900\n- 0 → 17,133,600\n\nINV-1144 gross 44,615,800 — too big (net > 43.7M). Can't.\n\nINV-1150 gross 36,910,400 — too big.\n\nHmm, so only 1010 and 1131 fit, and each is ~17.2M or ~16.8M, sum > 33M. No combination nets 19.3M! Wait, unless part payments allowed? But equation is invoice gross = cash + TDS... A receipt can settle several invoices at once. Hmm, but 19.3M is smaller than every invoice except... let's check: 1010 17.5M gross, less than 19.3M? Net 17.2M. 1131 net 16.8M. Neither equals 19.3M individually, sum 34M.\n\nWait, maybe the narration mentions \"INV 1144\" but the invoice INV-2026-1144 — is it a different number? Hmm.\n\nLet me just run solveAllocation on all invoices to see."
+}

@@ -1,0 +1,46 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9da489982cda46dfad57619c",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_43667a3a2a9941a599285ac2",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d2ca9e9b0b954d03b48ce553",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-17\",\"toDate\":\"2026-09-06\"}"
+      }
+    },
+    {
+      "id": "call_6ac81ba4325246e98514b7be",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_cf8e86342f7a4fad80cc638d",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by gathering receipt, invoices, statement rows, certificate lines, emails."
+}

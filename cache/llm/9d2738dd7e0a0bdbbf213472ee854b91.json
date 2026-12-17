@@ -1,0 +1,21 @@
+{
+  "content": "No statement rows exist at all for this TAN in the year. Let me confirm the arithmetic infeasibility on the only subsets that could plausibly fit.",
+  "tool_calls": [
+    {
+      "id": "call_4d1a6ffcfeb2411098eb77a0",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1131\"]}"
+      }
+    },
+    {
+      "id": "call_d3dac94a40a2479f8c7ef1ca",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1285\"]}"
+      }
+    }
+  ]
+}

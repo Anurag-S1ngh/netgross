@@ -1,0 +1,29 @@
+{
+  "content": "I'll investigate this receipt by gathering the receipt details, open invoices, and statement rows around the payment date.",
+  "tool_calls": [
+    {
+      "id": "call_67127664810846f7b9642ef6",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_641ea6547e384ce496b6bf9b",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_8c09db14757a49a3bb0e22c1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-05-25\", \"toDate\": \"2026-06-16\"}"
+      }
+    }
+  ]
+}

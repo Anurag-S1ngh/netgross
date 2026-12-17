@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_cd9866150f264d42a4dae933",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No exact settlement exists: solveAllocation over all five open invoices (INV-2026-1052, -1088, -1145, -1158, -1216) is infeasible, so the ₹2,92,000.00 NEFT of 2026-04-21 cannot be full net payment of any invoice subset. Statement rows for TAN CHNA24629L in 2026-01-01..2026-06-30 are empty, and the certificate lines (ZQYJBNV/TSUQHAX/RNDACPF) contain no entry dated around 2026-04-21, so there is no 26AS/168 evidence to cite. The only nearby support is the payer's email EM-035 (2026-04-22) asserting the payment is against INV-2026-1158 with 1024 @2% TDS of ₹8,258 — but that is arithmetically wrong (gross ₹4,87,222 − ₹8,258 = ₹4,79,024, not ₹2.92 lakh), and the 41290000/825800 entry in the certificates is dated 2026-04-05, not the payment date. Human should check with the customer whether ₹2,92,000 is a part payment of INV-2026-1158 (balance ₹1,87,024) or includes an extra deduction/another invoice, and obtain the remittance advice or 26AS row for the 21/04/2026 NEFT (UTR PUNBN52026042108640106).\"}"
+      }
+    }
+  ]
+}

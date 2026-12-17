@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6318afd2f4194806b9f4b408",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0023 (₹64,800.00, 2026-02-08) is exactly matched by any one of three open invoices — INV-2026-1001, INV-2026-1053, or INV-2026-1101 — each at gross ₹70,800 with TDS ₹6,000 (cash ₹64,800). No 26AS/Form 168 statement rows exist for this TAN in any window (2025-04-01 → 2027-03-31), so there is no dated statement evidence to single out one invoice. The Form 16A certificate lines (dates 2026-01-01, 2026-02-01, 2026-03-01, each ₹6,000 TDS) mirror invoice dates rather than the 2026-02-08 payment date and cannot discriminate. Human should check the bank remittance advice / payer's invoice reference for RCPT-0023 (narration only says 'PAYMENT INV 2', ambiguous) or obtain the payer's 26AS entry dated on/around 2026-02-08 to confirm which invoice was settled.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in any window. So can't proposeMatch. Give up, explain."
+}

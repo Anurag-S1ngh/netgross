@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_790c1eabd57f4245b1603548",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1053\",\"INV-2026-1101\"]}"
+      }
+    },
+    {
+      "id": "call_92128b63d43f42dda53155e6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-15\",\"toDate\":\"2026-03-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Open invoices: 3 invoices each gross 7,080,000 paise (₹70,800). Receipt 6,480,000 paise (₹64,800). Each invoice with TDS 600,000 = 6,480,000. So any single one of the three invoices fits with TDS 600,000. Also with TDS 708,000 → 6,372,000, no. Combination of multiple invoices? Sum of two grosses = 14,160,000 > 6,480,000. So each of single invoices with TDS 600,000 is exact. Wait but review says 3+ combinations. Indeed 3 single-invoice solutions.\n\nLet me solveAllocation to confirm, then look at statement rows around 2026-02-08."
+}

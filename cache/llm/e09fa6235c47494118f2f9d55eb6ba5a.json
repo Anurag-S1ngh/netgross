@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Sahyadri Power Private Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-09",
+    "amount_paise": 30902400,
+    "mode": "RTGS",
+    "reference": "1094"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1094",
+      "invoice_no": "INV-2026-1094",
+      "gross_paise": 31435200,
+      "tds_paise": 532800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 30902400,
+      "other_deductions": [],
+      "quote": "your invoice no. 1094: gross Rs. 314352, TDS 194J @2% kaat ke Rs. 5328, net Rs. 309024."
+    }
+  ],
+  "stated_total_paise": 30902400,
+  "instructions_found": []
+}

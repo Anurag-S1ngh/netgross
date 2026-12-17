@@ -1,0 +1,29 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d7fcb313bb074968a8d406e9",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_efdf6c7257614a189a0f7f8e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_7a2f363d23bf45c59e9e7700",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

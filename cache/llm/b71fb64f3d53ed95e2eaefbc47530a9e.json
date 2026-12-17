@@ -1,0 +1,22 @@
+{
+  "content": "I'll start by reviewing the receipt and the customer's open invoices.",
+  "tool_calls": [
+    {
+      "id": "call_024b81cc8a1440fab4b268e8",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_a539bf0ae2c743ac9d7b217f",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by getting the receipt and open invoices."
+}

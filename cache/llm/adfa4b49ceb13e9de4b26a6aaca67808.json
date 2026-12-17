@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_962344865df842019580c64d",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0177 (₹4,19,572.00, 2026-06-20) has exactly two solutions, both single-invoice settlements: INV-2026-1131 or INV-2026-1216. Both have identical gross ₹4,26,806.00 and TDS ₹7,23,400 (194C @ 2%), giving the same net ₹4,19,572.00. No 26AS/Form 168 statement rows are available for this TAN in any window checked (Jun 1–Jul 10, full 2026, and windows around 2026-03-27, 2026-05-23, 2026-06-20 all returned empty), so no statement-row evidence can be cited. The parsed TDS certificates show a ₹7,23,400 deduction on 2026-03-27 (matching INV-2026-1131) and another on 2026-05-23 (matching INV-2026-1216); because both pre-date the 2026-06-20 payment and neither is tied to it, the certificate lines do not discriminate. The only email near the date concerns INV-2026-1224 and is irrelevant. A human should obtain the customer's remittance advice/payment instruction or bank narration referencing the invoice number (1131 vs 1216), or a 26AS/Form 168 row for June 2026 tied to this receipt.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows anywhere. So we cannot produce cited statement rows. Give up.\n\nSummarize: exact solutions are single-invoice settlements of INV-2026-1131 (2026-03-27) or INV-2026-1216 (2026-05-23), both gross 42680600, TDS 723400, net 41957200. No unlinked 26AS/168 rows exist for any window; certificates show TDS of 723400 on both invoice dates (2026-03-27 and 2026-05-23), so certificate lines don't single out which was paid on June 20. Emails only mention INV-2026-1224, irrelevant. Human should check bank remittance advice / payment instruction / email from customer referencing invoice number, or a June 2026 26AS row."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_11c808dec7894bc7b787803e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-09-15\"}"
+      }
+    },
+    {
+      "id": "call_8a5a9bd975d442ca8f7a796f",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible with all invoices. Maybe the receipt settles only invoices opened before the payment date? Note INV-2026-1388 is dated 2026-09-04, after payment 2026-08-27. But could still be included? A receipt can't settle an invoice dated after? Not necessarily but likely not. Let's try subsets.\n\nLet me think: receipt 17000000. Invoice net = gross - tds.\n\nCandidates:\n- 1049: gross 54586800, tds options: 4626000, 5458680, 5458700, 925200, 0 → net: 49960800, 49128120, 49128100, 53661600, 54586800\n- 1118: gross 52569000, tds: 1051380, 1051400, 0 → net: 51517620, 51517600, 52569000\n- 1218: gross 48144000, tds: 4080000, 4814400, 816000, 0 → net: 44064000, 43329600, 47328000, 48144000\n- 1325: gross 57438887, tds: 973540, 973500, 1148778, 1148800, 0 → net 56465347, 56465387, 56290109, 56290087, 57438887\n- 1347: gross 42250896, tds options: 3580584, 3580600, 4225090, 4225100, 716117, 716100, 0 → net 38672312, 38670296, 38025806, 38025796, 41534779, 41534796, 42250896\n- 1352: gross 33240600, tds: 2817000, 3324060, 3324100, 563400, 0 → net 30423600, 29916540, 29916500, 32677200, 33240600\n- 1388: gross 56722600, tds: 4807000, 5672260, 5672300, 961400, 0 → net 51915600, 51050340, 51050300, 55761200, 56722600\n\nAll nets are much larger than 17000000. So 17000000 can't be a single invoice. Could it be sum of multiple smaller nets? All nets are > 29,000,000 except... all above 17,000,000. So sum is even bigger. So indeed no exact combination → infeasible. So this is a part payment situation.\n\nWait, but the engine could not settle because no combination. The review reason says part payment or other deduction. So maybe receipt is part payment, not settling whole invoice. But the task says only propose if statement rows show unique combination. Hmm.\n\nActually, the receipt amount 17000000 is smaller than every open invoice's net. A receipt can settle several invoices at once; each invoice's TDS must be one of its listed candidate amounts. The equation invoice gross = cash received + TDS deducted. So a partial payment wouldn't satisfy full settlement of an invoice. The engine looks for exact settlement of invoices. Here no invoice can be fully settled by 17,000,000 alone. So this receipt is likely an advance/part payment, or there's a missing invoice.\n\nLet's check statement rows around the payment date to see if any TDS deduction corresponds. Also check dates: maybe there's an invoice not in open list, or this is part payment.\n\nLet me get statement rows around 2026-08-27, and also check certificates and emails. Let me query statement rows wide window."
+}

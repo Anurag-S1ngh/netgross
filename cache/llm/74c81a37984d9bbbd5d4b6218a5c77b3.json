@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_8039b2d8fe484ee59f5cdf2d",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No statement rows (26AS/Form 168) exist for TAN BLRA79032F in any queried window (2025-01-01 to 2026-12-31), so the required row-level evidence cannot be cited. Only one open invoice fits (INV-2026-1001, gross ₹70,800, TDS ₹6,000, cash ₹64,800), and a Form 16A certificate line (cert INQTBBH, 2026-01-01, §194-I, amountPaid ₹60,000, TDS ₹6,000) corroborates it, but certificates alone are not admissible citation here. Human should check 26AS for a ₹6,000 TDS row dated around 2026-01-04 for this TAN to confirm the single candidate.\"}"
+      }
+    }
+  ]
+}

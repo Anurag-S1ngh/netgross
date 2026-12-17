@@ -1,0 +1,38 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_dfc31bb5fa0e4106baedd40e",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\",\"INV-2026-1131\",\"INV-2026-1178\",\"INV-2026-1180\",\"INV-2026-1216\"]}"
+      }
+    },
+    {
+      "id": "call_212b1f133fd040f0927b49f1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-15\",\"toDate\":\"2026-06-20\"}"
+      }
+    },
+    {
+      "id": "call_4a609261e45c465dbb21923b",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_e1027ff544194446a6007f20",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 20700000. Narration says INV 1178. Let's compute. Invoice 1178 gross 35848400. If cash = 20700000, then TDS = 35848400 - 20700000 = 15148400, which is not in candidates. So partial payment.\n\nLet me solveAllocation across all invoices to see exact combinations. Also check statement rows around date and certificates."
+}

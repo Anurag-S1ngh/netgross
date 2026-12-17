@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c192ebb1921042d38d35c863",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    },
+    {
+      "id": "call_5b8ec6118d39462698550f7a",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty for April. Certificates show lines. Let's think about the receipt amount 14,200,000 paise = ₹1,42,000.\n\nOpen invoices gross amounts:\n1010: 17,511,200 (₹1,75,112)\n1106: 38,774,800\n1127: 51,825,600\n1131: 17,133,600\n1144: 44,615,800\n1150: 36,910,400\n\nReceipt 14,200,000. Which invoices can net to that? Payments net of TDS = gross - tds. Let's compute net values.\n\nINV-1010: gross 17,511,200; TDS candidates 296,800 -> net 17,214,400; 350,224 -> 17,160,976; 350,200 -> 17,161,000; 0 -> 17,511,200. All > 14.2M.\n\nHmm, receipt 14.2M smaller than any single invoice net. But \"no combination nets to 1,42,000\" — maybe part payment. Wait review says part payment or other deduction. But we can also consider combinations including... Actually invoice 1131 gross 17,133,600, TDS 290,400 -> net 16,843,200. Still > 14.2M.\n\nHmm, none of the net amounts equals 14.2M. Let's check sums. Actually maybe with fixedTds some... Let's just call solveAllocation with all invoices.\n\nWait, note 14200000 might match a combination? Let's check: net of 1131 (16,843,200) vs receipt 14.2M no. Difference 2,643,200.\n\nMaybe solveAllocation reveals something. Let's call it. Also maybe solveAllocation works with subset and can include partial? Let's test. Also getStatementRows empty for April; maybe wider window. Statement rows are unlinked rows in 26AS/Form168 within date window — April returned none. Try March-June. Certificates had entries 2026-04-03 (INV-1144 gross 37,810,000, tds 756,200), 2026-04-07 (INV-1150 gross 31,280,000 tds 625,600), 2026-04-16 (amountPaid 35,940,000 tds 718,800, section 1024). Interesting—that 2026-04-16 entry: amountPaid 35,940,000, tds 718,800 = 2% of 35,940,000. Not matching any open invoice gross? Wait maybe 35,940,000 corresponds to some invoice not listed. Hmm.\n\nActually the receipt date 2026-04-18. Certificate 2026-04-16 amountPaid 35,940,000 tds 718,800. Net = 35,221,200. Hmm.\n\nWait but review reason \"no combination of C21's open invoices nets to ₹1,42,000\" — ₹1,42,000 = 14,200,000 paise. Could be part payment, so none of the invoices fit fully. But maybe receipt corresponds to an invoice partially, or maybe there are other invoices not open? Let's run solveAllocation and wider statement rows."
+}

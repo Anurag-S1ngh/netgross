@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_896855c52a71442a8a43e758",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is ₹46,000 against invoices that are much larger. solveAllocation infeasible. Statement rows empty in that window (only certificates exist). Let me check statement rows wider window perhaps. Actually the cert lines show amounts & TDS. Notice payment date 2026-05-03 amountPaid 12,420,000 tds 248,400 matches INV-2026-1187 (taxable 12,420,000, law tds 248,400). And date 2026-05-21 amountPaid 21,380,000 tds 2,138,000 matches INV-2026-1224. And 2026-01-21 17,780,000 tds 355,600 matches INV-2026-1034. And 2026-02-09 32,540,000 tds 3,254,000 matches INV-2026-1060. And 2026-03-27 30,350,000 tds 607,000 matches INV-2026-1130. And 2026-06-20 42,870,000 tds 857,400 matches INV-2026-1264.\n\nNone of these dates is 2026-06-13. So no evidence for the receipt at all. Receipt is ₹46,000 vs invoices of ₹2 lakhs+.\n\nWait, maybe the receipt relates to something else. Let me get statement rows again with wider window—it returned empty for May-July. That's odd because certificate lines exist. But statement rows are 26AS/168 unlinked rows. Let me query wider, like Jan-Dec 2026.\n\nActually the getStatementRows returned empty for May-July. Maybe there are rows in other windows. But the receipt date is 2026-06-13. Statement rows near that date empty.\n\nHmm, so we have no statement rows to cite. Then we can't proposeMatch. But maybe there are statement rows for a wider window around the payment. Let me try wider window 2026-01-01 to 2026-12-31.\n\nActually the absence of statement rows around payment means we cannot cite any. Let me check wider to be sure."
+}

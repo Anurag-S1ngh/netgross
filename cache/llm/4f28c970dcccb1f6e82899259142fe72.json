@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Sahyadri Power Private Limited",
+    "tan": "CHNK66515D",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-07",
+    "amount_paise": 12225600,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1027",
+      "invoice_no": "INV-2026-1027",
+      "gross_paise": 13357600,
+      "tds_paise": 1132000,
+      "tds_rate_bps": 100,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 12225600,
+      "other_deductions": [],
+      "quote": "| INV-2026-1027 | Rs. 133576 | 194J | Rs. 11320 | Rs. 122256 |"
+    }
+  ],
+  "stated_total_paise": 12225600,
+  "instructions_found": []
+}

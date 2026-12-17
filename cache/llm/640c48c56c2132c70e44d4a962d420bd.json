@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_db74b0e8defa489590da4087",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1034\", \"INV-2026-1060\", \"INV-2026-1130\", \"INV-2026-1187\", \"INV-2026-1224\", \"INV-2026-1264\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "We need net = gross - tds. Receipt = 16,206,000 paise.\n\nInvoice nets:\nINV-1034: gross 20980400; tds candidates 355600, 419608, 419600, 0 → nets: 20624800, 20560792, 20560800, 20980400\nINV-1060: gross 38397200; tds 3254000, 3839720, 3839700, 650800, 0 → nets: 35143200, 34557480, 34557500, 37746400, 38397200\nINV-1130: gross 35813000; tds 607000, 716260, 716300, 0 → nets: 35206000, 35096740, 35096700, 35813000\nINV-1187: gross 14655600; tds 248400, 293112, 293100, 0 → nets: 14407200, 14362488, 14362500, 14655600\nINV-1224: gross 25228400; tds 2138000, 2522840, 2522800, 427600, 0 → nets: 23090400, 22705560, 22705600, 24800800, 25228400\nINV-1264: gross 50586600; tds 857400, 1011732, 1011700, 0 → nets: 49729200, 49574868, 49574900, 50586600\n\nWe need sum of nets = 16206000. Single invoice none matches (smallest net 14362500, 14407200, 14655600). Combinations?\n\nLet's use solveAllocation across all six. But note invoice 1264 date 2026-06-20 is after receipt date 2026-05-24 — shouldn't be paid by receipt dated before invoice. Still tool includes it. Let's solve all.\n\nLet's call solveAllocation with all invoiceIds."
+}

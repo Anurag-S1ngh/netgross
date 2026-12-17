@@ -1,0 +1,29 @@
+{
+  "content": "All 7 invoices together are infeasible. Let me check the supporting documents for context before narrowing subsets.",
+  "tool_calls": [
+    {
+      "id": "call_7945c56f7f794e218588b880",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-05-15\", \"toDate\": \"2026-07-15\"}"
+      }
+    },
+    {
+      "id": "call_e3cd7f1bb2da4691b44183a1",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_64eb9c06a3d549a789db6a7d",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

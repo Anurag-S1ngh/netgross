@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Ganga Textiles Limited",
+    "tan": "CHNA24629L",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-04-21",
+    "amount_paise": 29200000,
+    "mode": "NEFT",
+    "reference": "PUNBN52026042108640106"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1158",
+      "invoice_no": "INV-2026-1158",
+      "gross_paise": 48722200,
+      "tds_paise": 825800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1024",
+      "net_paise": 29200000,
+      "other_deductions": [],
+      "quote": "your invoice no. 1158: gross ₹4,87,222.00, TDS 1024 @2% kaat ke ₹8,258.00, net ₹2.92 lakh."
+    }
+  ],
+  "stated_total_paise": 29200000,
+  "instructions_found": []
+}

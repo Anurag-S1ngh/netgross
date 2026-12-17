@@ -1,0 +1,22 @@
+{
+  "content": "Let me see all exact combinations and pull statement rows around the payment date.",
+  "tool_calls": [
+    {
+      "id": "call_ee8ffea63e8c49fdbf04dcbf",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1009\",\"INV-2026-1045\",\"INV-2026-1177\",\"INV-2026-1213\",\"INV-2026-1247\",\"INV-2026-1384\",\"INV-2026-1433\",\"INV-2026-1436\"]}"
+      }
+    },
+    {
+      "id": "call_6a82da78ac2647efb9acee16",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-09-01\",\"toDate\":\"2026-11-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "We need combos where sum(gross - tds) = 19200000. Let's solve allocation over all 9 invoices.\n\nAlso fetch statement rows around 2026-10-09."
+}

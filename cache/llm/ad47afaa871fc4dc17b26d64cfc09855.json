@@ -1,0 +1,14 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_enf6us6tc84jgq288ps38it0",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-04-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in Feb10-Mar5 window. Certificate lines show entries. Interesting: certificate lines with dates and amounts. These are TDS certificates, not 26AS rows, but cited rows must be statement rows? Rule: \"Only call proposeMatch if you cite statement rows\". Hmm, but also \"strongest evidence is a TDS row in the statements (26AS / Form 168)\". Statement rows query returned empty. Certificate lines are not statement rows? citedRowIds must be statement rows. Let me query wider date range for statement rows perhaps.\n\nWait, the certificate lines include entries with dates around payment. Notice 2026-02-19 amountPaid 13120000, tds 1312000. That's between 1078 (Feb18) and receipt Feb20. 1312000 TDS. Hmm.\n\nLet's think: invoice 1078 gross 29641600, taxable 25120000. Certificate shows 2026-02-18 amountPaid 25120000 tds 2512000 (matches law model). But there's another on 2026-02-19 amountPaid 13120000 tds 1312000. That corresponds to what? 13120000*10% = 1312000. Could be part of some invoice? Hmm.\n\nAlso statement rows empty in window. Maybe query a wider window around, or exact date. Let me get statement rows across FY 2026-01-01 to 2026-04-30."
+}

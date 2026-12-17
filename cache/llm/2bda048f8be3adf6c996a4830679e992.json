@@ -1,0 +1,13 @@
+{
+  "content": "No statement rows exist anywhere in 26AS/Form 168 for this TAN, and no emails. The certificates don't discriminate either. I'll hand this to a human.",
+  "tool_calls": [
+    {
+      "id": "call_337e28662b7b459e932acde3",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0170 (₹2,76,394.00, 06-Jun-2026) has exactly two exact allocations, both fixing INV-2026-1182 at TDS ₹1,874 (cash ₹91,818) plus one of two identical-gross invoices: either INV-2026-1208 (gross ₹2,05,084, TDS ₹20,508) or INV-2026-1246 (gross ₹2,05,084, TDS ₹20,508). No 26AS/Form 168 statement rows exist for TAN MUMS16925X in any window (searched 2025-04-01 to 2027-03-31), and emails are empty, so nothing can be cited to break the tie. The parsed TDS certificate lines contain both a 12-May-2026 deduction (₹20,508 / ₹2,05,084) and a 03-Jun-2026 deduction (₹20,508 / ₹2,05,084) — one matching each candidate invoice — and neither is dated near the 06-Jun-2026 payment, so they cannot identify which invoice this NEFT actually settled. Human should check the customer's 26AS/Form 168 challan-level detail for 03-Jun/06-Jun-2026, the bank remittance advice referencing the invoice number, or the invoice receipt ledger to see which of INV-2026-1208 vs INV-2026-1246 remains open.\"}"
+      }
+    }
+  ]
+}

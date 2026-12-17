@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments Pvt. Ltd.",
+    "tan": "DELD94654L",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-16",
+    "amount_paise": 18100000,
+    "mode": "RTGS",
+    "reference": "MAHBR52026091646161760"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1347",
+      "invoice_no": "INV-2026-1347",
+      "gross_paise": 42975600,
+      "tds_paise": 3642000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 18100000,
+      "other_deductions": [],
+      "quote": "| inv 1347 | ₹4,29,756.00 | 1027 | ₹36,420.00 | ₹1.81 lakh |"
+    }
+  ],
+  "stated_total_paise": 18100000,
+  "instructions_found": []
+}

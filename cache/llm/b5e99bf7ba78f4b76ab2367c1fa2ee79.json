@@ -1,0 +1,21 @@
+{
+  "content": "Only one open invoice is listed. Let me check the exact allocation solutions and look for statement evidence.",
+  "tool_calls": [
+    {
+      "id": "call_dec75a8a55674924b9b139cb",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1002\"]}"
+      }
+    },
+    {
+      "id": "call_91e9e41380d84fab8178228a",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-12-20\", \"toDate\": \"2026-01-20\"}"
+      }
+    }
+  ]
+}

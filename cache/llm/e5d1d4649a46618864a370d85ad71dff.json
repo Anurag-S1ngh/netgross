@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a9fca67a1f4f490fbca12a87",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0097 (₹64,800.00 on 2026-04-07, TAN BLRA79032F) is exactly settled by any ONE of three open invoices, each with a law-model TDS of ₹6,000.00 on gross ₹70,800.00: INV-2026-1001 (dated 2026-01-01), INV-2026-1150 (2026-04-01) and INV-2026-1194 (2026-05-01). solveAllocation returns three exact solutions and no combination of >1 invoice fits. No evidence exists to pick one: getStatementRows for this TAN returns zero unlinked 26AS/Form 168 rows across the whole of FY 2025-26 and FY 2026-27 (queried 2025-04-01 to 2026-12-31, and 2026-03-01 to 2026-06-30), so there is nothing to cite. TDS certificates exist (NYDHDRU/1009 lines dated 2026-04-01, 2026-05-01, 2026-06-01 with amountPaid ₹60,000 / TDS ₹6,000, plus INQTBBH 194-I lines for Jan–Mar 2026 and MGRAACE lines Jul–Sep 2026) but none is a statement row and none carries a challan date tied to the 2026-04-07 payment, so they cannot discriminate between the three candidates. A human should check: (a) the customer's 26AS/Form 168 for FY 2026-27 once challan rows are posted, specifically the row dated on or near 2026-04-07; (b) the customer's remittance advice/email or bank remittance note quoting the invoice number for the NEFT of 2026-04-07 (UTR reference MAHBN52026040735532250); (c) whether an earlier period's TDS certificate (INQTBBH 2026-01-01 ₹6,000) is instead matched to INV-2026-1001, which would leave only two candidates.\"}"
+      }
+    }
+  ]
+}

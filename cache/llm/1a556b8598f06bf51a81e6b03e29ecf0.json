@@ -1,0 +1,53 @@
+{
+  "deductor": {
+    "name": "Rajhans Steel Pvt. Ltd.",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-07-11",
+    "amount_paise": 33976400,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1257",
+      "invoice_no": "INV-2026-1257",
+      "gross_paise": 16413800,
+      "tds_paise": 278200,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 16135600,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1257\nTaxable value: ₹1,39,100.00\nGST: ₹25,038.00\nInvoice gross: ₹1,64,138.00\nTDS under 194J @2%: ₹2,782.00\nNet paid: ₹1,61,356.00"
+    },
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1241",
+      "invoice_no": "INV-2026-1241",
+      "gross_paise": 10325000,
+      "tds_paise": 175000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 10150000,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1241\nTaxable value: ₹87,500.00\nGST: ₹15,750.00\nInvoice gross: ₹1,03,250.00\nTDS under 194J @2%: ₹1,750.00\nNet paid: ₹1,01,500.00"
+    },
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1288",
+      "invoice_no": "INV-2026-1288",
+      "gross_paise": 7823400,
+      "tds_paise": 132600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 7690800,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1288\nTaxable value: ₹66,300.00\nGST: ₹11,934.00\nInvoice gross: ₹78,234.00\nTDS under 194J @2%: ₹1,326.00\nNet paid: ₹76,908.00"
+    }
+  ],
+  "stated_total_paise": 33976400,
+  "instructions_found": []
+}

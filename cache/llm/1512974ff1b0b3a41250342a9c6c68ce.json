@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_686757583b364b208f3e47af",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\"]}"
+      }
+    },
+    {
+      "id": "call_05957f560bd14d22bb3afce9",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1178\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows always empty. Maybe for this customer's TAN (KOLA03983L) no 26AS rows? Certificate lines are separate.\n\nWe need determine what combination could be intended. Let's inspect invoice nets and candidate TDS for subsets. Since receipt < each invoice, maybe the allocation is over invoice \"net\" amounts? Wait maybe the \"receipt\" amount could be the gross invoice... no.\n\nHold on. Perhaps listOpenInvoices gross are in paise; 45630600 = ₹456,306.00. Receipt 8,648,400 = ₹86,484.00. Yes smaller.\n\nCould there be an invoice missing from open list? We can't add ids. Maybe the receipt settles combinations of invoices where only part of each invoice is paid? But solveAllocation exact allocation over chosen open invoices likely uses full gross. We need perhaps find subset where cash + TDS sums to... no.\n\nLet's try solveAllocation for subsets anyway, maybe maybe gross minus TDS for some invoice... Let's compute nets quickly:\n1024: gross 45,630,600; tds options 773,400 / 912,612 / 912,600 / 0 -> net 44,857,200 / 44,717,988 / 44,718,000 / 45,630,600\n1075: gross 38,916,400; 659,600 / 778,328 / 778,300 / 0 -> 38,256,800 / 38,138,072 / 38,138,100 / 38,916,400\n1131: 42,680,600; 723,400 / 853,612 / 853,600 / 0 -> 41,957,200 / 41,826,988 / 41,827,000 / 42,680,600\n1178: 35,848,400; 3,038,000 / 3,584,840 / 3,584,800 / 607,600 / 0 -> 32,810,400 / 32,263,560 / 32,263,600 / 35,240,800 / 35,848,400\n1180: 15,918,200; 269,800 / 318,364 / 318,400 / 0 -> 15,648,400 / 15,599,836 / 15,599,800 / 15,918,200\n1216: 42,680,600; same as 1131 -> 41,957,200 / 41,826,988 / 41,827,000 / 42,680,600\n\nAll way > 8,648,400. So receipt cannot fully settle any combination.\n\nUnless solveAllocation supports partial payments? Let's test a single invoice to see. E.g. solveAllocation with invoiceIds [1024]. Return infeasible?"
+}

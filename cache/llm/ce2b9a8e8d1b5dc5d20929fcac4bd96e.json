@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_83cc7393be024e03b7f4c655",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-15\",\"toDate\":\"2026-10-15\"}"
+      }
+    },
+    {
+      "id": "call_a19c6a6dfe1f49bbaa951e87",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_de140310864146439e14c9b6",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let's find statements around receipt date 2026-09-16. Also get certificate lines and emails."
+}

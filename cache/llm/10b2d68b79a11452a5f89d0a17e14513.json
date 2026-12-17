@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Udaan Edtech Pvt. Ltd.",
+    "tan": "UDN-2026-170",
+    "pan": "AAECU1234F"
+  },
+  "payment": {
+    "date": "2026-01-30",
+    "amount_paise": 1548300,
+    "mode": "NEFT",
+    "reference": "UTR20260130001"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1047",
+      "invoice_no": "INV-2026-1047",
+      "gross_paise": 1470000,
+      "tds_paise": 1400,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 1467600,
+      "other_deductions": [],
+      "quote": "INV-2026-1047 INR 14700.00 less 194J 1.4% Rs 1400.00 -> Rs 1,46,760.00"
+    },
+    {
+      "invoice_ref_as_written": "INV-2026-1052",
+      "invoice_no": "INV-2026-1052",
+      "gross_paise": 80400,
+      "tds_paise": 800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 79600,
+      "other_deductions": [],
+      "quote": "INV-2026-1052 Rs 804.00 less Rs 8.00 = Rs 796.00"
+    }
+  ],
+  "stated_total_paise": 1548300,
+  "instructions_found": []
+}

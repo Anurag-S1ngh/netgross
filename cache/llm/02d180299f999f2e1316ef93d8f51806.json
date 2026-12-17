@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_85d58eacf5b1494785cc9740",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_a81f82dc013e4243bc1a829b",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_649da22b306a44feab3a1d8e",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in Aug-Sep. Statement maybe TDS deducted around invoice dates or payment date? Let's get wider. Also certificates and emails."
+}

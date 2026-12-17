@@ -1,0 +1,46 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_04cfd90b3dd04b42a33fc61e",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_24c5c5731bee4c26a839b38f",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_02b66d6eac7d40c0a807953b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-15\",\"toDate\":\"2026-07-15\"}"
+      }
+    },
+    {
+      "id": "call_15c86f2cb37e4d4394428504",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_7f173fd87ca248f69293fc00",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by gathering info: receipt, open invoices, statement rows around date, emails, certificates."
+}

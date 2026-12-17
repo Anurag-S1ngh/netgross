@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_073cbe351e9a4f45a92d0d38",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1095\",\"INV-2026-1143\"]}"
+      }
+    },
+    {
+      "id": "call_e6f7146165404b51a90f1d31",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-20\",\"toDate\":\"2026-03-20\"}"
+      }
+    }
+  ],
+  "reasoning_content": "We have two invoices only? Both 7080000 gross. Receipt 6480000. Let's see: 7080000 - 600000 = 6480000. Both invoices could have tds 600000. Two combinations: either invoice 1095 or 1143 paid alone with tds 600000.\n\nWait \"2+ combinations of C12's open invoices fit exactly.\" Let me solveAllocation.\n\nAlso check statement rows around 2026-03-06. Dates: INV-1095 dated 2026-03-01, INV-1143 dated 2026-04-01 (after payment date!). Interesting. Payment on 2026-03-06 before invoice 1143 date. So likely 1095.\n\nLet me call solveAllocation and getStatementRows."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Aravalli Mining LLP",
+    "tan": "AHMA26329Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-01-16",
+    "amount_paise": 13500000,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1006",
+      "invoice_no": "INV-2026-1006",
+      "gross_paise": 14750000,
+      "tds_paise": 1250000,
+      "tds_rate_bps": 1200,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": null,
+      "net_paise": 13500000,
+      "other_deductions": [],
+      "quote": "inv 1006 | INR 147500 | TDS 194J @ 10% | TDS Rs 14750 | Net Rs 132750"
+    }
+  ],
+  "stated_total_paise": 13500000,
+  "instructions_found": []
+}

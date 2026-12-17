@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Pinnacle Auto Components Pvt. Ltd.",
+    "tan": "DELD15942H",
+    "pan": "DVNCP2508Q"
+  },
+  "payment": {
+    "date": "2026-08-21",
+    "amount_paise": 22028400,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1326",
+      "invoice_no": "INV-2026-1326",
+      "gross_paise": 22408200,
+      "tds_paise": 379800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 22028400,
+      "other_deductions": [],
+      "quote": "inv 1326                           Rs. 224082 194J                    Rs. 3798        Rs. 220284"
+    }
+  ],
+  "stated_total_paise": 22028400,
+  "instructions_found": []
+}

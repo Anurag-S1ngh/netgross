@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_8b0462b0d2644fc8b81c162a",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No exact allocation exists: the receipt is 9,243,200 paise (₹92,432), but every open invoice's minimum net-of-TDS amount is far larger (smallest is INV-2026-1131 at 16,790,900 using gross_base; its law-TDS net is 16,843,200). No non-empty subset of the 6 open invoices (INV-2026-1010, -1106, -1127, -1131, -1144, -1150) can net to the receipt, so solveAllocation is infeasible and no proposeMatch is valid. Evidence suggests a PART PAYMENT of INV-2026-1131: the narration ends \\\"/1131\\\", and 16,843,200 (gross 17,133,600 − law TDS 290,400, confirmed by Form 16A certificate dated 2026-03-24, amountPaid 14,520,000/TDS 290,400) minus 9,243,200 leaves exactly 7,600,000 (₹76,000). Statement rows (26AS/168) returned empty and there were no emails. Human should confirm with the customer's ledger/part-payment advice or the receipt for the remaining ₹76,000 against INV-2026-1131 (and verify whether any other invoice was split). Insufficient evidence for an exact full-settlement match.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed: INV-1131 with law TDS still needs net 16,843,200 > 9,243,200. Infeasible.\n\nAlso, statement rows empty, emails empty. So the only signal is certificate + narration + exact remainder 7,600,000.\n\nGive up with human note."
+}

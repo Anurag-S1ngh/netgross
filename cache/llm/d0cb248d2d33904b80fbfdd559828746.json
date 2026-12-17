@@ -1,0 +1,30 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_snnkyqnaq4fb39rdolt6y0nm",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-02-10\", \"toDate\": \"2026-03-05\"}"
+      }
+    },
+    {
+      "id": "call_01_dywwbmb3imyb2u2vp7kjvmmm",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_02_3anuiii2myud65mcpk1y9an7",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 8644800. Need to net invoices. Let's consider possible subsets where sum(gross - tds) = 8644800.\n\nInvoice nets (gross - various tds):\n1007: 21900800 - {1856000,2190080,2190100,371200,0} = {20044800,19710720,19710700,21529600,21900800}\n1024: 38196600 - {3237000,3819660,3819700,647400,0} = {34959600,34376940,34376900,37549200,38196600}\n1064: 47624800 - {952496,952500,0} = {46672304,46672300,47624800}\n1078: 29641600 - {2512000,2964160,2964200,502400,0} = {27129600,26677440,26677400,29139200,29641600}\n1101: 49099800 - {...} = {44938800,44189820,44189800,48267600,49099800}\n\nNone of single invoices = 8644800. Two invoices min: smallest net is 19710700 > 8644800. So no combination! Wait, review reason says no combination nets to 8644800. Indeed all invoices are much larger. Hmm, 8644800 is small. So part payment? The task says find evidence from statement rows to single out one combination. But no exact combination exists. Unless... maybe TDS deduction reduces and part payment? Let me reconsider.\n\nActually maybe the receipt settles part of invoices? But rule: invoice gross = cash + TDS. A receipt can settle several invoices at once. The engine only exact matches. Here receipt much smaller than any invoice. So no exact combination. Maybe statement rows show something.\n\nWait, maybe there's a TDS row showing a deduction amount around this payment date. Let's check statement rows and certificate lines and emails."
+}

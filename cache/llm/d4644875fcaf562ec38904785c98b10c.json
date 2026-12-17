@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_0ce201efc8bf4d9781418e4d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows returned empty for Jan-Feb 2026. Interesting — certificate lines show TDS for the invoices.\n\nCertificate lines (Q4 FY2025-26, cert JUXROLF):\n- 2026-01-07: amountPaid 18560000, tds 1856000, 194J → corresponds to INV-2026-1007 taxable 18560000, tds 1856000 (law model).\n- 2026-01-15: amountPaid 32370000, tds 3237000, 194J → INV-2026-1024 taxable 32370000, tds 3237000.\n- 2026-02-09: amountPaid 47624800, tds 952500, 194C → INV-2026-1064 gross 47624800, tds 952500.\n- 2026-02-18: amountPaid 25120000, tds 2512000, 194J → INV-2026-1078 taxable 25120000, tds 2512000.\n- 2026-02-19: amountPaid 13120000, tds 1312000 — no invoice.\n- 2026-03-01: 41610000, tds 4161000 — no invoice.\n\nThese are certificates, not statement rows. Statement rows query returned []. Maybe need to widen date window? The tool says \"Unlinked rows of this customer's TAN in the merchant's 26AS / Form 168 within a date window.\" I queried Jan 1 to Feb 28 2026 and got []. Hmm. Maybe rows have dates different. Let me try wider or around receipt date.\n\nWait — the statement rows may be dated by credit date. Let me query a broader window, e.g., 2025-10-01 to 2026-06-30. But note rules: citedRowIds must be statement rows. Currently none.\n\nLet me try getStatementRows with wide window."
+}

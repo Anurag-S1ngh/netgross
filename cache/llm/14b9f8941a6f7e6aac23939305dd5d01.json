@@ -1,0 +1,46 @@
+{
+  "content": "I'll start by gathering the receipt details, open invoices, and related evidence in parallel.",
+  "tool_calls": [
+    {
+      "id": "call_69794a7ce0b241819e0fa1a9",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1e23f07b39e344f8822aabb1",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_a23bf712833a4da9825e9f25",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-09\",\"toDate\":\"2026-03-29\"}"
+      }
+    },
+    {
+      "id": "call_3108be8784fb43ca977edb93",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_ae8e09035a3d4fdfbde510d3",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me investigate. Start by getting receipt, open invoices, statement rows, emails, certificates."
+}

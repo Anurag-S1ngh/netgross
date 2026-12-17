@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a9d33a4059ee4e36a97995a7",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Two open invoices — INV-2026-1044 (gross ₹18,998, dated 2026-01-23) and INV-2026-1094 (gross ₹18,998, dated 2026-02-26) — both fit receipt RCPT-0015 (₹18,998 on 2026-02-06) at TDS 0, so solveAllocation returns two exact solutions. getStatementRows for Kaveri Agrotech (TAN DELA61676A) returned no rows for Jan–Feb 2026 or Oct 2025–Jun 2026, so there is no 26AS/Form 168 row to pin the payment to an invoice. Certificates only show unrelated entries (e.g. 194C TDS ₹218,800 on ₹10,938,149 dated 2026-03-25; Q2 TY2026-27 rows at 2%), none matching a ₹18,998 invoice at 0 TDS. The only internal signal is chronology: INV-2026-1094 was raised 2026-02-26, after the 2026-02-06 payment, so INV-2026-1044 is the likely match — but that is inference, not statement evidence. A human should confirm from Kaveri Agrotech's 26AS/TDS statement or a remittance advice that the 2026-02-06 IMPS payment (ref 603746647681) was against INV-2026-1044.\"}"
+      }
+    }
+  ]
+}

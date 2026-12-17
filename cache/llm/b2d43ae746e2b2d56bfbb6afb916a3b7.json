@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Quantum Insurance Brokers Private Limited",
+    "tan": "PNEA29155D",
+    "pan": "HVQCQ2048X"
+  },
+  "payment": {
+    "date": "2026-06-30",
+    "amount_paise": 37386800,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "2026/1193",
+      "invoice_no": "INV-2026-1193",
+      "gross_paise": 20012800,
+      "tds_paise": 339200,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J @ 2%",
+      "net_paise": 19673600,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1193: invoice gross ₹2,00,128.00; TDS u/s 194J @2%: ₹3,392.00; net paid ₹1,96,736.00"
+    },
+    {
+      "invoice_ref_as_written": "2026/1262",
+      "invoice_no": "INV-2026-1262",
+      "gross_paise": 18018600,
+      "tds_paise": 305400,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J @ 2%",
+      "net_paise": 17713200,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1262: invoice gross ₹1,80,186.00; TDS u/s 194J @2%: ₹3,054.00; net paid ₹1,77,132.00"
+    }
+  ],
+  "stated_total_paise": 37386800,
+  "instructions_found": []
+}

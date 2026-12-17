@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Brahmaputra Tea Limited",
+    "tan": "PNEA95804S",
+    "pan": "QSMCB4413O"
+  },
+  "payment": {
+    "date": "2026-02-07",
+    "amount_paise": 12377200,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1038",
+      "invoice_no": "INV-2026-1038",
+      "gross_paise": 12590600,
+      "tds_paise": 213400,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J @2%",
+      "net_paise": 12377200,
+      "other_deductions": [],
+      "quote": "1) Bill No. 2026/1038\nTaxable value: Rs. 106700\nGST: Rs. 19206\nInvoice gross: Rs. 125906\nTDS under 194J @2%: Rs. 2134\nNet paid: Rs. 123772"
+    }
+  ],
+  "stated_total_paise": 12377200,
+  "instructions_found": []
+}

@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7b6966c56477409a988fbdec",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_44e0695790104e40a6d43bdb",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_5e443bd6d0714f1fa68c3715",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-20\",\"toDate\":\"2026-08-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by getting the receipt and open invoices, and statement rows around the date."
+}

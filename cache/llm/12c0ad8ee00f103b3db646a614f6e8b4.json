@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Orchid Software Labs Limited",
+    "tan": "PNEA18101X",
+    "pan": "QKLCO3057V"
+  },
+  "payment": {
+    "date": "2026-08-07",
+    "amount_paise": 4717600,
+    "mode": "RTGS",
+    "reference": "YESBR52026080713501360"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1260",
+      "invoice_no": "INV-2026-1260",
+      "gross_paise": 2088600,
+      "tds_paise": 213000,
+      "tds_rate_bps": 200,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1024",
+      "net_paise": 1875600,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1260: invoice gross ₹20,886.00; TDS u/s 1024 @2%: ₹2,130.00; net paid ₹18,756.00"
+    },
+    {
+      "invoice_ref_as_written": "1279",
+      "invoice_no": "INV-2026-1279",
+      "gross_paise": 2891000,
+      "tds_paise": 49000,
+      "tds_rate_bps": 200,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1024",
+      "net_paise": 2842000,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1279: invoice gross ₹28,910.00; TDS u/s 1024 @2%: ₹490.00; net paid ₹28,420.00"
+    }
+  ],
+  "stated_total_paise": 4717600,
+  "instructions_found": []
+}

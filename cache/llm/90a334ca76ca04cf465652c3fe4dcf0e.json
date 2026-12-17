@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Jaipur Gems Exports India Private Limited",
+    "tan": "BLRK98879I",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-06-19",
+    "amount_paise": 5680800,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1244",
+      "invoice_no": "INV-2026-1244",
+      "gross_paise": 6206800,
+      "tds_paise": 526000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 5680800,
+      "other_deductions": [],
+      "quote": "| INV-2026-1244 | ₹62,068.00 | 1027 | ₹5,260.00 | ₹56,808.00 |"
+    }
+  ],
+  "stated_total_paise": 5680800,
+  "instructions_found": []
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_be83be065e514213a987e0a4",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\",\"INV-2026-1131\",\"INV-2026-1178\",\"INV-2026-1180\",\"INV-2026-1216\"]}"
+      }
+    },
+    {
+      "id": "call_e0e109c6cb1747eda3cfd13a",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-07-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt amount 12110400. Let's find combinations. Let me solve allocation over all invoices."
+}

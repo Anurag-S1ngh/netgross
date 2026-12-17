@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_78d94925432540a694cd1bdc",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-06-15\"}"
+      }
+    },
+    {
+      "id": "call_6a633b9ea8e94e44ab674fab",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Three candidate invoices, each could be settled with tds 600000. Need statement rows around 2026-05-09 to disambiguate. Let's get statement rows within a window, say 2026-04-01 to 2026-06-01. Also could get certificate lines and emails. Let's fetch statement rows."
+}

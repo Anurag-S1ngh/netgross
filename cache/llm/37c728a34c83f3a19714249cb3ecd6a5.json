@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_76afk6u1davon9rxl55805g5",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1007\", \"INV-2026-1024\", \"INV-2026-1064\", \"INV-2026-1078\", \"INV-2026-1101\", \"INV-2026-1390\", \"INV-2026-1434\"]}"
+      }
+    },
+    {
+      "id": "call_01_xyv41atpi8dv20jew08f1ami",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-10-20\", \"toDate\": \"2026-11-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The narration mentions \"PAYMENT INV 2026 1434\" — so INV-2026-1434. But the receipt amount is 14800000, way less than invoice gross 41453400. Let me solve allocations.\n\nLet me check solveAllocation over all invoices. Also statement rows around date."
+}

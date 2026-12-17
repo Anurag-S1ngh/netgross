@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6f0d4988dc9e410888ce0b1f",
+      "type": "function",
+      "function": {
+        "name": "proposeMatch",
+        "arguments": "{\"lines\":[{\"invoiceId\":\"INV-2026-1128\",\"tds\":619300}],\"citedRowIds\":[],\"reasoning\":\"solveAllocation over all open invoices of C01 (INV-2026-1128 and INV-2026-1182) returns a single exact solution: INV-2026-1128 (gross 30963200) with TDS 619300 and cash 30343900 = receipt amount. INV-2026-1182 alone is infeasible; pinning TDS 619300 on INV-2026-1128 keeps the same unique solution. No unlinked 26AS/Form 168 statement rows exist for this TAN in any window queried, so there are no statement rows to cite; the customer's Form 131/16A certificate lines (certificate OTZPJEG, challan 66735, dated 2026-03-24, amountPaid 30963200, TDS 619300, section 194J) independently corroborate this invoice's TDS of 619300.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Unique. Now propose. citedRowIds: empty, since no statement rows exist. Certificates corroborate: line OTZPJEG dated 2026-03-24 amountPaid 30963200 tds 619300.\n\nWait: could I cite certificate lines as row ids? No ids available besides certificateNo/challanSerial; inventing an id string like \"OTZPJEG-66735\" would be inventing an id. Avoid.\n\nCall proposeMatch with citedRowIds []."
+}

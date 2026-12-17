@@ -1,0 +1,21 @@
+{
+  "content": "No 26AS rows in that window. Let me widen the statement query across the full range.",
+  "tool_calls": [
+    {
+      "id": "call_7148e7f468e74411b3b9e2a8",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_9e427d663c024e7f84b9ec9d",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1001\", \"INV-2026-1150\", \"INV-2026-1194\"]}"
+      }
+    }
+  ]
+}

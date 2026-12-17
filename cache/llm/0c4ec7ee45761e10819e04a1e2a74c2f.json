@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_377427b5331d4759ba808d79",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1189\",\"INV-2026-1345\",\"INV-2026-1358\",\"INV-2026-1362\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me solve all allocations over open invoices. The receipt narration says INV 1358, but let's compute.\n\nLet me call solveAllocation on all invoices."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2b7b9ee12d8c41c9a25039e7",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1005\",\"INV-2026-1203\",\"INV-2026-1320\",\"INV-2026-1347\",\"INV-2026-1378\"]}"
+      }
+    },
+    {
+      "id": "call_30bd9d77c02148c2b8b3ed73",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-18\",\"toDate\":\"2026-08-26\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The narration mentions \"INV 1320\". Invoice INV-2026-1320 gross is 20661800. Receipt is 12500000, less than gross. So part payment? Or maybe combination.\n\nLet me solveAllocation on all invoices. Also receipt is 12500000. Let me check invoice 1320: gross 20661800. Cash 12500000 => TDS = 8161800, which is not a candidate (candidates: 1751000, 2066180, 2066200, 350200, 0). So no.\n\nMaybe combination of smaller invoices. Let me think: any single invoice gross ~12500000? Invoice 1378 gross 16272200, dated 2026-08-25 which is AFTER receipt date 2026-08-22. So probably not that one. Let's run solveAllocation with all invoices.\n\nAlso get statement rows around 2026-08-22. Let me do both."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_3c6d76e76c624adfb5bb2369",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1009\",\"INV-2026-1045\",\"INV-2026-1177\",\"INV-2026-1213\",\"INV-2026-1247\"]}"
+      }
+    },
+    {
+      "id": "call_890a5b27488e463fae9d96dd",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-15\",\"toDate\":\"2026-07-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt is 15100000 paise. Let me look at invoices. No combination nets to 15100000. Let me solve allocations across all invoices to see.\n\nActually, let me check statement rows and certificates, emails too. But first let me understand amounts.\n\nInvoice gross amounts: 29205000, 35754000, 16248600, 32438200, 31329000. All larger than 15100000. So a single invoice's net could be less than gross. E.g., INV-2026-1177 gross 16248600, minus TDS 1377000 = 14871600; minus 1624860 = 14623740; minus 275400=15973200; minus 0=16248600. None = 15100000. Hmm.\n\nMaybe part payment. Let me try solveAllocation with all invoices."
+}

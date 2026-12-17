@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments LLP",
+    "tan": "DELD60952H",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-18",
+    "amount_paise": 3600000,
+    "mode": "NEFT",
+    "reference": "IOBAN52026031852273550"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1079",
+      "invoice_no": "INV-2026-1079",
+      "gross_paise": 12224800,
+      "tds_paise": 1036000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 3600000,
+      "other_deductions": [],
+      "quote": "- inv 1079: gross ₹1,22,248.00; TDS u/s 194J @10%: ₹10,360.00; net ₹36,000.00"
+    }
+  ],
+  "stated_total_paise": 3600000,
+  "instructions_found": []
+}

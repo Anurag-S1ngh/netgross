@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_8b3e5ce82f224ae399e75c66",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0039 (₹1,84,000.00, 2026-02-19, NEFT from Ganga Textiles Ltd, TAN CHNA24629L) cannot be settled exactly against C11's open invoices. The only open invoices are INV-2026-1052 (gross ₹2,75,058.00; nets ₹2,70,396.00 / ₹2,69,556.84 / ₹2,69,557.00 / ₹2,75,058.00) and INV-2026-1088 (gross ₹1,76,410.00, dated 2026-02-23 — after this receipt; nets ₹1,73,420.00 / ₹1,73,128.20 / ₹1,73,128.00 / ₹1,76,410.00). solveAllocation over both invoices is infeasible, and the receipt amount even exceeds INV-2026-1088's gross, so this looks like a part payment/advance rather than a full net-of-TDS settlement. No 26AS/Form 168 statement rows exist for this TAN in FY 2025-26 or FY 2026-27 (getStatementRows returned empty for both windows), so there is no statement row to cite. Form 131/16A certificate lines do show the TDS for both invoices (2026-02-01: paid ₹2,33,100.00, TDS ₹4,662.00 on 194C — matches INV-2026-1052's taxable; 2026-02-23: paid ₹1,49,500.00, TDS ₹2,990.00 on 194C — matches INV-2026-1088's taxable), but neither establishes which invoice(s) this ₹1,84,000.00 receipt settles. A human should check the bank remittance advice / invoice-level ledger or a part-payment reference from the customer to confirm whether RCPT-0039 is an advance/part payment (e.g. against INV-2026-1052 or INV-2026-1088) or relates to an invoice not yet in the open list.\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Konkan Shipping LLP",
+    "tan": "DELA69211U",
+    "pan": "MNRCK5859K"
+  },
+  "payment": {
+    "date": "2026-03-26",
+    "amount_paise": 5270400,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1099",
+      "invoice_no": "INV-2026-1099",
+      "gross_paise": 5758400,
+      "tds_paise": 488000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 5270400,
+      "other_deductions": [],
+      "quote": "1) your invoice no. 1099\nTaxable value: INR 48,800\nGST: INR 8,784\nInvoice gross: INR 57,584\nTDS under 194J @10%: INR 4,880\nNet paid: INR 52,704"
+    }
+  ],
+  "stated_total_paise": 5270400,
+  "instructions_found": []
+}

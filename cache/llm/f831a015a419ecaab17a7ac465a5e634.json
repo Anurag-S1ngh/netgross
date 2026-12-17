@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Private Limited",
+    "pan": null,
+    "tan": "AHMA82317B"
+  },
+  "instructions_found": [],
+  "lines": [
+    {
+      "code_or_section_as_written": "194C",
+      "gross_paise": 39010800,
+      "invoice_no": "INV-2026-1058",
+      "invoice_ref_as_written": "your inv 1058",
+      "net_paise": 26500000,
+      "other_deductions": [],
+      "quote": "our PO PO-7893 / your inv 1058     INR 3,90,108 194C                   INR 6,612      INR 2,65,000",
+      "tds_basis": "taxable",
+      "tds_paise": 661200,
+      "tds_rate_bps": null
+    }
+  ],
+  "payment": {
+    "amount_paise": 26500000,
+    "date": "2026-03-17",
+    "mode": "RTGS",
+    "reference": "INDBR52026031723087639"
+  },
+  "stated_total_paise": 26500000
+}

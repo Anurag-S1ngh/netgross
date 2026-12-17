@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6836453a0e374dcc941c1f50",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1005\",\"INV-2026-1203\"]}"
+      }
+    },
+    {
+      "id": "call_e6afef5443344152ba32514c",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-01\",\"toDate\":\"2026-06-20\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 15800000. Two open invoices:\n- INV-1005 gross 22691400 > receipt, so can't be settled alone fully. Unless part payment? solveAllocation settles full invoices.\n- INV-1203 gross 24954319.\n\nNeither gross equals receipt. Wait, a receipt can settle several invoices at once. Sum of both gross = 47,645,719. But net of TDS maybe. Let me use solveAllocation. Actually neither combination nets to 15800000. The engine said no combination nets.\n\nMaybe part payment. But solveAllocation requires full settlement? Let me check with solveAllocation.\n\nActually maybe the receipt settles INV-1005 net? 22691400 - tds 384600 = 22306800, still > 15800000.\n\nHmm. So no full settlement. But the task says find invoices candidates. Let me look at statement rows and certificates.\n\nLet me solveAllocation first and get statement rows around date."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Rajhans Steel Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-01-04",
+    "amount_paise": 6480000,
+    "mode": "NEFT",
+    "reference": "YESBN52026010456119494"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1001",
+      "invoice_no": "INV-2026-1001",
+      "gross_paise": 7080000,
+      "tds_paise": 600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194-I",
+      "net_paise": 6480000,
+      "other_deductions": [],
+      "quote": "your invoice no. 1001              INR 70,800 194-I                  INR 6,000        INR 64,800"
+    }
+  ],
+  "stated_total_paise": 6480000,
+  "instructions_found": []
+}

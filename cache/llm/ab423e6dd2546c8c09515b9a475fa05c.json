@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_050b4ca336e24e5a97c088bd",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-10-09\"}"
+      }
+    },
+    {
+      "id": "call_ddbf367542ae457eb60a6b53",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_9e71b24a994b4ea796ca766a",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Each invoice gross 70,800 (7080000 paise). Cash received = 64,800 = 6480000. So an invoice settled has TDS of 600000 (law). Each invoice, if settled individually, TDS 600000 → cash 6480000. So exactly one invoice matches at a time — wait, that would mean 5 possible single-invoice combos, all identical amounts. Actually each invoice has candidates 600000, 708000, 0. Cash = 6480000 = gross - 600000. So one invoice with TDS 600000 fits. 5 invoices → 5 combinations (one invoice each). Unless multiple invoices? 7080000-600000=6480000; two invoices would be ~14.16M, too big. So 5 possible single-invoice combos.\n\nNeed statement rows around 2026-09-09 to find which invoice's TDS was deducted. Let's get statement rows and certificates and emails."
+}

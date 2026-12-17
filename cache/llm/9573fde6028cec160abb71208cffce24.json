@@ -1,0 +1,29 @@
+{
+  "content": "The statement window returned no rows. Let me check all exact combinations and look at wider evidence sources.",
+  "tool_calls": [
+    {
+      "id": "call_d6b22b59540d4df5b33650a6",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1128\", \"INV-2026-1182\", \"INV-2026-1208\", \"INV-2026-1237\", \"INV-2026-1246\"]}"
+      }
+    },
+    {
+      "id": "call_04d2933edda84e40b8ba7d10",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-04-01\", \"toDate\": \"2026-07-31\"}"
+      }
+    },
+    {
+      "id": "call_c05099905dfd41ad8e40d8a4",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

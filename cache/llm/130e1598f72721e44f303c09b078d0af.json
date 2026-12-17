@@ -1,0 +1,13 @@
+{
+  "content": "## Findings\n\n**Receipt RCPT-0075** — ₹85,000.00 (8,500,000 paise), 23 Mar 2026, NEFT, Ganga Textiles Limited (TAN CHNA24629L).\n\n**Open invoices (all \"contractor_other\"):**\n\n| Invoice | Date | Gross (paise) | Net range after candidate TDS (paise) |\n|---|---|---|---|\n| INV-2026-1052 | 2026-02-01 | 27,505,800 | 26,955,684 – 27,505,800 |\n| INV-2026-1088 | 2026-02-23 | 17,641,000 | 17,288,180 – 17,641,000 |\n| INV-2026-1145 | 2026-03-27 | 45,185,541 | 44,281,830 – 45,185,541 |\n| INV-2026-1158 | 2026-04-05 | 48,722,200 | 47,747,756 – 48,722,200 |\n\n**Every single open invoice is far larger than the receipt** — even the smallest possible net (around 1.73 crore paise = ₹1.73 lakh) is over 20× the ₹85,000 received. So no subset of these invoices, under any TDS candidate, can be settled by this receipt. It is not a rounding or TDS-model ambiguity; this looks like a **part payment / advance / on-account remittance** (or a payment against an invoice not yet in the open list).\n\n**Evidence searched:**\n- `getStatementRows` for 2026-02-01 → 2026-04-15: **no unlinked 26AS/168 rows** at all for this TAN in the window. (The certificate lines that do exist pertain to other payments — e.g., 2026-02-01 ₹2,33,100 taxable/₹4,662 TDS matches INV-2026-1052, 2026-02-23 matches INV-2026-1088, 2026-04-05 ₹4,12,900 taxable/₹8,258 TDS matches INV-2026-1158 — none relates to ₹85,000 on 23 Mar 2026.)\n- `getEmails`: none.\n- No statement row cites within the window, so nothing can single out any allocation.\n\nPer the rules, I cannot propose a match (no citation is even available, and no combination of the four open invoices reaches ₹85,000).",
+  "tool_calls": [
+    {
+      "id": "call_e94f842d77c541d1a66e6d53",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0075 (₹85,000, 23-Mar-2026) cannot settle any subset of C11's open invoices: all four (INV-2026-1052, -1088, -1145, -1158) are ≥ ₹1.73 lakh net, over 20× the receipt. This appears to be a part payment/advance against one of these invoices (most plausibly one issued around then, e.g. INV-2026-1145 dated 27-Mar-2026), not a full settlement. No 26AS/168 statement rows exist for TAN CHNA24629L in 2026-02-01..2026-04-15 and no emails, so no allocation can be evidenced. Human should obtain the customer's remittance advice / payment advice showing which invoice this NEFT (ref SBINN52026032386978079) was an advance against, or confirm the part-payment balance in the ledger.\"}"
+      }
+    }
+  ]
+}

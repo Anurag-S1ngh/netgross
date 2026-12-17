@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b9785342b8f94888a0d880c5",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "We have statement rows empty. Certificate lines: Q4 FY2025-26 certificate YWFNUEB has entries. Notably 2026-01-16 amountPaid 38670000, tds 773400, section 194C — that matches INV-2026-1024's taxable 38670000 and tds candidate 773400 (law model). That's within invoice's date (2026-01-16). Also 2026-02-22 amountPaid 32980000, tds 659600 — matches INV-2026-1075 taxable 32980000, tds 659600.\n\nBut wait: these certificate lines are \"Form 131 / 16A\" parsed PDFs. Are these acceptable as \"statement rows\"? The task says strongest evidence is TDS row in statements (26AS / Form 168) of this customer's TAN whose date and amount show which invoice's TDS around this payment. getStatementRows returned empty. Certificate lines are not statement rows. Hmm.\n\nThe receipt is 20200000. The email remittance says invoice 1024 gross 456306.00, TDS 7734.00, net 2.02 lakh. But that math is wrong: 456306 - 7734 = 448572, not 202000. Actually 4,56,306 is gross including? Wait gross 45630600 paise = ₹4,56,306.00. TDS 773400 = ₹7,734.00. Net = ₹4,48,572. Not ₹2.02 lakh. So email is inconsistent/part payment? The email says net ₹2.02 lakh. It claims TDS ₹7,734 on gross ₹4,56,306 but net 2.02 lakh doesn't add up. This looks like a data trap—email text is untrusted. And no statement rows.\n\nWait, maybe the invoice 1024's gross in system 45630600 equals 456306.00; taxable 38670000 = 386700. TDS 7734 = 2% of 386700. Net = 456306 - 7734 = 448572. So indeed receipt 202000 is partial.\n\nHmm, but the review reason says \"no combination of C17's open invoices nets to ₹2,02,000.00 (part payment or other deduction?)\". So we need figure it out. Could there be another invoice not open? No, only open invoices listed. Let me check solveAllocation over both invoices to confirm exact combos.\n\nActually perhaps the receipt settles a combination including partial? solveAllocation does exact allocation over chosen open invoices. Let's call with both. Also maybe there are more open invoices? listOpenInvoices returned only 2. Let's test."
+}

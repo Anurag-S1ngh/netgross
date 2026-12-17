@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Vindhya Cement India Private Limited",
+    "tan": "AHMA44552I",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-03",
+    "amount_paise": 9778800,
+    "mode": "RTGS",
+    "reference": "DOC-1039"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1039",
+      "invoice_no": "INV-2026-1039",
+      "gross_paise": 9947400,
+      "tds_paise": 168600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 9778800,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1039                 ₹99,474.00 194J                   ₹1,686.00        ₹97,788.00"
+    }
+  ],
+  "stated_total_paise": 9778800,
+  "instructions_found": []
+}

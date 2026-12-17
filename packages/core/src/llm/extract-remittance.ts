@@ -33,7 +33,7 @@ export type RemittanceRaw = {
   instructions_found: string[];
 };
 
-export type Remittance = RemittanceRaw & {
+export type Remittance = Omit<RemittanceRaw, "lines"> & {
   lines: (RemittanceLine & { payment_code: string | null; quote_verified: boolean })[];
   arithmetic_consistent: boolean;
   contains_injection: boolean;

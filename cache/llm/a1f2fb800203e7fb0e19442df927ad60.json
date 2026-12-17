@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_aa6ab6039e734e6eba1ee1b7",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1096\",\"INV-2026-1191\"]}"
+      }
+    },
+    {
+      "id": "call_5d03e84b0fe5457c846e04f0",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-05-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only two open invoices. Gross 7080000 each. Cash received 6480000. TDS candidates 600000, 708000, 0.\n\nInvoice 1096: gross 7080000 - 600000 = 6480000 = cash. So one invoice with TDS 600000 fits.\nInvoice 1191: gross 7080000 - 600000 = 6480000. Also fits.\n\nTwo invoices would be 14160000 - TDS... too big. So two combinations (one per invoice, TDS 600000). Let me verify with solveAllocation."
+}

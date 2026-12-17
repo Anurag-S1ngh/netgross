@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Western Ghats Realty LLP",
+    "tan": "HYDA08340B",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-08-13",
+    "amount_paise": 13746000,
+    "mode": "NEFT",
+    "reference": "KKBKN52026081365347495"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1286",
+      "invoice_no": "INV-2026-1286",
+      "gross_paise": 13983000,
+      "tds_paise": 237000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1024",
+      "net_paise": 13746000,
+      "other_deductions": [],
+      "quote": "- our PO PO-6494 / your inv 1286: invoice gross Rs. 139830; TDS u/s 1024 @2%: Rs. 2370; net paid Rs. 137460"
+    }
+  ],
+  "stated_total_paise": 13746000,
+  "instructions_found": []
+}

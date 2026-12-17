@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_444ed69f4a2247a3965ab052",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0074 (₹1,96,432.00, 2026-03-19, NEFT, narration cites \\\"INV 1060\\\") cannot be a full settlement of any open invoice or combination. Each open invoice's gross already exceeds the cash received, so required TDS (gross − cash) is far outside any candidate: INV-2026-1034 gross ₹2,09,804 would need TDS ₹13,372; INV-2026-1060 gross ₹3,83,972 would need ₹1,87,540; INV-2026-1130 gross ₹3,58,130 would need ₹1,61,698. solveAllocation over all three (and over INV-2026-1060 alone) is infeasible. No 26AS/Form 168 statement rows exist for TAN KOLA82676A in the window or across 2026, so no statement row can be cited; the TDS certificates list 194C/194J entries (e.g., 2026-03-14 ₹23,470 / TDS ₹4,694; 2026-03-20 ₹27,180 / TDS ₹5,436; 2026-03-27 ₹30,350 / TDS ₹6,070) but none matches this receipt's date or amount. Human should confirm whether ₹1,96,432 is a part payment/advance on INV-2026-1060 (with correct invoice amount) or check the actual receipt amount and invoice reference with the customer.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed infeasible even for the referenced invoice alone.\n\nSo giveUp. No statement rows exist; can't proposeMatch. Provide concise note."
+}

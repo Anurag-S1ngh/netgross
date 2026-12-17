@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_20525cba864645f3ad7b19fe",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1128\",\"INV-2026-1182\",\"INV-2026-1208\",\"INV-2026-1237\",\"INV-2026-1246\",\"INV-2026-1305\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "We need to find combinations of open invoices whose sum of gross minus tds (cash) plus tds equals gross... wait, equation: invoice gross = cash received + TDS deducted. So total cash received = sum over invoices of (gross - tds). Receipt amount = 37531100.\n\nLet's solve allocation across all open invoices. Actually the receipt may settle several invoices. Let's call solveAllocation with all invoices first."
+}

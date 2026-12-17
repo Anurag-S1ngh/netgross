@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7e5adafc37384458807ec2bd",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1042\",\"INV-2026-1059\",\"INV-2026-1100\",\"INV-2026-1316\",\"INV-2026-1430\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "The narration mentions INV 1430. Let's check: INV-2026-1430 gross 19776800. If TDS 335200, net = 19441600. Not 9700000. Part payment? Hmm.\n\nThe review says no combination nets to 9700000. Let's run solveAllocation over all invoices to see.\n\nWait, 9700000 = 97 lakh. Let me just call solveAllocation."
+}

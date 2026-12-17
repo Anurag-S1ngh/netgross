@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6a7773ff4a2f4383a379aecd",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1042\",\"INV-2026-1059\",\"INV-2026-1100\"]}"
+      }
+    },
+    {
+      "id": "call_7a241a4e566142ad9604e62a",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-20\",\"toDate\":\"2026-03-20\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me think. Receipt amount 27700000 = 277000.00 rupees.\n\nWait, amounts in paise: gross 49548200 = 495,482.00 rupees. Receipt 27700000 = 277,000.00 rupees.\n\nNarration mentions INV 1042. Single invoice INV-2026-1042: gross 49548200, various TDS. Net = gross - tds. 49548200 - 4199000 = 45349200, not 27700000. So part payment? Hmm.\n\nLet me try solveAllocation with all invoices to see combinations. Also need to check statement rows around date.\n\nLet me solve all."
+}

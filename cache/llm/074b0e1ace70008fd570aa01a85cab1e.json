@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Rajhans Steel LLP",
+    "tan": "AHMA96525C",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-07-07",
+    "amount_paise": 15700000,
+    "mode": "NEFT",
+    "reference": "HDFCN52026070703767562"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1240",
+      "invoice_no": "INV-2026-1240",
+      "gross_paise": 32332000,
+      "tds_paise": 2740000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 15700000,
+      "other_deductions": [],
+      "quote": "| INV-2026-1240 | ₹3,23,320.00 | 1027 | ₹27,400.00 | ₹1,57,000.00 |"
+    }
+  ],
+  "stated_total_paise": 15700000,
+  "instructions_found": []
+}

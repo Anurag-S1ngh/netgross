@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7d2f3c7a06f94ff183b760d8",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-01\",\"toDate\":\"2026-07-15\"}"
+      }
+    },
+    {
+      "id": "call_e0c6e4e8bd94401e97668565",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_646f594e36594be59585759b",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 8,200,000 paise (₹82,000). Let me look at the invoices that could possibly combine. Gross amounts are all much larger than the receipt. Wait, cash received = gross - TDS. But receipt is only 8,200,000. Let me check if any single invoice nets to 8,200,000.\n\nWait, look at INV-2026-1216: gross 12,838,400. Nets: 12,838,400 - 217,600 = 12,620,800; -256,768 = 12,581,632; -256,800 = 12,581,600. Not 8,200,000.\n\nHmm, none of these are close to 8,200,000. All gross amounts are >= 12,838,400. Wait, INV-2026-1216 gross is 12,838,400 (₹128,384). Hmm.\n\nWait, ₹82,000 = 8,200,000 paise. None of the open invoices net to that. The smallest gross is 12,838,400. So no combination... unless the receipt is a part payment.\n\nLet me think. The review reason says no combination nets to ₹82,000. Let me check statement rows and certificates and emails.\n\nActually, wait. Let me reconsider: maybe multiple invoices sum... no, all are larger than 8,200,000 individually. So a combination of invoices would be even larger. So no allocation to full invoices is possible. But maybe... hmm.\n\nWait, maybe this is a partial payment. But the task says find evidence that singles out ONE combination. Let me look at statements around the receipt date.\n\nLet me get statement rows around 2026-06-15, and also certificates and emails."
+}

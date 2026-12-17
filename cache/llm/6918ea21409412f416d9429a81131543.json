@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_51cf81930f4a4172bf189a8a",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_387511b9b71249b6a73eaab5",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty. Certificate lines have dates matching invoice dates: 2026-01-01 (INV-2026-1001), 2026-04-01 (INV-2026-1150), 2026-05-01 (INV-2026-1194). But certificate lines aren't statement rows. Rules require citing statement rows (26AS/Form 168). Statement rows returned empty for the window. The payment is 2026-05-09.\n\nWait, the statement rows window 2026-04-01 to 2026-06-15 returned empty. Maybe statement rows are dated around invoice dates but I searched from April. INV-2026-1194 dated 2026-05-01 and receipt 2026-05-09 — the TDS for that may show in statement around May/June. But empty. Maybe the statement rows span a different window or the rows are dated on payment dates. Let me check wider window, perhaps 2026-01-01 to 2026-12-31. Also emails might help. Let me query statement rows for wider range."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments Private Limited",
+    "tan": "MUMA43994P",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-07-16",
+    "amount_paise": 17710281,
+    "mode": "NEFT",
+    "reference": "ICICN52026071616203142"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1284",
+      "invoice_no": "INV-2026-1284",
+      "gross_paise": 18015681,
+      "tds_paise": 305400,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1026",
+      "net_paise": 17710281,
+      "other_deductions": [],
+      "quote": "| Bill No. 2026/1284 | INR 1,80,156.81 | 1026 | INR 3,054 | INR 1,77,102.81 |"
+    }
+  ],
+  "stated_total_paise": 17710281,
+  "instructions_found": []
+}

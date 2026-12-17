@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_f41a99106fa04699a294cb25",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_e2b99331b7154090b6acac11",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d864783195724cdea0e1506f",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me check wider window, certificates, and emails. The payment date is 2026-06-08. Statement rows may be dated differently (e.g., quarter end). Let me get wider statement window and certificate lines, emails."
+}

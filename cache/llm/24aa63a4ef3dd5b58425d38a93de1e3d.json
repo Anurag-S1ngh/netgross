@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_1349bf337a4c449ba114e00b",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1049\",\"INV-2026-1118\"]}"
+      }
+    },
+    {
+      "id": "call_b490e811a0db4218bf67b362",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-01\",\"toDate\":\"2026-04-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only two open invoices. Receipt 26000000. Invoice 1118 is dated 2026-03-16, after the receipt date 2026-03-08. So likely only INV-2026-1049 could be involved.\n\nLet's check: gross 54586800. Receipt 26000000. If TDS deducted, gross = cash + tds. Cash 26000000, so tds = gross - cash? No, if invoice settled fully, cash = gross - tds. Here cash 26000000 way less than gross. So it's not full settlement... but the equation given: invoice gross = cash received + TDS deducted. So cash + tds = gross. For invoice 1049 gross 54586800, cash 26000000 => tds = 28586800, not a candidate.\n\nHmm, maybe multiple invoices. 1049 + 1118 gross = 107155800. No.\n\nWait—the receipt amount is 26000000 = ₹2,60,000. Gross amounts are in paise: 54586800 = ₹5,45,868. So one invoice is much bigger. Neither invoice is 26000000.\n\nHmm, maybe part payment? The review says no combination nets exactly. Let's just run solveAllocation to see.\n\nActually let me think: maybe receipt is a part payment, but the task expects a full settlement of invoices. Let me check solveAllocation with both invoices."
+}

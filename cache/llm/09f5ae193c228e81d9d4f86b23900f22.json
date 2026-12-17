@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_236dada1a02446a9aad221a2",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0327 (₹1,34,084.00, 2026-10-25, RTGS from Malabar Spices / TAN KOLA82676A) cannot be settled against any open invoice. Every open invoice's net value (gross minus any listed TDS candidate) is larger than the receipt — the smallest is INV-2026-1187 at ₹1,44,072.00 (gross ₹1,46,556.00 less ₹2,484 TDS) — so no subset exists at all (solveAllocation: infeasible, including TDS = 0 cases). The statement-row pull for the whole of 2026 returned zero rows, and the certificate lines (Form 131/16A) only cover amounts paid up to 2026-09-26 (nothing in October). So there is no TDS evidence to tie this payment to an invoice. A human should check: (1) whether this is a part payment or advance against INV-2026-1187 or another invoice (with a remittance advice / bank advice from the customer), or against an invoice not in the open list; (2) the customer's 26AS / Form 16A for Q3 FY2026-27 (Oct–Dec 2026) for a TDS deduction dated around 2026-10-25 that would identify the invoice; and (3) the RTGS reference IOBAR52026102586130048 with the bank for the remitter's stated purpose.\"}"
+      }
+    }
+  ]
+}

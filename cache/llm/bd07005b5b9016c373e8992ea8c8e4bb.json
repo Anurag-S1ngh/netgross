@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_46406b3349aa4681a28224ff",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_6261addea3434eafa9cfdfdf",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6,300,000 paise. Narration says \"PAYMENT INV 2\" (probably INV-2026-... starting with 2? invoice 2xxx? Not clear).\n\nWe need combinations. Let's think: gross - tds = cash. If single invoice: INV-2026-1034 gross 20,980,400 > 6.3M, too big. All invoices gross > 6.3M? Smallest gross is 14,655,600. So no single invoice fits. Must be part payment? Or combination? Wait, \"no combination of open invoices nets to 63,000\" — since smallest invoice 146,556, 6.3M is less than one invoice. So it's a part payment maybe. But solveAllocation only does full settlement? Let's check statement rows around 2026-08-29.\n\nStatement rows for TAN KOLA82676A within window 2026-08-19 to 2026-09-08."
+}

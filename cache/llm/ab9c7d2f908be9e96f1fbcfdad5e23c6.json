@@ -1,0 +1,38 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_64a47a717100465eba2aa899",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1192\",\"INV-2026-1245\",\"INV-2026-1281\"]}"
+      }
+    },
+    {
+      "id": "call_10675c2ed21d4f7bb64c9a71",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-20\",\"toDate\":\"2026-06-15\"}"
+      }
+    },
+    {
+      "id": "call_7ddd2d82b2ce4130a402c206",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_74d1f94ed1d24bf0aba65fd2",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let's solve allocation over all open invoices. Receipt 6480000. Each invoice gross 7080000, tds candidates 600000, 708000, 0.\n\nFor one invoice: gross - tds = 6480000, 6372000, 7080000. TDS 600000 gives 6480000 (matches). So single invoice INV-2026-1192, 1245, or 1281 each fits with tds 600000. Also combinations? Multiple invoices sum tends bigger. Let's call solveAllocation all. Also get statement rows around payment date 2026-06-05, window maybe 2026-05-25 to 2026-06-15. Also certificates and emails. Let's do parallel."
+}

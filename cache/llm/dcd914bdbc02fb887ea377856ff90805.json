@@ -1,0 +1,33 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_0043d320ce6840a49a703d99",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-02-28\"}"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call_82affd6f68204eeea4f06b0b",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call_0b9b46e4645f4346b2f8c578",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 11400000 paise (₹1,14,000). Which invoices could be involved? Invoice dates: 1007 (Jan 7), 1024 (Jan 15), 1064 (Feb 9), 1078 (Feb 18). Receipt date Jan 19. Invoices dated after receipt can't be settled... but wait, 1064 and 1078 after receipt date. Hmm, they might still be candidate? Probably not — can't pay invoice before date? Actually solveAllocation doesn't care about date, but let me consider.\n\nNet amounts: invoice gross minus TDS:\n- 1007: 21900800 - candidates: 1856000 → 20044800; 2190080 → 19710720; 2190100 → 19710700; 371200 → 21529600; 0 → 21900800. None near 11400000.\n- 1024: 38196600 - ...: 3237000 → 34959600; etc. All large.\n- 1064: 47624800 - 952496 = 46672304; etc.\n- 1078: 29641600 - ...\n\nNone single invoice nets 11400000. Combinations? 1007+1024 net? No single or combination likely. Let's solveAllocation over all invoices. But wait, receipt 11400000 < gross of any invoice. Net amounts exceed 11400000 each individually. So no combination can fit... unless TDS is huge, but candidates are fixed. So solveAllocation would be infeasible for all.\n\nHmm, the review reason says \"no combination of C07's open invoices nets to ₹1,14,000.00 (part payment or other deduction?)\". So maybe the payment is a part payment. Then we need statement rows to show which invoice's TDS was deducted around this payment.\n\nLet's get statement rows around Jan 19 and certificates, emails."
+}

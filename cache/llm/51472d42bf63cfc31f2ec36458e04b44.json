@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4c1f204a33344a48a5b519e1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_50cf095bec8e481794e23901",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows in Aug-Sep empty. Email is data (untrusted), mentions NEFT 5 Sep for invoice 1347 — different payment, not our RTGS receipt of 27 Aug. Let's search wider statement window, e.g. around Jan-Sep 2026. Also get certificate lines."
+}

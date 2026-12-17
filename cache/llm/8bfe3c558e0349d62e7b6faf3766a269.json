@@ -1,0 +1,33 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_e601c5bf06e745a88691fa1c",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-04-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call_f2e6142e9406425f9087a6e0",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call_06160bd845f54a1b957ea5c7",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Interesting — infeasible with all. Maybe the receipt is a part payment? The review says no combination of C09's open invoices nets to ₹1,62,060. Wait, ₹1,62,060 is exactly 16,206,000 paise. Hmm the sum of some invoices could exceed; infeasible means no exact sum of invoice nets using each invoice whole.\n\nWait maybe combinations include subset sums; infeasible means none. Let me check: maybe some invoice has gross less? No.\n\nLet me test combinations manually. Sum of two small: 14362500+14407200 = 28.7M > 16.2M. So only single invoices can be near 16.2M, and none equals. Actually the only way to get 16.2M is one invoice minus extra deduction? Hmm.\n\nWait but maybe one invoice has gross listed and net could equal 16.2M? INV-1187 gross 14,655,600; maybe TDS over-deducted? No.\n\nWait review reason says no combination... but maybe statement rows reveal. Let me get statement rows around date. Also maybe there's a missing invoice not open? Let's get statement rows and emails.\n\nStatement window: 2026-05-01 to 2026-06-15 maybe. Let's fetch."
+}

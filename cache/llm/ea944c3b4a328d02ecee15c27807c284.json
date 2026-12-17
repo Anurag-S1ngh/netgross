@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ab48b01669914c09b067f5c7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-15\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_2a3c1a18869f440fb2f9a219",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c54824a4379b4d10b9bab31b",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible over all. Hmm. Maybe part payment? \"receipt can settle several invoices at once\" - exact allocation likely full settlement of invoices. Review reason says no combination nets to 17800000. Maybe a single invoice with a TDS candidate? Let's check individually: Which invoice gross - tds = 17800000?\n\nINV-2026-1353 gross 25924600. minus 518500? = 25406100 no. Wait cash received 17800000 plus TDS = gross? 17800000 + tds = gross? For 1353, tds needed = 8124600, not candidate. Hmm.\n\nMaybe receipt amount 17800000 corresponds to what? Let's compute gross - candidate tds for each and see if any equals 17800000. Actually no.\n\nMaybe \"no combination\" means engine failed because part payment. Review reason hints part payment or other deduction. We need statement rows to see TDS around payment. Let's fetch broader statement window. Also certificates and emails. Date 2026-09-24. TDS deducted around payment maybe dated later (26AS rows). Let's get wide window e.g., 2026-09-01 to 2026-12-31. Also getCertificateLines and getEmails."
+}

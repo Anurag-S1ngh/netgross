@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_eea8f198e2654703aa2935cc",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-10-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_3ed4adf0b6854927a07e3716",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me broaden the date range. Maybe statement rows near invoice dates. Let's check wider range e.g. 2025-12-01 to 2026-04-30. Also get certificate lines."
+}

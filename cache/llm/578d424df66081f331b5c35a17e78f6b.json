@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_2ox5919s873m4jtasfv1bisy",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1009\", \"INV-2026-1045\", \"INV-2026-1177\", \"INV-2026-1213\", \"INV-2026-1247\", \"INV-2026-1384\", \"INV-2026-1433\", \"INV-2026-1436\"]}"
+      }
+    },
+    {
+      "id": "call_01_kfj5iuofpkwuvd4gz158ytyp",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-10-15\", \"toDate\": \"2026-11-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 27,000,000 paise = ₹2,70,000. Let's find combinations. The invoice gross = cash received + TDS. So sum over selected invoices of (gross - tds) = 27,000,000.\n\nLet's run solveAllocation over all invoices to see exact combinations."
+}

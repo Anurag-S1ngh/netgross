@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b78860427caa4ca9bdec50bb",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_60fdf26a5a4b4cdda33bd23e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_8ad512b8a8e6498f9cb3e872",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me check wider windows and certificates and emails. The statement rows unlinked within date window — maybe extend earlier/later. Let me query broader and getCertificateLines, getEmails."
+}

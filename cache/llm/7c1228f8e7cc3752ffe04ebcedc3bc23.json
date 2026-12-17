@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_36ff2390a6d6429d8346c49d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_8a579e17db5e4456a18a5be9",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible over all open invoices. Hmm, review reason says no combination nets to 66,000. So maybe some invoices partially paid, or payment relates to invoice(s) not exactly... Let's check statement rows around 2026-05-18."
+}

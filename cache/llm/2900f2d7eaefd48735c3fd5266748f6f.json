@@ -1,0 +1,21 @@
+{
+  "content": "I've gathered all the evidence. Let me verify there's genuinely no exact combination even under fixed-TDS hypotheses before concluding.",
+  "tool_calls": [
+    {
+      "id": "call_4ad832d69dd04f559d4b8d26",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1131\"], \"fixedTds\": [{\"invoiceId\": \"INV-2026-1127\", \"tds\": 878400}]}"
+      }
+    },
+    {
+      "id": "call_1f747e63d13d4e39be1bd94d",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1106\", \"INV-2026-1127\", \"INV-2026-1131\", \"INV-2026-1144\", \"INV-2026-1150\"], \"fixedTds\": [{\"invoiceId\": \"INV-2026-1127\", \"tds\": 878400}]}"
+      }
+    }
+  ]
+}

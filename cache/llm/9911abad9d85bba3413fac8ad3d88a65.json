@@ -1,0 +1,22 @@
+{
+  "content": "No rows in that window. Let me widen the search and check certificates and emails.",
+  "tool_calls": [
+    {
+      "id": "call_359c51b870e147b58bc2b938",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    },
+    {
+      "id": "call_ba05926111f04cedb771b8b6",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No rows in that window. Check wider window. Also check certificates and emails."
+}

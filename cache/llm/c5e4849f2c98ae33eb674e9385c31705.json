@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b4e1d18c872a434897c7f680",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-10-10\"}"
+      }
+    },
+    {
+      "id": "call_a0dee1f845b446d4a0e0e6c1",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "We have 4 invoices, each gross 7,080,000 paise. Receipt is 6,480,000. Net per invoice = gross - tds. Options: 7,080,000-600,000=6,480,000. Or -708,000=6,372,000, or 7,080,000.\n\nSo each invoice alone with law TDS (600,000) gives 6,480,000. That means any single invoice fits! 4 combinations, one per invoice.\n\nWe need evidence from statement rows around 2026-09-07 showing which invoice's TDS was deducted. Let's get statement rows within a date window and certificates."
+}

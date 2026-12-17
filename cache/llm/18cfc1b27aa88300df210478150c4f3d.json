@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_0d7eb42ca7ae47c492446446",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-15\",\"toDate\":\"2026-04-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice, unique solution with tds 600000. But review said 2+ combinations. Maybe there were multiple open invoices but listOpenInvoices truncated? It shows only one. Let me get statement rows around date to find TDS row matching 600000 around 2026-04-06.\n\nWait, the review says 2+ combinations fit, yet listOpenInvoices returned one invoice. Possibly other invoices are already settled? Or the unique solve says unique. Regardless, we need statement rows to cite. Let me query statement rows around the payment date."
+}

@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_da6c3a61fa6147c0b190ee0d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-01\",\"toDate\":\"2026-08-15\"}"
+      }
+    },
+    {
+      "id": "call_51b400f8137648ddb2ff9a2c",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_4c4dddb2caa141a6bc4d8730",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 4,600,000 paise = ₹46,000. Payment date 2026-07-28.\n\nWe need combinations of open invoices that net to 4,600,000. Let's check. Invoices dated after payment (INV-2026-1353, 1364 dated Aug) probably shouldn't be paid before. But solveAllocation may include. Let's first look at statement rows around date and emails.\n\nLet me get statement rows around 2026-07-28, maybe ± window, and emails. Also solveAllocation over all invoices."
+}

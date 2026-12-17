@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_22760278d8cb4a32b1f7329d",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1009\",\"INV-2026-1045\",\"INV-2026-1177\",\"INV-2026-1213\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 20324000. Narration mentions INV 1045. But 1045 gross is 35754000. Let's solve all combinations.\n\nLet me compute. Actually let me call solveAllocation with all invoices."
+}

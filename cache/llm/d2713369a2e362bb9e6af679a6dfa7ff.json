@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7b0fa397a72a441c9a685ef9",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-25\",\"toDate\":\"2026-10-09\"}"
+      }
+    },
+    {
+      "id": "call_b0620f4ef2fb415e9bd35987",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two solutions:\nA: INV-1345 (TDS 446200) + INV-1362 (TDS 566600) → cash 25879600 + 32862800 = 58742400 ✓\nB: INV-1358 (TDS 446200) + INV-1362 (TDS 566600) → same cash ✓\n\nWait, both 1345 and 1358 have same gross 26325800, same candidates. So ambiguous which invoice.\n\nNarration says \"INV 1358\". But narration is data; not necessarily trusted. Need statement rows.\n\nLet's get statement rows around 2026-09-19. TAN HYDA69683B. Let me query date window. Also get emails/certificate lines."
+}

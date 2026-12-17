@@ -1,0 +1,21 @@
+{
+  "content": "Certificates show deductions on 2026-05-12 (tds 20,50,800) and 2026-06-03 (tds 20,50,800) — matching INV-1208 and INV-1246 respectively. Let me check whether any 26AS statement rows exist across a wider window, plus emails.",
+  "tool_calls": [
+    {
+      "id": "call_b0ada629792e4ee7a4f48c41",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2027-03-31\"}"
+      }
+    },
+    {
+      "id": "call_31f2f51b25e84a1d96e65af6",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

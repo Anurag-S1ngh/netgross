@@ -11,6 +11,14 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 export type ChatMessage = { role: "system" | "user"; content: string };
+
+export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
+export type AgentMessage =
+  | ChatMessage
+  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[]; reasoning_content?: string }
+  | { role: "tool"; tool_call_id: string; content: string };
+export type ToolSpec = { type: "function"; function: { name: string; description: string; parameters: object } };
+export type AssistantTurn = { content: string | null; tool_calls: ToolCall[]; reasoning_content?: string };
 export type LlmUsage = { requests: number; cached: number; failures: number; promptTokens: number; completionTokens: number };
 export type JsonResult<T> = { value: T; cached: boolean; key: string };
 
@@ -18,6 +26,8 @@ export type LlmClient = {
   model: string;
   usage: LlmUsage;
   json: <T>(messages: ChatMessage[], schemaName: string, schema: object, opts?: { effort?: "low" | "medium" | "high"; salt?: string }) => Promise<JsonResult<T>>;
+  /** One tool-calling turn (cached by the full conversation so far). */
+  chat: (messages: AgentMessage[], tools: ToolSpec[], opts?: { effort?: "low" | "medium" | "high"; session?: string }) => Promise<{ turn: AssistantTurn; cached: boolean }>;
 };
 
 export class LlmError extends Error {}
@@ -42,7 +52,7 @@ export const makeLlm = (opts: LlmOptions = {}): LlmClient | null => {
   const cacheDir = opts.cacheDir ?? join(ROOT, "cache", "llm");
   const usage: LlmUsage = { requests: 0, cached: 0, failures: 0, promptTokens: 0, completionTokens: 0 };
 
-  const call = async (body: object, session: string): Promise<string> => {
+  const post = async (body: object, session: string) => {
     if (opts.simulateOutage) {
       throw new LlmError("simulated provider outage (HTTP 503)");
     }
@@ -64,10 +74,14 @@ export const makeLlm = (opts: LlmOptions = {}): LlmClient | null => {
     if (!res.ok) {
       throw new LlmError(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
     }
-    const data = (await res.json()) as { choices?: { message?: { content?: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
+    const data = (await res.json()) as { choices?: { message?: { content?: string | null; tool_calls?: ToolCall[]; reasoning_content?: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
     usage.promptTokens += data.usage?.prompt_tokens ?? 0;
     usage.completionTokens += data.usage?.completion_tokens ?? 0;
-    const content = data.choices?.[0]?.message?.content;
+    return data.choices?.[0]?.message ?? null;
+  };
+
+  const call = async (body: object, session: string): Promise<string> => {
+    const content = (await post(body, session))?.content;
     if (!content) {
       throw new LlmError("empty completion");
     }
@@ -114,7 +128,43 @@ export const makeLlm = (opts: LlmOptions = {}): LlmClient | null => {
     throw new LlmError(last instanceof Error ? last.message : String(last));
   };
 
-  return { model, usage, json };
+  const chat: LlmClient["chat"] = async (messages, tools, o = {}) => {
+    const effort = o.effort ?? "low";
+    const key = sha(JSON.stringify({ model, effort, messages, tools, kind: "chat" }));
+    const file = Bun.file(join(cacheDir, `${key}.json`));
+    if (!opts.simulateOutage && (await file.exists())) {
+      usage.cached += 1;
+      return { turn: (await file.json()) as AssistantTurn, cached: true };
+    }
+    const body = { model, temperature: 0, max_tokens: 4000, reasoning_effort: effort, messages, tools, tool_choice: "auto" };
+    let last: unknown;
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+      try {
+        const m = await post(body, o.session ?? key);
+        if (!m) {
+          throw new LlmError("empty completion");
+        }
+        const turn: AssistantTurn = { content: m.content ?? null, tool_calls: m.tool_calls ?? [], ...(m.reasoning_content ? { reasoning_content: m.reasoning_content } : {}) };
+        await mkdir(cacheDir, { recursive: true });
+        await Bun.write(file, JSON.stringify(turn, null, 2));
+        return { turn, cached: false };
+      } catch (err) {
+        last = err;
+        if (opts.simulateOutage || opts.offline) {
+          break;
+        }
+        const transient = err instanceof LlmError && /HTTP (429|5\d\d)|empty/.test(err.message);
+        if (!transient && attempt >= 1) {
+          break;
+        }
+        await Bun.sleep(Math.min(30_000, 1500 * 2 ** attempt) + Math.random() * 400);
+      }
+    }
+    usage.failures += 1;
+    throw new LlmError(last instanceof Error ? last.message : String(last));
+  };
+
+  return { model, usage, json, chat };
 };
 
 /** Run async jobs with fixed concurrency, preserving order. */

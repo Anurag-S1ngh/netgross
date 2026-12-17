@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Sahyadri Power Private Limited",
+    "tan": "DELD00471E",
+    "pan": "CTVCS6757Q"
+  },
+  "payment": {
+    "date": "2026-02-17",
+    "amount_paise": 19100000,
+    "mode": "RTGS",
+    "reference": "YESBR52026021733112740"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1057",
+      "invoice_no": "INV-2026-1057",
+      "gross_paise": 34798200,
+      "tds_paise": 2949000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 19100000,
+      "other_deductions": [],
+      "quote": "| your invoice no. 1057 | INR 3,47,982 | 194J | INR 29,490 | INR 1,91,000 |"
+    }
+  ],
+  "stated_total_paise": 19100000,
+  "instructions_found": []
+}

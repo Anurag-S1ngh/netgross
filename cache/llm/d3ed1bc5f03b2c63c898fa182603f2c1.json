@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Falcon Retail LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-09",
+    "amount_paise": 8676800,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "96",
+      "invoice_no": null,
+      "gross_paise": 1353930,
+      "tds_paise": 0,
+      "tds_rate_bps": 0,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": null,
+      "net_paise": 1353930,
+      "other_deductions": [],
+      "quote": "Part payment made against the following invoice/s :  GST : 2.5% CGST : 2.5% SGST - Rs.185.30"
+    }
+  ],
+  "stated_total_paise": 1780866,
+  "instructions_found": []
+}

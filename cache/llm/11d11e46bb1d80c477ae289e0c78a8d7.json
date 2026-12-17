@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_db9b21324914471dbab3b9d0",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Only one open invoice exists for C15: INV-2026-1005, gross ₹2,26,914.00 (22,691,400 paise). A full settlement with receipt RCPT-0071 (₹1,40,068.00 / 14,006,800 paise) is infeasible: even with the listed TDS candidates (₹3,846, ₹4,538.28, ₹4,538, or ₹0), cash+TDS cannot reach ₹2,26,914.00. No 26AS/Form 168 statement rows were returned for this TAN in any window checked (including 2026-02-01 to 2026-04-15 and all of 2026), so there is no statement row to cite. The Form 131/16A lines do show a certificate dated 2026-01-05 for amountPaid ₹1,92,300 with TDS ₹3,846 (194C) matching this invoice's taxable value, but nothing dated around the 2026-03-25 receipt. A human should check the invoice copy/ledger and payment advice to determine whether RCPT-0071 is a part payment or advance, or covers a different (possibly already-closed) invoice.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all for this TAN? Certificate lines are TDS certificates (Form 131/16A). Certificate line 2026-03-08 amountPaid 18150000 doesn't match.\n\nSo giveUp. Explain candidate invoice and mismatch; need invoice copy or payment advice / ledger showing partial payment or whether receipt covers something else. Also note certificate reflects invoice's TDS (384600, 194C) but no payment matching receipt."
+}

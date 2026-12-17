@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ea76a9f8cd12431ba81223eb",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-14\",\"toDate\":\"2026-07-14\"}"
+      }
+    }
+  ],
+  "reasoning_content": "So infeasible all. The review reason says \"no combination of C17's open invoices nets to ₹86,484.00 (part payment or other deduction?)\". This suggests human suspects part payment or other deduction.\n\nCould the receipt amount plus a TDS amount equal net/full of an invoice? Let's see: for each invoice, maybe receipt is part payment and TDS candidate corresponds. E.g. receipt 8,648,400 + TDS? For 1180: gross 15,918,200; TDS options 269,800, 318,364, 318,400, 0. Cash if full = gross - tds = 15,648,400 etc. Not 8,648,400.\n\nWhat if the receipt is part payment of ₹86,484 and there is an additional deduction like TDS? Review reason \"no combination nets to ₹86,484.00\". Maybe cash 86,484 + TDS 30,380 = 116,864? Not.\n\nWait 86,484 appears close to something: INV-2026-1178 gross 35,848,400 /4 = 8,962,100. Not. INV-2026-1180 gross 15,918,200; tds 269,800. Net 15,648,400. Half = 7,824,200. Not.\n\nWhat numbers sum to 8,648,400? Let's think: Perhaps TDS amounts themselves? e.g. 773,400+659,600+723,400+3,038,000+269,800+723,400 = 6,187,600. Not.\n\nMaybe amountPaid differences? 41,870,000 - 40,250,000 = 1,620,000. No.\n\nMaybe 26AS rows could be dated around payment date and show TDS deduction, but getStatementRows returned empty. Could there be issue with date range? It says \"Unlinked rows of this customer's TAN in the merchant's 26AS / Form 168 within a date window.\" It returned [] for all. So no statement rows exist. That means per rules we cannot proposeMatch (needs cited statement rows). We should giveUp with note. But let's be thorough: maybe certificate lines can help identify candidate but rules say only cite statement rows. If statement rows none, give up.\n\nHowever, maybe getStatementRows empty because we need date window exactly ±10 days? Already checked. Let me try around 2026-07-14 ± 10 days = 2026-07-04 to 2026-07-24, did 07-08 to 07-20. Empty.\n\nMaybe the receipt is from customer's TAN but statement rows are keyed by name? No.\n\nCould try getStatementRows for 2026-07-14 exact?"
+}

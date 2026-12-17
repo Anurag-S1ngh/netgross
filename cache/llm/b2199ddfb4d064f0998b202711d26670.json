@@ -1,0 +1,29 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4faa074eeb0a45d2b499e893",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-02-15\", \"toDate\": \"2026-03-05\"}"
+      }
+    },
+    {
+      "id": "call_67c6d97cd0714c968fd22f94",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1059\"], \"fixedTds\": [{\"invoiceId\": \"INV-2026-1059\", \"tds\": 317400}]}"
+      }
+    },
+    {
+      "id": "call_7c42a7f8b7d345e78f461f6c",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1042\", \"INV-2026-1059\"]}"
+      }
+    }
+  ]
+}

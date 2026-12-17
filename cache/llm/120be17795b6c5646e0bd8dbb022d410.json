@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments LLP",
+    "tan": "PNEA26327Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-06-05",
+    "amount_paise": 6480000,
+    "mode": "NEFT",
+    "reference": "IOBAN52026060539397089"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "2026/1248",
+      "invoice_no": "INV-2026-1248",
+      "gross_paise": 7080000,
+      "tds_paise": 600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "u/s 1009",
+      "net_paise": 6480000,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1248: invoice gross Rs. 70800; TDS u/s 1009 @10% Rs. 6000; net paid Rs. 64800."
+    }
+  ],
+  "stated_total_paise": 6480000,
+  "instructions_found": []
+}

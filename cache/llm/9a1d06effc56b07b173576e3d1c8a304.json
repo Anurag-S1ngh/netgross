@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_366536c943ab4cb6b438382d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-15\",\"toDate\":\"2026-07-25\"}"
+      }
+    },
+    {
+      "id": "call_e8cf1dfbcc6f492580db826e",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1095\",\"INV-2026-1143\",\"INV-2026-1235\",\"INV-2026-1288\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me look at statement rows around 2026-07-05 and solve allocations.\n\nEach invoice gross 7080000, tds candidates 600000, 708000, 0. Cash = gross - tds = 6480000, 6372000, 7080000.\n\nReceipt amount 6480000. So one invoice with tds 600000 gives cash 6480000. Let's solve.\n\nLet me get statement rows and solve allocations."
+}

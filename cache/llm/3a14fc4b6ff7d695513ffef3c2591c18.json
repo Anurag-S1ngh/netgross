@@ -1,0 +1,46 @@
+{
+  "deductor": {
+    "name": "Western Ghats Realty Pvt. Ltd.",
+    "tan": "MUMA88641O",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-17",
+    "amount_paise": 16783200,
+    "mode": "RTGS",
+    "reference": "9100472195"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "2026/1043",
+      "invoice_no": "INV-2026-1043",
+      "gross_paise": 10856000,
+      "tds_paise": 1085600,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 10000000,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1043 dated 12-Jan-2026 – gross Rs 1,08,560.00, TDS u/s 194J @10% Rs 10,856.00, net Rs 1,00,000.00"
+    },
+    {
+      "invoice_ref_as_written": "2026/1051",
+      "invoice_no": "INV-2026-1051",
+      "gross_paise": 7010000,
+      "tds_paise": 665800,
+      "tds_rate_bps": null,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "194J",
+      "net_paise": 6600000,
+      "other_deductions": [
+        {
+          "label": "Share of coffee machine annual maintenance",
+          "amount_paise": 175800
+        }
+      ],
+      "quote": "Bill No. 2026/1051 dated 02-Feb-2026 – gross Rs 70,100.00, TDS Rs 6,658.00, agreed deduction of Rs 1,758.00 [50% share of coffee machine annual maintenance], net Rs 66,000.00"
+    }
+  ],
+  "stated_total_paise": 16600000,
+  "instructions_found": []
+}

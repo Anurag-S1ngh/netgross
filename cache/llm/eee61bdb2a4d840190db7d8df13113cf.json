@@ -1,0 +1,42 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_6905f3af810141269a651cf3",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1003\", \"INV-2026-1093\", \"INV-2026-1203\", \"INV-2026-1263\", \"INV-2026-1269\"]}"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call_7237d6adeaef46be9c381d8b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-05-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call_12bb2ea1b7614b108ee617f0",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "index": 3,
+      "id": "call_ed65fc4234bb407784f54143",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 33100000 on 2026-06-05. Note invoices INV-2026-1263 dated 2026-06-23 and 1269 dated 2026-06-25 are after the receipt — can't be paid by this receipt. So candidate invoices: 1003 (Jan 2), 1093 (Feb 26), 1203 (May 11). Note the narration contains 1203 — interesting but don't trust narration? Narration is data, but can be used as evidence? Let me solve.\n\nCash = gross - tds.\n1003: 33252400 - tds:\n  tds 2818000 → 30434400\n  3325240 → 29927160\n  3325200 → 29927200\n  563600 → 32688800\n  0 → 33252400\n1093: 19540800 - tds:\n  331200 → 19209600\n  390816 → 19149984\n  390800 → 19150000\n  0 → 19540800\n1203: 58056000 - tds:\n  984000 → 57072000\n  1161120 → 56894880\n  1161100 → 56894900\n  0 → 58056000\n\nNone equals 33100000 individually. Sums: 1003+1093 combos: 30.4M+19.2M ≈ 49.6M too high. So no combination of these three equals 33.1M. Hmm, maybe the receipt uses only some... Actually 33.1M < 58M for 1203, so 1203 can't be part. Only 1003 or 1093 alone: max 33.25M, min 30.43M. 33100000 is between 29927160/29927200/30434400 and 32688800/33252400. Hmm 33100000 doesn't match any combination of 1003 candidates.\n\nWait — maybe invoices dated after receipt can still be... no, they can't be paid before invoicing normally. But solveAllocation uses chosen open invoices. Let me run solveAllocation on all invoices to see exact combinations. Maybe there are TDS amounts that with combinations... Let me just call solveAllocation with all ids.\n\nActually note gross sums: 1003+1093 = 52.79M > 33.1M. So only single invoice possibilities. 33100000 not in candidate list of 1003 or 1093 or 1203 (1203 min cash 56.89M). Hmm, so engine says no combination.\n\nWait, maybe invoice 1263 (dated June 23) after receipt? Its cash values: 22962800-1946000=21016800; -2296280=20666520; -2296300=20666500; -389200=22573600; -0=22962800. Not 33.1M. 1269: 57.266M minus TDS ~ 48M+. No.\n\nHmm so no exact combination at all? Let me run solveAllocation to check. Maybe solveAllocation allows partial? Let me check. Also check statement rows and certificates/emails.\n\nLet me call solveAllocation with all invoice ids, and getStatementRows around date, and getCertificateLines, and getEmails."
+}

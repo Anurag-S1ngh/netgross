@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Jaipur Gems Exports India Private Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-07",
+    "amount_paise": 6480000,
+    "mode": "NEFT",
+    "reference": "SBINN52026030707814014"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1094",
+      "invoice_no": "INV-2026-1094",
+      "gross_paise": 7080000,
+      "tds_paise": 600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194-I",
+      "net_paise": 6480000,
+      "other_deductions": [],
+      "quote": "- INV-2026-1094: gross Rs. 70800; TDS u/s 194-I @10%: Rs. 6000; net Rs. 64800"
+    }
+  ],
+  "stated_total_paise": 6480000,
+  "instructions_found": []
+}

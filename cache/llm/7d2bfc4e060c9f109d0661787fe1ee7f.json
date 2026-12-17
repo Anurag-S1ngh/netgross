@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Falcon Retail LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-16",
+    "amount_paise": 6797600,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1042",
+      "invoice_no": "INV-2026-1042",
+      "gross_paise": 6914800,
+      "tds_paise": 117200,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 6797600,
+      "other_deductions": [],
+      "quote": "| inv 1042 | INR 69,148 | 194J | INR 1,172 | INR 67,976 |"
+    }
+  ],
+  "stated_total_paise": 6797600,
+  "instructions_found": []
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments Pvt. Ltd.",
+    "tan": "DELD94654L",
+    "pan": "SERCD1331Z"
+  },
+  "payment": {
+    "date": "2026-04-05",
+    "amount_paise": 11600000,
+    "mode": "NEFT",
+    "reference": "CNRBN52026040555412145"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1109",
+      "invoice_no": "INV-2026-1109",
+      "gross_paise": 21417000,
+      "tds_paise": 363000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194C",
+      "net_paise": 11600000,
+      "other_deductions": [],
+      "quote": "- Bill No. 2026/1109: gross Rs. 214170; TDS u/s 194C @2%: Rs. 3630; net Rs. 116000"
+    }
+  ],
+  "stated_total_paise": 11600000,
+  "instructions_found": []
+}

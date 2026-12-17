@@ -1,0 +1,14 @@
+{
+  "content": "No exact combination exists and there are no statement rows to cite. Let me record this for a human.",
+  "tool_calls": [
+    {
+      "id": "call_1ccbe2f14cab4e3099f9aa27",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0094 (₹1,90,000 / 19,000,000 paise, 2026-04-08, NEFT) cannot fully settle any subset of C09's open invoices. Each invoice's net cash (gross minus any TDS candidate) is either above ₹1,90,000 or (for INV-2026-1187) below it: INV-2026-1034 net ≈ ₹2,05,608–2,09,804; INV-2026-1060 net ≈ ₹3,45,575–3,83,972; INV-2026-1130 net ≈ ₹3,50,967–3,58,130; INV-2026-1187 net ≈ ₹1,43,625–1,46,556. The smallest invoice is under the receipt and the next-smallest is well over it, so no combination reaches 19,000,000 paise (solveAllocation over all four = infeasible). getStatementRows returned no 26AS/Form 168 rows for the customer's TAN (KOLA82676A) in any window checked, so there is no statement-row evidence to cite. TDS certificates (Form 131/16A) do exist and confirm the 'law' TDS on each invoice (1034→355600, 1060→3254000, 1130→607000, 1187→248400), but these do not make any invoice net to the receipt amount. This looks like a part payment or payment toward an obligation not among the open invoices. A human should obtain the payer's remittance advice / invoice reference for this NEFT and confirm which invoice it is a part payment against (and whether any additional TDS applies).\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed infeasible across all four invoices. No statement rows exist. Certificate lines confirm each invoice's \"law\" TDS, but none of the net amounts equal the receipt, and no combination fits.\n\nLet me double-check subsets via solveAllocation maybe with subsets — but since every individual net is either > 19000000 or the smallest 14.4M, and the second smallest is 20.56M, no subset can reach 19M. Actually could a subset of only INV-1187 produce a value via different TDS candidate? net candidates: 14655600, 14407200, 14362488, 14362500. All below 19M. And adding any other invoice pushes above 19M. So infeasible, confirmed.\n\nSo no proof possible. Give up. The receipt appears to be a part payment toward an invoice (or a different obligation), not a full settlement of any open invoice(s). A human should check with the customer which invoice this ₹1,90,000 NEFT was a part payment against, and get the payer's remittance advice. Note certificate lines exist but statement rows (26AS) are empty.\n\nLet me write giveUp reason concisely."
+}

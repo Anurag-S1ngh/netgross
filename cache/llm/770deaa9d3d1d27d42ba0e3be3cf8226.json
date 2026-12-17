@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_efd55fabdee84b3398961d34",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0287 (₹64,800.00 on 2026-09-09) exactly settles any ONE of C07's five open rent invoices — INV-2026-1192, 1245, 1281, 1328, or 1381 — each with TDS ₹6,000.00 (gross ₹70,800.00). No 26AS/Form 168 statement rows exist for TAN MUMS42580J in any window checked (Aug–Oct 2026 and wider), so no statement evidence can single out one invoice. The parsed certificates show ₹6,000 TDS on 600,000 taxable for months May–Sep 2026, but none is dated around the 2026-09-09 payment and they are not statement rows; the 2026-09-01 certificate merely matches invoice 1381's date. A human should check the actual 26AS/Form 168 row (or challan) for TDS deducted by C07 in early September 2026 to identify which invoice this RTGS payment settled.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Multiple: 4 shown (there are 5 but capped at 4). Each single invoice with TDS 600000 fits. No statement rows exist. Certificates exist but none dated around payment date (2026-09-09); the cert lines may map to invoices but evidence rules require statement rows. So giveUp."
+}

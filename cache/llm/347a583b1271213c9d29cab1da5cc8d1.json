@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Aravalli Mining LLP",
+    "tan": "AHMA26329Z",
+    "pan": "TDJCA3926A"
+  },
+  "payment": {
+    "date": "2026-09-20",
+    "amount_paise": 7018000,
+    "mode": "RTGS",
+    "reference": "RAZORPAY-1397"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1397",
+      "invoice_no": "INV-2026-1397",
+      "gross_paise": 5300000,
+      "tds_paise": 81250,
+      "tds_rate_bps": 153,
+      "tds_basis": "gross",
+      "code_or_section_as_written": "Section 194J - Professional Fees",
+      "net_paise": 5218750,
+      "other_deductions": [],
+      "quote": "INV-2026-1397     ₹53,000.00    ₹812.50    194J    ₹52,187.50"
+    }
+  ],
+  "stated_total_paise": 7018000,
+  "instructions_found": []
+}

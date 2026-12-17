@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_30b21343fcce440bbb96a7ee",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows returned empty for the window (maybe no unlinked rows). Certificate lines give TDS deductions. The latest certificate line is 2026-09-26, tds 683200 for amountPaid 34160000 which matches INV-2026-1422 taxable/gross? INV-1422 gross 40308800, taxable 34160000, tds 683200 (law). Hmm amountPaid 34160000 = taxable, not gross. Actually that matched the \"law\" model? 683200 = 2% of 34,160,000. That corresponds to INV-1422.\n\nBut receipt is 2026-10-14, and no certificate/statement rows around that date. So no TDS evidence specifically for this payment date.\n\nLet me look more carefully. The receipt amount 6,410,800. Notice that 6,410,800 could be net of some invoice paid partially? Or maybe combination of partial? Let's think: maybe the receipt settles part of an invoice where gross is bigger. But our verification requires full settlement via proposeMatch of invoices.\n\nHmm, but maybe there is a set of invoices where gross minus tds equals 6,410,800? We showed solveAllocation infeasible over all 6. But maybe some invoices were already partially paid? No tool for that.\n\nWait — maybe I should look at statement rows with a broader window or different date window. Meaning statement rows are \"unlinked rows of this customer's TAN\". Let me query a wider range.\n\nActually getStatementRows returned []. Maybe there just aren't any unlinked rows. Let me try a wide window covering all dates."
+}

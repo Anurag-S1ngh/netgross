@@ -1,0 +1,38 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2c23205111074eee91ab5b9a",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1009\",\"INV-2026-1045\",\"INV-2026-1177\",\"INV-2026-1213\",\"INV-2026-1247\",\"INV-2026-1384\",\"INV-2026-1433\",\"INV-2026-1436\"]}"
+      }
+    },
+    {
+      "id": "call_a3310eb9c57f48379f787794",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-10-20\",\"toDate\":\"2026-12-05\"}"
+      }
+    },
+    {
+      "id": "call_53570fed106a47daa8cc06a8",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_11b415109a10478ea2ae8f64",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 12923200. Let's solve allocation over all 8 invoices. But first, let's think: which invoices can net to 12923200?\n\nFor each invoice, net = gross - tds. Let's compute possible nets.\n\nINV-1009 gross 29205000, tds candidates 2475000 -> net 26730000; 2920500->26284500; 495000->28710000; 0->29205000. All > 12923200.\n\nINV-1045 gross 35754000, nets min ~29694000. >.\n\nINV-1177 gross 16248600, tds 1377000 -> 14871600; 1624860->14623740; 1624900->14623700; 275400->15973200; 0->16248600. All > 12923200.\n\nINV-1213 gross 32438200 >.\n\nINV-1247 gross 31329000 >.\n\nINV-1384 gross 46539200 >.\n\nINV-1433 gross 57230000 >.\n\nINV-1436 gross 30727200 >.\n\nHmm, all single invoices exceed 12923200. But a receipt settlement is sum of (gross - tds) over invoices? Wait equation invoice gross = cash received + TDS deducted. If receipt settles several invoices at once, cash = sum(gross - tds). Since all invoices gross > 12923200, no combination of full invoices can net to 12923200. That's the review reason. So maybe partial payment? But engine expects full invoices? Let's run solveAllocation to confirm infeasible. Maybe there's a credit note or something. Let's get statement rows around date, certificates, emails."
+}

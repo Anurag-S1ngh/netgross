@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_df6f0f5b2a2144d9a9ad987e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    },
+    {
+      "id": "call_36c88852c0834757abd5a900",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_8b30c7efda6a40c098d19b40",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in Feb-Mar. Interesting. The receipt date is 2026-02-23, but maybe TDS was deducted around that date. Let's check wider windows in 26AS. Also check certificate lines and emails.\n\nAlso solveAllocation infeasible with all invoices. Maybe some invoice excluded? All are open. But \"no combination... nets to 21700000\" from review. Let me check statement rows in a broader window. Maybe statement has rows for earlier dates around invoice dates. Let's get certificate lines and emails too."
+}

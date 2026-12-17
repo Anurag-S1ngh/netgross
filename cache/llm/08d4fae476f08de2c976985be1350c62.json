@@ -1,0 +1,21 @@
+{
+  "content": "I'll start by gathering the receipt details and open invoices.",
+  "tool_calls": [
+    {
+      "id": "call_b241013eb70b4c92afd6742f",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_59e457d011324cfbaa316ded",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a8cb02e57d8b4faca626867e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_f2524d347fe94311a25248b7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in Feb 1 – Mar 25. No certificate lines checked. Let's check certificate lines too and maybe wider statement window."
+}

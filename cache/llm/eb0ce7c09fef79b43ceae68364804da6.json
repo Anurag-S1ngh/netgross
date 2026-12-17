@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_35c835288dfd40789028e9c1",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0025 (₹1,07,000 on 2026-02-15, NEFT ref MAHBN52026021572277028) has no exact allocation against C21's open invoices. solveAllocation is infeasible for INV-2026-1010 alone (gross ₹175,112; candidate TDS ₹2,968 / ₹3,502.24 / ₹3,502 / ₹0 → nets ₹172,144 / ₹168,609.76 / ₹168,610 / ₹175,112), for INV-2026-1106 alone (gross ₹387,748; TDS ₹3,286 / ₹32,860 / ₹38,774.80 / ₹38,775 / ₹6,572 / ₹0), and for both together. No unlinked 26AS/Form 168 statement rows exist for TAN DELD00471E in Dec 2025–Apr 2026 to cite. Certificates show TDS already tied to these invoices on 2026-01-04 (₹2,968 on ₹148,400 taxable, 194C) and 2026-03-07 (₹32,860 on ₹328,600 taxable, 194J), neither matching the ₹1,07,000 receipt; the only nearby email remittance advice is for a different RTGS payment (₹1,91,000, 17-Feb-26, invoice 1057). This appears to be a part payment or advance rather than a full settlement. Human should check the customer's remittance advice/payment ledger to confirm which invoice (likely INV-2026-1010, the only invoice dated before the receipt) this ₹1,07,000 was applied against, and whether any TDS is to be linked separately.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No exact match for either invoice or combination. Thus the receipt cannot settle any open invoice in full under allowed TDS candidates. It's likely a part payment/advance. giveUp."
+}

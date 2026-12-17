@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d06b0235734f4383b21a74ef",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c488deda27c34c8397dd4636",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_91d61cfb3f8c433fa76bb708",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows within that window are empty. Let me get certificate lines and emails, and also maybe statement rows wider windows. The receipt narration mentions INV 2026 1216.\n\nLet me check certificate lines and emails. Also broader statement rows."
+}

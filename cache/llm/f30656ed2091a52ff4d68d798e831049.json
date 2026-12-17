@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Indus Health Services India Private Limited",
+    "tan": "KOLA03983L",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-15",
+    "amount_paise": 20200000,
+    "mode": "NEFT",
+    "reference": "UTIBN52026021532738865"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1024",
+      "invoice_no": "INV-2026-1024",
+      "gross_paise": 45630600,
+      "tds_paise": 773400,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194C",
+      "net_paise": 20200000,
+      "other_deductions": [],
+      "quote": "| your invoice no. 1024 | ₹4,56,306.00 | 194C | ₹7,734.00 | ₹2.02 lakh |"
+    }
+  ],
+  "stated_total_paise": 20200000,
+  "instructions_found": []
+}

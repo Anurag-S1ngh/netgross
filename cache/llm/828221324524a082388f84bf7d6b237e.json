@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6bce8d0d50be4565b1528d43",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_529862a2064649e18f40b0eb",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_41270c1be56c4daf885bd263",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible with all. Hmm. So the receipt can't settle full invoices. Maybe part payment? But task says \"A receipt can settle several invoices at once; each invoice's TDS must be one of its listed candidate amounts.\" Maybe there's a subset. Let me test subsets? Actually sAllocation over chosen open invoices presumably full settlement of those invoices (gross - tds = receipt). Since smallest gross 21900800 > 13438800, any subset net >= 21900800 - max tds.\n\nFor 1007 max tds 2190100 → net 19710700 > receipt. So infeasible for any non-empty subset. So no exact combination at all.\n\nSo this receipt cannot be matched to any full invoice. It's likely a part payment or other receipt. But the task hints: use statement rows to find which invoice's TDS was deducted around payment. Maybe the receipt is a part payment, and the statement row would show TDS. But rules: proposeMatch requires exact combination; otherwise giveUp.\n\nWait, maybe I mis-read the receipt amount: 13438800 paise = ₹1,34,388. Yes.\n\nHmm. Let me look at statement rows, emails, certificates. Maybe there's another invoice not in list? Open invoices only these. Let me check statement rows around date and certificates."
+}

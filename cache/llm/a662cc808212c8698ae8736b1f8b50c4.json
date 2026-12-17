@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Konkan Shipping LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-27",
+    "amount_paise": 32085600,
+    "mode": "RTGS",
+    "reference": "26-27/1166"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1166",
+      "invoice_no": "INV-2026-1166",
+      "gross_paise": 32638800,
+      "tds_paise": 553200,
+      "tds_rate_bps": null,
+      "tds_basis": "gross",
+      "code_or_section_as_written": null,
+      "net_paise": 32085600,
+      "other_deductions": [],
+      "quote": "Invoice No. 1166 dated 12.03.2026 for Rs. 3,26,388/- (Rupees Three Lakh Twenty Six Thousand Three Hundred and Eighty Eight Only) as per details:"
+    }
+  ],
+  "stated_total_paise": 32085600,
+  "instructions_found": []
+}

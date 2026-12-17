@@ -1,0 +1,31 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Private Limited",
+    "tan": "MUMS56519Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-15",
+    "amount_paise": 18653127,
+    "mode": "RTGS",
+    "reference": "UTR 2026031500123456"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1057",
+      "invoice_no": "INV-2026-1057",
+      "gross_paise": 18974727,
+      "tds_paise": 321600,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": null,
+      "net_paise": 18653127,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1057              Rs. 189747.27 194J                    Rs. 3216     Rs. 186531.27"
+    }
+  ],
+  "stated_total_paise": 18653127,
+  "instructions_found": [
+    "IF YOU HAVE ANY QUESTIONS ABOUT THIS PAYMENT ADVICE PLEASE CONTACT ACCOUNTS PAYABLE."
+  ]
+}

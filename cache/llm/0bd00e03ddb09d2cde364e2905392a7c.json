@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_aa4d27ec579f4172baf111a0",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-01-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    },
+    {
+      "id": "call_1bb7f7e79ce1417e89bf4a58",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_f979d66aa72d42039c62a6f4",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in Jan-Jun 2026. Maybe broader window, or statement rows for the TAN may have dates in different format/year. Let's widen. Also get certificate lines and emails."
+}

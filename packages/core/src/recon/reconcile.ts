@@ -29,6 +29,8 @@ import type {
   MatchLine,
   Observed,
   ReceiptMatch,
+  Proposal,
+  ProposalVerdict,
   ReceiptTier,
   ReconException,
   ReconExceptionType,
@@ -60,7 +62,14 @@ const addDays = (d: string, n: number): string => {
 const hash = (x: unknown): string => new Bun.CryptoHasher("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 16);
 const rs = (p: Paise) => `₹${(p / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-export const reconcile = async (obs: Observed): Promise<ReconResult> => {
+export type ReconcileOptions = { proposals?: readonly Proposal[] };
+
+export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Promise<ReconResult> => {
+  const proposalsFor = new Map<string, Proposal[]>();
+  for (const p of opts.proposals ?? []) {
+    proposalsFor.set(p.receiptId, [...(proposalsFor.get(p.receiptId) ?? []), p]);
+  }
+  const verdicts: ProposalVerdict[] = [];
   const inv = new Map(obs.invoices.map((i) => [i.id, i]));
   const cust = new Map(obs.customers.map((c) => [c.id, c]));
   const custByTan = new Map(obs.customers.map((c) => [c.tan, c]));
@@ -132,7 +141,13 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
   linkCreditBasis();
 
   /* ---------- 3. receipts ---------- */
-  const settledBy = new Map<string, { receiptId: string; line: MatchLine; date: string }>();
+  /** Cash and TDS applied to each invoice so far; the first line carrying TDS fixes the deduction. */
+  type Paid = { cash: Paise; tds: Paise; receiptId: string; date: string; line: MatchLine };
+  const paid = new Map<string, Paid>();
+  const closed = (i: Invoice) => {
+    const p = paid.get(i.id);
+    return p !== undefined && p.cash + p.tds >= i.gross;
+  };
   const receipts: ReceiptMatch[] = [];
   const sortedReceipts = [...obs.receipts].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
@@ -141,7 +156,13 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
     const opts = view(i.id).options;
     return r ? opts.filter((o) => o.tds === r.taxDeducted) : opts;
   };
-  const toOpen = (i: Invoice): OpenInvoice => ({ id: i.id, outstanding: i.gross, tdsBase: i.taxable, allowedRatesBps: [], options: optionsFor(i).map((o) => ({ rateBps: o.rateBps, tds: o.tds })) });
+  const toOpen = (i: Invoice): OpenInvoice => {
+    const p = paid.get(i.id);
+    // a part-paid invoice: TDS was taken with the first part, only the remaining cash is due
+    return p
+      ? { id: i.id, outstanding: i.gross - p.cash - p.tds, tdsBase: i.taxable, allowedRatesBps: [], options: [{ rateBps: 0, tds: 0 }] }
+      : { id: i.id, outstanding: i.gross, tdsBase: i.taxable, allowedRatesBps: [], options: optionsFor(i).map((o) => ({ rateBps: o.rateBps, tds: o.tds })) };
+  };
   const modelOf = (i: Invoice, tds: Paise) => view(i.id).options.find((o) => o.tds === tds)?.model ?? "law";
 
   const tryAllocate = async (receipt: Receipt, pool: Invoice[], mustInclude: string[]) => {
@@ -151,7 +172,162 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
     return { res, ok };
   };
 
+  const applyLines = (receipt: Receipt, lines: MatchLine[]) => {
+    for (const l of lines) {
+      const p = paid.get(l.invoiceId);
+      if (p) {
+        p.cash += l.cash;
+        p.tds += l.tds;
+      } else {
+        paid.set(l.invoiceId, { cash: l.cash, tds: l.tds, receiptId: receipt.id, date: receipt.date, line: l });
+      }
+    }
+  };
+
+  /** Code verification of an AI proposal. Returns the reasons it fails ([] = verified). */
+  const verifyProposal = (receipt: Receipt, p: Proposal, identity: { customerId: string | null; strength: string }, fragment: string | null): string[] => {
+    const bad: string[] = [];
+    const c = cust.get(p.customerId);
+    if (!c) {
+      return [`unknown customer ${p.customerId}`];
+    }
+    if (identity.customerId && identity.customerId !== p.customerId) {
+      bad.push(`payer name points to ${identity.customerId}, proposal says ${p.customerId}`);
+    }
+    if (!identity.customerId && fragment && identity.strength === "none") {
+      bad.push(`payer "${fragment}" is not a customer name`);
+    }
+    if (p.lines.length === 0) {
+      bad.push("no lines");
+    }
+    const total = p.lines.reduce((x, l) => x + l.cash, 0);
+    if (total !== receipt.amount) {
+      bad.push(`lines add to ${rs(total)}, receipt is ${rs(receipt.amount)}`);
+    }
+    const seen = new Set<string>();
+    for (const l of p.lines) {
+      const i = inv.get(l.invoiceId);
+      if (!i) {
+        bad.push(`${l.invoiceId} does not exist`);
+        continue;
+      }
+      if (seen.has(i.id)) {
+        bad.push(`${i.id} listed twice`);
+      }
+      seen.add(i.id);
+      if (i.customerId !== p.customerId) {
+        bad.push(`${i.id} belongs to ${i.customerId}`);
+      }
+      if (closed(i)) {
+        bad.push(`${i.id} is already settled`);
+      }
+      if (i.date > addDays(receipt.date, ADVANCE_DAYS)) {
+        bad.push(`${i.id} is dated ${i.date}, long after the payment`);
+      }
+      if (!Number.isSafeInteger(l.cash) || !Number.isSafeInteger(l.tds) || l.cash <= 0 || l.tds < 0) {
+        bad.push(`${i.id}: amounts must be positive integer paise`);
+        continue;
+      }
+      const pp = paid.get(i.id);
+      if (pp) {
+        if (l.tds !== 0) {
+          bad.push(`${i.id}: TDS was already taken with an earlier part-payment`);
+        }
+        if (l.cash > i.gross - pp.cash - pp.tds) {
+          bad.push(`${i.id}: pays more than the remaining ${rs(i.gross - pp.cash - pp.tds)}`);
+        }
+      } else {
+        if (!optionsFor(i).some((o) => o.tds === l.tds)) {
+          bad.push(`${i.id}: TDS ${rs(l.tds)} is not an amount any deductor model produces (${optionsFor(i).map((o) => rs(o.tds)).join(", ")})`);
+        }
+        if (l.cash + l.tds > i.gross) {
+          bad.push(`${i.id}: cash + TDS exceeds the invoice`);
+        }
+      }
+      if (p.source === "agent" && l.cash + l.tds !== (pp ? i.gross - pp.cash - pp.tds + l.tds : i.gross)) {
+        bad.push(`${i.id}: the agent may only propose full settlements`);
+      }
+    }
+    for (const rid of p.citedRowIds) {
+      const r = liveRows.find((x) => x.id === rid);
+      if (!r) {
+        bad.push(`cited row ${rid} does not exist (or is a correction duplicate)`);
+      } else if (r.tan !== c.tan) {
+        bad.push(`cited row ${rid} is from TAN ${r.tan}, not ${c.tan}`);
+      } else if (invoiceOfRow.has(rid) && !p.lines.some((l) => l.invoiceId === invoiceOfRow.get(rid))) {
+        bad.push(`cited row ${rid} already belongs to ${invoiceOfRow.get(rid)}`);
+      }
+    }
+    return bad;
+  };
+
+  /** Agent proposals must also be the ONLY exact solution consistent with the rows they cite. */
+  const uniqueUnderEvidence = async (receipt: Receipt, p: Proposal): Promise<string[]> => {
+    if (p.citedRowIds.length === 0) {
+      return ["agent proposals must cite statement rows that discriminate between solutions"];
+    }
+    const tan = cust.get(p.customerId)?.tan;
+    const missing = p.citedRowIds.filter((id) => !liveRows.some((r) => r.id === id && r.tan === tan));
+    if (missing.length) {
+      return [`cited rows ${missing.join(", ")} do not exist for this customer's TAN`];
+    }
+    const pool = (byCustomer.get(p.customerId) ?? []).filter((i) => !closed(i) && i.date <= addDays(receipt.date, ADVANCE_DAYS));
+    if (pool.length > MAX_OPEN_WITHOUT_REFS * 2) {
+      return [`${pool.length} open invoices: too many to prove uniqueness`];
+    }
+    const res = await allocateWithEngine({ receipt: receipt.amount, invoices: pool.map(toOpen), tolerance: 0 }, "dp");
+    const sols = [res.solution, ...res.alternatives].filter((x): x is NonNullable<typeof x> => x !== null);
+    if (res.status === "too_large" || sols.length >= 4) {
+      return ["too many exact solutions to enumerate; cannot prove the proposal is the only one"];
+    }
+    const rows = p.citedRowIds.map((id) => liveRows.find((r) => r.id === id) as StatementRow);
+    const consistent = sols.filter((sol) =>
+      rows.every((r) => sol.some((l) => l.tds === r.taxDeducted && (inv.get(l.invoiceId)?.date ?? "") <= r.transactionDate && r.transactionDate <= receipt.date)),
+    );
+    const key = (ls: { invoiceId: string; tds: Paise }[]) => ls.map((l) => `${l.invoiceId}|${l.tds}`).sort().join(";");
+    if (consistent.length !== 1) {
+      return [`${consistent.length} exact solutions are consistent with the cited rows (need exactly 1)`];
+    }
+    if (key(consistent[0] as { invoiceId: string; tds: Paise }[]) !== key(p.lines)) {
+      return ["the one solution consistent with the cited rows is not the proposal"];
+    }
+    return [];
+  };
+  const agentChecks = new Map<string, string[]>();
+
+  const acceptProposal = (receipt: Receipt, identity: { customerId: string | null; strength: string }, fragment: string | null, evidence: string[]): boolean => {
+    for (const p of proposalsFor.get(receipt.id) ?? []) {
+      const reasons = [...verifyProposal(receipt, p, identity, fragment), ...(p.source === "agent" ? (agentChecks.get(receipt.id) ?? ["uniqueness not checked"]) : [])];
+      verdicts.push({ receiptId: receipt.id, source: p.source, accepted: reasons.length === 0, reasons });
+      decide(
+        { actor: "verifier", kind: `proposal:${reasons.length ? "rejected" : "accepted"}:${p.source}`, subject: receipt.id, summary: reasons.length ? `rejected ${p.source} proposal: ${reasons.join("; ")}` : `verified ${p.source} proposal`, evidence: [...evidence, ...p.evidence, ...(p.reasoning ? [`reasoning: ${p.reasoning}`] : [])] },
+        p,
+      );
+      if (reasons.length) {
+        continue;
+      }
+      const lines: MatchLine[] = p.lines.map((l) => ({ invoiceId: l.invoiceId, cash: l.cash, tds: l.tds, rateBps: optionsFor(inv.get(l.invoiceId) as Invoice).find((o) => o.tds === l.tds)?.rateBps ?? 0, model: modelOf(inv.get(l.invoiceId) as Invoice, l.tds) }));
+      applyLines(receipt, lines);
+      receipts.push({ receiptId: receipt.id, status: "matched", customerId: p.customerId, lines, tier: p.source, reason: null });
+      for (const rid of p.citedRowIds) {
+        const r = liveRows.find((x) => x.id === rid) as StatementRow;
+        const target = lines.find((l) => l.tds === r.taxDeducted && !rowOfInvoice.has(l.invoiceId));
+        if (target && !invoiceOfRow.has(rid)) {
+          linkRow(r, target.invoiceId, `cited by the verified ${p.source} proposal for ${receipt.id}`);
+        }
+      }
+      return true;
+    }
+    return false;
+  };
+
   for (const receipt of sortedReceipts) {
+    // the uniqueness check is async; run it before the (sync) review path needs it
+    for (const p of proposalsFor.get(receipt.id) ?? []) {
+      if (p.source === "agent") {
+        agentChecks.set(receipt.id, await uniqueUnderEvidence(receipt, p));
+      }
+    }
     const evidence: string[] = [`${receipt.id}: ${rs(receipt.amount)} by ${receipt.rail.toUpperCase()} on ${receipt.date}${receipt.reference ? ` ref ${receipt.reference}` : ""}`];
     let refs: string[] = [];
     let identity: { customerId: string | null; strength: string } = { customerId: null, strength: "none" };
@@ -182,6 +358,9 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
 
     const refCustomers = [...new Set(refs.map((r) => inv.get(r)?.customerId))];
     const review = (reason: string): void => {
+      if (acceptProposal(receipt, identity, fragment, evidence)) {
+        return;
+      }
       receipts.push({ receiptId: receipt.id, status: "needs_review", customerId: identity.customerId, lines: [], tier: null, reason });
       decide({ actor: "rule", kind: "receipt:review", subject: receipt.id, summary: reason, evidence }, { receipt, refs, identity });
     };
@@ -214,7 +393,7 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
     }
 
     const c = cust.get(customerId) as Customer;
-    const open = (byCustomer.get(c.id) ?? []).filter((i) => !settledBy.has(i.id) && i.date <= addDays(receipt.date, ADVANCE_DAYS));
+    const open = (byCustomer.get(c.id) ?? []).filter((i) => !closed(i) && i.date <= addDays(receipt.date, ADVANCE_DAYS));
     let tier: ReceiptTier | null = null;
     let lines: MatchLine[] = [];
     if (refs.length) {
@@ -251,18 +430,18 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
               : a.res.status === "unique"
                 ? "the only exact fit ignores the invoices the payer cited"
                 : `no combination of ${c.id}'s open invoices nets to ${rs(receipt.amount)} (part payment or other deduction?)`;
+        const before = receipts.length;
         review(why);
-        if (a.res.status === "multiple") {
+        const stillOpen = receipts[before]?.status === "needs_review";
+        if (stillOpen && a.res.status === "multiple") {
           raise("ambiguous_allocation", { receiptId: receipt.id, amount: receipt.amount, owner: "accounts_receivable", why, evidence: [...evidence, ...[a.res.solution, ...a.res.alternatives].filter(Boolean).map((s) => (s ?? []).map((l) => `${l.invoiceId}@${l.tds}`).join(" + "))], actor: "solver" });
         }
         continue;
       }
-      tier = "solver_unique";
+      tier = a.res.solution.some((l) => paid.has(l.invoiceId)) ? "remaining_balance" : "solver_unique";
       lines = a.res.solution.map((l) => ({ invoiceId: l.invoiceId, cash: l.cash, tds: l.tds, rateBps: l.rateBps, model: modelOf(inv.get(l.invoiceId) as Invoice, l.tds) }));
     }
-    for (const l of lines) {
-      settledBy.set(l.invoiceId, { receiptId: receipt.id, line: l, date: receipt.date });
-    }
+    applyLines(receipt, lines);
     receipts.push({ receiptId: receipt.id, status: "matched", customerId, lines, tier, reason: null });
     decide(
       {
@@ -277,8 +456,8 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
   }
 
   /* ---------- 4. link remaining rows using what receipts proved ---------- */
-  for (const [invoiceId, s] of settledBy) {
-    if (rowOfInvoice.has(invoiceId) || s.line.tds === 0) {
+  for (const [invoiceId, s] of paid) {
+    if (rowOfInvoice.has(invoiceId) || s.tds === 0) {
       continue;
     }
     const i = inv.get(invoiceId) as Invoice;
@@ -286,9 +465,9 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
     // deducted at credit (invoice date) or at payment (any day up to the receipt; clubbed payments carry the last date)
     const lo = i.date < s.date ? i.date : s.date;
     const hi = i.date < s.date ? s.date : i.date;
-    const cands = liveRows.filter((r) => !invoiceOfRow.has(r.id) && r.tan === tan && r.taxDeducted === s.line.tds && r.transactionDate >= lo && r.transactionDate <= hi);
+    const cands = liveRows.filter((r) => !invoiceOfRow.has(r.id) && r.tan === tan && r.taxDeducted === s.tds && r.transactionDate >= lo && r.transactionDate <= hi);
     if (cands.length === 1) {
-      linkRow(cands[0] as StatementRow, invoiceId, `receipt ${s.receiptId} proved TDS ${rs(s.line.tds)}; the only row of that amount dated between credit (${i.date}) and receipt (${s.date})`);
+      linkRow(cands[0] as StatementRow, invoiceId, `receipt ${s.receiptId} proved TDS ${rs(s.tds)}; the only row of that amount dated between credit (${i.date}) and receipt (${s.date})`);
     }
   }
   linkCreditBasis();
@@ -298,9 +477,9 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
   const invoices: InvoiceStatus[] = [];
   const merchantPan = obs.merchant.pan;
   for (const i of obs.invoices) {
-    const s = settledBy.get(i.id);
+    const s = paid.get(i.id);
     const row = rowOfInvoice.get(i.id);
-    const deducted = s ? s.line.tds : row ? row.taxDeducted : null;
+    const deducted = s ? s.tds : row ? row.taxDeducted : null;
     const v = view(i.id);
     const proven = row && row.bookingStatus !== "U" ? row.taxDeposited : 0;
     const dups = row ? obs.statements.filter((r) => duplicateRows.has(r.id) && rowKey(r) === rowKey(row)).map((r) => r.id) : [];
@@ -354,7 +533,7 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
       }
     }
 
-    const cash = s ? s.line.cash : 0;
+    const cash = s ? s.cash : 0;
     const open = i.gross - cash - proven;
     const hasExc = exceptions.some((e) => e.invoiceId === i.id && e.type !== "certificate_missing");
     invoices.push({ invoiceId: i.id, cash, tdsProven: proven, open, status: open === 0 ? (hasExc ? "settled_with_exception" : "settled") : cash === 0 && proven === 0 ? "open" : "partly_open" });
@@ -362,7 +541,7 @@ export const reconcile = async (obs: Observed): Promise<ReconResult> => {
 
   const journal = buildJournal(obs, receipts);
   const unlinkedRows = liveRows.filter((r) => !invoiceOfRow.has(r.id)).map((r) => r.id);
-  return { receipts, tds, invoices, exceptions, journal, decisions, duplicateRows: [...duplicateRows], unlinkedRows };
+  return { receipts, tds, invoices, exceptions, journal, decisions, duplicateRows: [...duplicateRows], unlinkedRows, verdicts };
 };
 
 /* ---------- journal ---------- */

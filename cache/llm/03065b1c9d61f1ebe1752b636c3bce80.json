@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Brahmaputra Tea Limited",
+    "tan": "PNEA95804S",
+    "pan": "QSMCB4413O"
+  },
+  "payment": {
+    "date": "2026-03-29",
+    "amount_paise": 9860400,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1109",
+      "invoice_no": "INV-2026-1109",
+      "gross_paise": 10773400,
+      "tds_paise": 913000,
+      "tds_rate_bps": 0,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "10%",
+      "net_paise": 9860400,
+      "other_deductions": [],
+      "quote": "RazorPay UTR 20260329-884120"
+    }
+  ],
+  "stated_total_paise": 9860400,
+  "instructions_found": []
+}

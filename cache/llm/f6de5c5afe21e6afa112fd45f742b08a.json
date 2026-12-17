@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_0ww6a8ndizn3k21dgggtddek",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_01_qwr2sfqnizqxcds4s66620fr",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let's start by getting receipt and open invoices."
+}

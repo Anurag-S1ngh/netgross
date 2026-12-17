@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Udaan Edtech Pvt. Ltd.",
+    "pan": null,
+    "tan": null
+  },
+  "instructions_found": [],
+  "lines": [
+    {
+      "code_or_section_as_written": "u/s 194J @2%",
+      "gross_paise": 21369800,
+      "invoice_no": "INV-2026-1058",
+      "invoice_ref_as_written": "Bill No. 2026/1058",
+      "net_paise": 21007600,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1058: invoice gross ₹2,13,698.00; TDS u/s 194J @2%: ₹3,622.00; net paid ₹2,10,076.00",
+      "tds_basis": "taxable",
+      "tds_paise": 362200,
+      "tds_rate_bps": 200
+    }
+  ],
+  "payment": {
+    "amount_paise": 21007600,
+    "date": "2026-01-30",
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "stated_total_paise": 21007600
+}

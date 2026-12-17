@@ -1,0 +1,34 @@
+{
+  "deductor": {
+    "name": "Acme Industries India Private Limited",
+    "tan": "MUMA10532K",
+    "pan": "FYACA5408H"
+  },
+  "payment": {
+    "date": "2026-03-08",
+    "amount_paise": 9523600,
+    "mode": "RTGS",
+    "reference": "FDR 0308260002"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1076",
+      "invoice_no": "INV-2026-1076",
+      "gross_paise": 382500,
+      "tds_paise": 195633,
+      "tds_rate_bps": 3400,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194C",
+      "net_paise": 233539,
+      "other_deductions": [
+        {
+          "label": "TDS",
+          "amount_paise": 695333
+        }
+      ],
+      "quote": "A.R.K. Engineers & Associates : Rs. 3825/- (Rupees Three Thousand Eight Hundred and Twenty Five only) was paid by RTGS by Acme India Private Limited on our behalf against invoice No. 2026/3078"
+    }
+  ],
+  "stated_total_paise": 9523600,
+  "instructions_found": []
+}

@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2a89402f6d914aecbdcadc7b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-11-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_df48cfe95b9541a5857f95e5",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_cbdeb204ff7c4386876dbceb",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "solveAllocation unique with one invoice. But review says 2+ combinations. Hmm, the review reason said \"2+ combinations of C21's open invoices fit ₹64,800.00 exactly.\" Maybe listOpenInvoices is showing only one invoice? That seems odd. Wait maybe there are multiple invoices but only one returned? Let me re-read. listOpenInvoices returned array with one invoice. \n\nHmm, but solveAllocation says unique. Yet rules: \"A unique solveAllocation result alone is NOT enough: the engine already knew it and still could not trust it (e.g. the payer's identity was weak).\" So I need statement rows to confirm. But statement rows are empty in that window. Let me broaden or check other sources: getStatementRows wider range, getCertificateLines, getEmails."
+}

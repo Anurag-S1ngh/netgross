@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2d365eb02a944a5490f6d5da",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\",\"INV-2026-1285\",\"INV-2026-1349\"]}"
+      }
+    },
+    {
+      "id": "call_fc21fdb719694d6492454413",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-25\",\"toDate\":\"2026-08-22\"}"
+      }
+    }
+  ],
+  "reasoning_content": "We need to find exact combinations over open invoices. Let's solveAllocation with all open invoices. Also get statement rows around 2026-08-08."
+}

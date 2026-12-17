@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Sahyadri Power Private Limited",
+    "tan": "CTVC6757Q",
+    "pan": "CTVCS6757Q"
+  },
+  "payment": {
+    "date": "2026-03-31",
+    "amount_paise": 21400000,
+    "mode": "RTGS",
+    "reference": "CNRBR52026033140263363"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1127",
+      "invoice_no": "INV-2026-1127",
+      "gross_paise": 51825600,
+      "tds_paise": 878400,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194C",
+      "net_paise": 21400000,
+      "other_deductions": [],
+      "quote": "INV-2026-1127: invoice gross ₹5,18,256.00; TDS u/s 194C @2% ₹8,784.00; net paid ₹2.14 lakh."
+    }
+  ],
+  "stated_total_paise": 21400000,
+  "instructions_found": []
+}

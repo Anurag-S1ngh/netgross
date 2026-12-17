@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4b5475cb2275499ab4156b1d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_4ef57a94a0c24a4cb5f08fa3",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_2fb4177e5e354a94af8d950f",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "We need to find combination of open invoices where gross - tds = 13500000.\n\nLet's compute net amounts for each invoice with each TDS candidate:\n\nINV-1009: gross 29205000. TDS options: 2475000, 2920500, 495000, 0. Net: 26730000, 26284500, 28710000, 29205000. All > 13.5M, too big alone.\n\nINV-1045: gross 35754000 → nets >30M.\n\nINV-1177: gross 16248600. TDS: 1377000, 1624860, 1624900, 275400, 0. Nets: 14871600, 14623740, 14623700, 15973200, 16248600. All > 13.5M alone.\n\nINV-1213: gross 32438200 → big.\n\nINV-1247: gross 31329000 → big.\n\nHmm, all invoices gross > 13.5M. So a single invoice doesn't fit; part payment would be needed. Wait, receipt 13500000 paise = ₹1,35,000. Invoice gross in paise: 29205000 = ₹2,92,050. So all invoices are larger than the receipt. So indeed no combination fits (sum of any positive subset > 13.5M). So part payment likely.\n\nWait, but maybe narration reference \"1247\" points to INV-2026-1247? Narration: RTGS-DOON INSTRUMENTS LLP-1247-BARBR... The \"1247\" could be invoice reference. Hmm.\n\nLet's check statement rows around 2026-06-17 and emails and certificates. Also maybe the invoice gross could be... wait, maybe receipt amount is 13,500,000 paise = 1,35,000 rupees. Invoice 1247 gross 31329000 = ₹3,13,290. Hmm.\n\nLet me check statement rows around date for TDS."
+}

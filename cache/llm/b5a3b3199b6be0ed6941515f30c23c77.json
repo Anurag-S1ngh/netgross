@@ -1,0 +1,21 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_3ae6a93d1afa470d83ceb35a",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1052\", \"INV-2026-1088\"]}"
+      }
+    },
+    {
+      "id": "call_8cea74a1802a42a2b2e3bfec",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2026-03-31\"}"
+      }
+    }
+  ]
+}

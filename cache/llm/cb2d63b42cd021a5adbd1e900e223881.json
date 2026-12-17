@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c50870316b41415cadb8166c",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1005\",\"INV-2026-1203\",\"INV-2026-1320\",\"INV-2026-1347\",\"INV-2026-1378\",\"INV-2026-1422\"]}"
+      }
+    },
+    {
+      "id": "call_c4fb098ee3f843d0aee13cb1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-09-08\",\"toDate\":\"2026-11-08\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 10100000 paise = ₹101,000. We need to find which invoice(s) net to this. Let me check solveAllocation over all open invoices. Also get statement rows around 2026-10-08.\n\nLet me first solve allocation over all invoices."
+}

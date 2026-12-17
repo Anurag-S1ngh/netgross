@@ -1,0 +1,14 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_x6aa196yojz1el8u6743ia6q",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows entirely empty. So we cannot cite statement rows. Wait, maybe getStatementRows datetime format? It says within a date window, returned []. Try wider 2025-04-01 to 2027-03-31."
+}

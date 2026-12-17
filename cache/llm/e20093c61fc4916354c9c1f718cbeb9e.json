@@ -1,0 +1,13 @@
+{
+  "content": "Allocation is unique (INV-2026-1002, TDS ₹6,00,000, cash ₹64,80,000), but the rules require cited **statement rows** to back it, and none exist for this TAN.",
+  "tool_calls": [
+    {
+      "id": "call_b1e4d9e26bbc482b859e9c77",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Only one open invoice exists for C25 (INV-2026-1002, gross ₹70,800; cash ₹64,800 requires TDS ₹6,000 under the 194-I \\\"law\\\" model), and solveAllocation returns that single exact fit. However, getStatementRows returns NO rows for TAN BLRK03998R across both the narrow window (2025-12-20..2026-01-20) and the full FY (2025-04-01..2026-03-31), so there is no 26AS/Form 168 row to cite and the engine's weak-payer-identity doubt cannot be resolved. Emails are empty. Supporting-but-unusable evidence: certificate WJWGTQB (Q4 FY2025-26) shows a 194-I line dated 2026-01-01 with amountPaid ₹60,00,000 and TDS ₹6,00,000 (challan 17818, BSR 4544013) — consistent with ₹6,000 TDS on this invoice, though its date/amount do not exactly match the 2026-01-05 receipt. Human check needed: pull the actual 26AS/Form 168 row for TAN BLRK03998R near 2026-01-01–2026-01-05 showing ₹6,000 TDS under section 194-I, and confirm the payer identity of NEFT UTIBN52026010575198601 against Yamuna Media before settling INV-2026-1002.\"}"
+      }
+    }
+  ]
+}

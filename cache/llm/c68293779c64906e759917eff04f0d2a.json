@@ -1,0 +1,30 @@
+{
+  "content": "I'll investigate this receipt. Let me start by gathering the receipt details, open invoices, and statement rows around the payment date.",
+  "tool_calls": [
+    {
+      "id": "call_45c0332f452244a7bbf8dfb6",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_035eff01dd9d4c7fab648b3b",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_2fad517e729c4b36b89159bd",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-09-05\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by gathering receipt details, open invoices, and other evidence."
+}

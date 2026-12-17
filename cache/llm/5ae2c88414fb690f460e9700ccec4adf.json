@@ -1,0 +1,21 @@
+{
+  "content": "I'll start by pulling the receipt and the open invoices for this customer.",
+  "tool_calls": [
+    {
+      "id": "call_1fdf97ecfcff444896b543b6",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_ab44f0c16c7446508494a7b6",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

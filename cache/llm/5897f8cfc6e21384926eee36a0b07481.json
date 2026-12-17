@@ -1,0 +1,37 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c5ce8f462e6542f7b877670a",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1044\", \"INV-2026-1094\"]}"
+      }
+    },
+    {
+      "id": "call_a91d1731a0d24468ba90569d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-02-01\", \"toDate\": \"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_c308e913770b428fb56e8284",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_19f3ba5184de423b935ee8cd",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_84b5ce243d7a43948575942e",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1009\",\"INV-2026-1045\",\"INV-2026-1177\",\"INV-2026-1213\",\"INV-2026-1247\",\"INV-2026-1384\"]}"
+      }
+    },
+    {
+      "id": "call_f36db09a7e8045e8a63887fe",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-01\",\"toDate\":\"2026-08-15\"}"
+      }
+    },
+    {
+      "id": "call_267634bc0c254f25a4f99c34",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_f1a38549f9a2460fa38219d4",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 14589200 paise = ₹145,892.00, narration mentions INV 1213. Let's think.\n\nWe need cash = gross - tds. Combinations of invoices summing (gross - tds) to 14589200.\n\nLet me test with solveAllocation over all invoices, and also check statement rows and emails/certificates.\n\nReceipt date 2026-07-31. Let's get statement rows around that date and emails, certificates."
+}

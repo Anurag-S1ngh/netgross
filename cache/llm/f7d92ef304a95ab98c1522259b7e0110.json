@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Malabar Spices Limited",
+    "tan": null,
+    "pan": "DPHCM8493W"
+  },
+  "payment": {
+    "date": "2026-10-16",
+    "amount_paise": 9952800,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "invoice no. 1424",
+      "invoice_no": "INV-2026-1424",
+      "gross_paise": 10124400,
+      "tds_paise": 171600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "TDS u/s 1026",
+      "net_paise": 9952800,
+      "other_deductions": [],
+      "quote": "Your invoice no. 1424: invoice gross ₹1,01,244.00; TDS u/s 1026 @2% ₹1,716.00; net paid ₹99,528.00."
+    }
+  ],
+  "stated_total_paise": 9952800,
+  "instructions_found": []
+}

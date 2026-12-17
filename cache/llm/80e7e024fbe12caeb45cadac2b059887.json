@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a6d616a8bc524b4caa78bb36",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_97b10b26307e413b88c11f5e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1feff012d93f43668cce29fc",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Interesting: solutions include INV-2026-1191 (dated 2026-05-01, after receipt 2026-04-04) and INV-2026-1001 not in solutions? Wait, 1001 also gross 7,080,000, tds 600,000 → 6,480,000. Why not in solutions? Hmm maybe 1001 already settled? But it's in open invoices. Odd. Wait solutions list 1053, 1101, 1144, 1191 but not 1001. Maybe truncated? Status says multiple returns up to 4 solutions. So 1001 might be a 5th. Actually \"up to 4 exact solutions\" — so there are more possibly. Let me test individually.\n\nAnyway statement rows in that window empty. Let me widen the window. Also get certificate lines and emails."
+}

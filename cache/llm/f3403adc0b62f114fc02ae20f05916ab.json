@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4d620307ee6f482da6659863",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-20\",\"toDate\":\"2026-03-20\"}"
+      }
+    },
+    {
+      "id": "call_8039a984de7d4b0caba3f32d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-04-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "We have certificate lines dated 2026-01-01, 2026-02-01, 2026-03-01, and onwards. The receipt is 2026-03-05. The invoice dates: 2026-01-01, 2026-02-01, 2026-03-01, 2026-04-01. Certificate line dated 2026-03-01 with amountPaid 6000000, tds 600000 matches invoice 2026-03-01? But payment date is 2026-03-05. Hmm cert date 2026-03-01 is invoice date, not payment date? Actual tax deducted date may differ.\n\nWe need statement rows (26AS / Form 168), not certificates. Statement rows empty. Rules say strongest evidence is a TDS row in statements. Certificates might also be evidence? proposeMatch says \"citedRowIds must be statement rows that rule out every other exact solution; the verifier re-checks this in code\". So must cite statement row ids. We have no statement rows. Could it be that getStatementRows window uses different date? It returned [] for wide range. Hmm.\n\nMaybe statement rows are only returned within a narrow date window and wide window fails? Description: \"Unlinked rows of this customer's TAN in the merchant's 26AS / Form 168 within a date window.\" Wide window should include. Unless no rows exist yet for FY 2026-27 (26AS populated later). Could query around 2026-03 with actual dates... already wide gave empty.\n\nMaybe need to check date windows differently, e.g., around payment date ±? Let's try a couple narrower windows around 2026-03-05 and maybe FY2025-26. But wide includes all. Unless tool caps window? Possibly wide range returns empty due to limit? Let's try around 2026-02-25 to 2026-03-15 and 2026-03-01 to 2026-04-05."
+}

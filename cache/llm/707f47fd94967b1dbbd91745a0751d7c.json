@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_37dabeb1bae24543a17163f3",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Two exact solutions exist and no 26AS/Form 168 statement rows are available for TAN AHMA23203T in any window checked (2025-12-01 to 2026-06-30 returned empty). Candidates: INV-2026-1001 (tds 600000, cash 6480000) or INV-2026-1053 (tds 600000, cash 6480000) — identical amount, identical TDS. TDS certificate lines (cert APNARSX, section 194-I) show two rows dated 2026-01-01 and 2026-02-01, matching the two invoice dates, but certificate lines are not statement rows and the 2026-01-01 date sits four days before the payment. A human should pull the customer's 26AS/Form 168 rows for FY 2025-26 Q4 (or challan 39575 / 51649 details) to see whether the ₹6,000 TDS relates to the 2026-01-01 or 2026-02-01 invoice, and also confirm whether INV-2026-1053 (dated 2026-02-01, after the receipt) could legitimately be settled by this 2026-01-05 payment.\"}"
+      }
+    }
+  ]
+}

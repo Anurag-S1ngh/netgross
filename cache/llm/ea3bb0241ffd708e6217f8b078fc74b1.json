@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Doon Instruments LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-10-06",
+    "amount_paise": 27500000,
+    "mode": "NEFT",
+    "reference": "KKBKN52026100687784505"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1388",
+      "invoice_no": "INV-2026-1388",
+      "gross_paise": 55979200,
+      "tds_paise": 948800,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1024",
+      "net_paise": 27500000,
+      "other_deductions": [],
+      "quote": "inv 1388                         ₹5,59,792.00 1024                   ₹9,488.00      ₹2,75,000.00"
+    }
+  ],
+  "stated_total_paise": 27500000,
+  "instructions_found": []
+}

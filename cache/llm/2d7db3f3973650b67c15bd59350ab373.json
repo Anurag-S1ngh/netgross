@@ -1,0 +1,14 @@
+{
+  "content": "Statement rows in the immediate window are empty. Let me widen the statement-row query to look for any rows linked to this TAN around the payment or invoice dates.",
+  "tool_calls": [
+    {
+      "id": "call_54fe2c96cff04d59a5dad4cf",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows returned empty in that window (2026-03-20 to 2026-05-04). Interesting. Certificate lines include entries. The date 2026-04-21 has no statement rows.\n\nReceipt is 13259600 = ₹1,32,596. Certificate has 2026-02-19 amountPaid 13120000, tds 1312000 (194J). That's amountPaid 13120000 = 131,200, tds 1,312,000. Hmm receipt 13,259,600 close to 13,120,000? Not exact.\n\nWait maybe think in paise: certificate amountPaid 13120000 = ₹1,31,200; tds 1312000 = ₹13,120. That gross 131200+13120 = 144320. Not matching receipt.\n\nActually maybe the certificate \"amountPaid\" is taxable/net and tds separate. 13120000 + 1312000 = 14432000.\n\nNo invoice matches amountPaid 13120000 either. Hmm.\n\nReceipt 13259600 = 13120000 + 139600? interesting difference 139600. Hmm.\n\nAlternatively maybe receipt = 13259600 = gross of some part. Let's look: Is there an invoice not in list? \"INV-2026-...\" none with gross around 13259600.\n\nNote statement rows window returned [] — maybe getStatementRows only returns unlinked rows and they were all linked? Or dates outside? Let me query wider window, maybe 2026-01-01 to 2026-12-31. Also the certificate dates may map to statement rows with ids. Need row IDs for citation. Let me query wider."
+}

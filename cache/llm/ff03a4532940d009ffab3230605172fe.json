@@ -1,0 +1,13 @@
+{
+  "content": "**Findings**\n\n- Receipt RCPT-0327: ₹1,34,236.00 on 2026-10-15 (NEFT, UTR UTIBN52026101501383667), narration: \"PAYMENT INV 2026 1352\".\n- `solveAllocation` over all seven open invoices is **infeasible** — and in fact every open invoice's *minimum* net value (gross − smallest TDS candidate) is far larger than ₹1.34 lakh:\n  - INV-2026-1352 (the one named in the narration): gross ₹3,32,406.00, net ≈ ₹3,04,236.00 to ₹3,26,772.00\n  - All others are ₹4.9 lakh – ₹5.7 lakh gross.\n- No unlinked statement rows exist for TAN CHNA30895T in Sep–Nov 2026 (queries for Sep, Oct, Nov all returned empty). Certificate lines show TDS rows up to 2026-09-17 (the 194J row for ₹4,23,500 taxable / ₹42,350 TDS corresponds to a different invoice, no. 1413, per the email, and was deducted 2026-09-17 — not this payment).\n- The email's remittance (UTR PUNBN52026101161739550, net ₹1,88,000) is a different payment and does not match this receipt.\n\nSince no statement row exists to cite, and no exact allocation exists, no proposal is possible.",
+  "tool_calls": [
+    {
+      "id": "call_4a9f0fc6b48f4ef78aa40bb1",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0327 (₹1,34,236, 2026-10-15) cannot be an exact settlement of any combination of C15's open invoices: the amount is smaller than the net value (gross − TDS) of every single open invoice (smallest is INV-2026-1352, ~₹3,04,236 net, which the narration names). No unlinked 26AS/Form 168 statement row exists for TAN CHNA30895T for Sep–Nov 2026, so no TDS evidence can be cited. A human should check whether this is a part payment against INV-2026-1352 (₹1,34,236 paid against a ~₹3,04,236 net invoice — the remaining ₹1,70,000 would take it to exactly the 10% TDS net figure) and obtain the customer's remittance advice/ledger entry or the corresponding TDS row when it is filed.\"}"
+      }
+    }
+  ]
+}

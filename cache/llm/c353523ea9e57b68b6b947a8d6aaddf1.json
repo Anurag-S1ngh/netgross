@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_49b5a990ff5f42f8898b6fd6",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1150\",\"INV-2026-1194\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Three invoices, each gross 7080000. Receipt 6480000. Let's see: 7080000 - 600000 = 6480000. That's one invoice with tds=600000. Or could it be combinations? The review says 4+ combinations fit. Wait, these are single invoices each 7080000. How can 6480000 fit multiple combinations? Maybe combinations involving partial? Let me solveAllocation.\n\nActually with three invoices each 7080000, cash received = sum(gross) - sum(tds). For one invoice: 7080000 - tds = 6480000 => tds=600000. For multiple invoices, sum gross would be way larger. Unless negative tds? Hmm. Let me run solveAllocation on all three."
+}

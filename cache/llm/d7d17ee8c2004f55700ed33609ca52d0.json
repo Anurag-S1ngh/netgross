@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_cd12785929b343dd9e152541",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1150\",\"INV-2026-1194\",\"INV-2026-1290\"]}"
+      }
+    },
+    {
+      "id": "call_6d5508a5dcfe441cb3be77c6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-20\",\"toDate\":\"2026-08-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6,480,000 paise. Invoices gross 7,080,000 each. TDS candidates: 600,000, 708,000, 0. Net = gross - tds = 6,480,000 (for tds 600,000), 6,372,000 (for tds 708,000), 7,080,000 (tds 0).\n\nSo a single invoice with tds 600,000 gives 6,480,000. But receipt could settle several invoices at once? All four invoices have gross 7,080,000, larger than receipt. So actually each invoice alone matches with tds=600,000. That's 4 combinations (one per invoice). Let me solveAllocation to confirm."
+}

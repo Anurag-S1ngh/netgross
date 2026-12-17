@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d8f49ea2011841ceb5a578ee",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-25\",\"toDate\":\"2026-04-20\"}"
+      }
+    },
+    {
+      "id": "call_f2b9885e37ce4d46963c3e48",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_fd864bed94174092b70861ea",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two candidate solutions: INV-2026-1001 or INV-2026-1139, each with tds 600000 (law model, rent_building 10%).\n\nNeed statement rows around payment date 2026-04-07. Also certificates and emails."
+}

@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6f1f9d55d7264193816a64fc",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-07-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty for June. Certificate lines: there's a line 2026-06-13, amountPaid 12248400, tds 1224800, section 1027. That doesn't correspond to any candidate invoice's gross or tds directly. Hmm, 12248400... Could be partial? Let's think.\n\nActually, the question asks to distinguish between solution A (1208+1237) and B (1237+1246). Certificate lines show TDS deducted on dates:\n- 2026-05-12 invoice 1208: amount 20508400, tds 2050800\n- 2026-05-28 invoice 1237: amount 21192800, tds 2119300\n- 2026-06-03 invoice 1246: amount 20508400, tds 2050800\n\nWait these certificate dates match invoice dates exactly? Invoice 1208 date 2026-05-12, certificate date 2026-05-12. Invoice 1237 date 2026-05-28, certificate date 2026-05-28. Invoice 1246 date 2026-06-03, certificate date 2026-06-03. So certificates just duplicate invoice dates. Hmm.\n\nBut payment date is 2026-06-16. The statement rows empty. Certificates don't link to payment.\n\nWait—there's a certificate line 2026-06-13 amountPaid 12248400 tds 1224800 section 1027. That's before payment date 06-16. Doesn't match any invoice in open list. Could be evidence of a different invoice? Not open. Hmm.\n\nActually, need to find which invoice's TDS was deducted around this payment. Statement rows for June empty. Certificate lines: the TDS for invoice 1237 is 2119300 (on 2026-05-28). Invoice 1208 TDS 2050800 (2026-05-12). Invoice 1246 TDS 2050800 (2026-06-03). Both 1208 and 1246 have identical TDS amounts and gross. So certificate lines cannot distinguish them by amount either—both tds 2050800, amount 20508400.\n\nHmm. Unless timing: payment 2026-06-16. Which invoice was paid? Both combos include 1237. The difference is 1208 (dated 2026-05-12, TDS already deducted May 12) vs 1246 (dated 2026-06-03, TDS deducted June 3). \n\nWait, but the receipt settles invoices — the receipt amount equals sum of (gross - tds). If 1208's TDS was already deducted on May 12 (certificate), and 1246 on June 3... both deducted before June 16.\n\nLet me reconsider: maybe the certificate line 2026-06-13 amountPaid 12248400 tds 1224800 corresponds to something. Hmm, 12248400 + 1224800 = 13473200, not any gross. 12248400... Let's check: could be a partial payment? Not in open invoices.\n\nActually maybe getStatementRows window is specific to TAN MUMS16925X and returned empty because rows are \"unlinked\" and maybe there's quarterly. Let me query wider, e.g., 2026-05-01 to 2026-07-31. Also maybe the statement rows have dates different. Let's query April-July."
+}

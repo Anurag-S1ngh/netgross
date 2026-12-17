@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Narmada Infra Projects Limited",
+    "tan": "DELD60239Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-01",
+    "amount_paise": 20984400,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1208",
+      "invoice_no": "INV-2026-1208",
+      "gross_paise": 21346200,
+      "tds_paise": 361800,
+      "tds_rate_bps": 1026,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1026",
+      "net_paise": 20984400,
+      "other_deductions": [],
+      "quote": "300"
+    }
+  ],
+  "stated_total_paise": 20984400,
+  "instructions_found": []
+}

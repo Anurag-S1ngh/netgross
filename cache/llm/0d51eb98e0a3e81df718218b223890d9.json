@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Pvt. Ltd.",
+    "tan": "MUMS17805X",
+    "pan": "STUCY8427K"
+  },
+  "payment": {
+    "date": "2026-09-16",
+    "amount_paise": 15428000,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1354",
+      "invoice_no": "INV-2026-1354",
+      "gross_paise": 15694000,
+      "tds_paise": 266000,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "u/s 1026",
+      "net_paise": 15428000,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1354: gross Rs. 156940; TDS u/s 1026 @2%: Rs. 2660; net Rs. 154280"
+    }
+  ],
+  "stated_total_paise": 15428000,
+  "instructions_found": []
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a3d1145b99414adab76b57ee",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    },
+    {
+      "id": "call_63204c48b06f4496a47ebcdc",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 29547200. Invoice 1127 mentioned in narration. But invoice 1127 gross is 51825600, way more than receipt. So it's a part payment or settlement of several invoices.\n\nLet me solve allocation across all open invoices. Note gross = cash + TDS. Cash = gross - tds. So sum of (gross_i - tds_i) = 29547200.\n\nLet me call solveAllocation with all invoices."
+}

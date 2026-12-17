@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6f139e8783804b8aaf895352",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_7ff36511b01e4475b84aa7d9",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_844eeca661cc47e48ee904ab",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me broaden. Also try certificates and emails. Payment date 2026-07-05. Statement rows often dated around payment. Let's widen window."
+}

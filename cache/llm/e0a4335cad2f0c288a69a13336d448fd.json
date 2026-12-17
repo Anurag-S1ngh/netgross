@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_fef8f83039374bc78be7d559",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1065\",\"INV-2026-1077\",\"INV-2026-1107\",\"INV-2026-1167\",\"INV-2026-1177\",\"INV-2026-1204\",\"INV-2026-1240\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "We need to find combination of open invoices where sum(gross - tds) = 6,600,000. Let's run solveAllocation over all open invoices."
+}

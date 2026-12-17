@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Coromandel Logistics Pvt. Ltd.",
+    "tan": "HYDA37332F",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-04-16",
+    "amount_paise": 45588000,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your invoice no. 1085",
+      "invoice_no": "INV-2026-1085",
+      "gross_paise": 16697000,
+      "tds_paise": 283000,
+      "tds_rate_bps": null,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "194J",
+      "net_paise": 16414000,
+      "other_deductions": [],
+      "quote": "your invoice no. 1085 | ₹1,66,970.00 | 194J | ₹2,830.00 | ₹1,64,140.00"
+    },
+    {
+      "invoice_ref_as_written": "your invoice no. 1119",
+      "invoice_no": "INV-2026-1119",
+      "gross_paise": 29677000,
+      "tds_paise": 503000,
+      "tds_rate_bps": null,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "194J",
+      "net_paise": 29174000,
+      "other_deductions": [],
+      "quote": "your invoice no. 1119 | ₹2,96,770.00 | 194J | ₹5,030.00 | ₹2,91,740.00"
+    }
+  ],
+  "stated_total_paise": 45588000,
+  "instructions_found": []
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_eef41277472947bb906e29cb",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_e15744bf291e4cf9ab337000",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1356\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice? listOpenInvoices shows only INV-2026-1356, gross 30267000, candidates: tds 513000 -> net 29754000. That matches receipt amount exactly! Wait, 30267000 - 513000 = 29754000. Yes.\n\nBut review said 2+ combinations fit. But listOpenInvoices shows only one invoice. Hmm. Wait, maybe listOpenInvoices returned only one? Let me check solveAllocation with that invoice. Actually maybe there are more invoices but list showed one... It showed a single-element array. If only one invoice, how 2+ combinations? Unless tds candidates include 605340 -> net 29661660 no. 605300 -> 29661700 no. 0 -> 30267000 no. So only one fit.\n\nWait, maybe listOpenInvoices is all open invoices for customer, and only one exists. Then reviewReason mismatch? Maybe solveAllocation with multiple invoices in subset? Hmm, only one invoice listed.\n\nHold on—the receipt narration says \"PAYMENT INV 20\". Only one invoice. solveAllocation with invoiceId INV-2026-1356 returns unique with tds 513000.\n\nBut the instruction: \"A unique solveAllocation result alone is NOT enough: the engine already knew it and still could not trust it.\" So we need cited statement rows. Statement rows in window 2026-08-17 to 2026-09-06 returned []. Certificate lines: Q2 TY2026-27 date 2026-08-10 amountPaid 25650000 tds 513000 section 1026. That matches the invoice's taxable 25650000 and tds 513000! Date 2026-08-10 matches invoice date 2026-08-10. But that's a certificate line, not a statement row. Rules require citing statement rows (26AS / Form 168). Statement rows returned empty in that window.\n\nLet me widen the date window. The TDS on invoice dated 2026-08-10. Statement rows might be dated around the payment date 2026-08-27 or the invoice date. Let me query a broader window, say 2026-07-01 to 2026-09-30. Also maybe earlier.\n\nAlso let me run solveAllocation to confirm.\n\nWait review says 2+ combinations of C19's open invoices fit. But only one open invoice? Maybe listOpenInvoices returned just one because... let me re-read. It returned array with one invoice. Strange. Let me call solveAllocation on it and getStatementRows broader."
+}

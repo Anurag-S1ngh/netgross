@@ -1,0 +1,13 @@
+{
+  "content": "No evidence surfaced: statement (26AS/168) rows are empty across the whole period, emails are empty, and the only certificate line near the payment (2026-03-25, ₹1,09,38,149 paid / TDS ₹2,18,800 under 194C) doesn't match either invoice's TDS candidates (both only allow TDS = 0).",
+  "tool_calls": [
+    {
+      "id": "call_1a88305933a04a5cae60cd4a",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Two open invoices of identical gross ₹18,998 (INV-2026-1044 dated 2026-01-23 and INV-2026-1094 dated 2026-02-26, both contractor_other, TDS candidate 0 only) each fit the receipt alone, and no statement row distinguishes them: 26AS/Form 168 has no unlinked rows for TAN DELA61676A in FY2025-26/2026-27, and the single certificate line (2026-03-25, ₹1,09,38,149, TDS ₹2,18,800) doesn't relate to either invoice. A human should check the payer's remittance advice / invoice reference in the NEFT (ICICN52026031345941780, ICIC0000104) or the customer's payment confirmation to determine which invoice was settled.\"}"
+      }
+    }
+  ]
+}

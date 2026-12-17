@@ -1,0 +1,38 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2d67108d445b4f1789c0398b",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\",\"INV-2026-1131\",\"INV-2026-1178\",\"INV-2026-1180\",\"INV-2026-1216\"]}"
+      }
+    },
+    {
+      "id": "call_24bcf51079704c48a5a86906",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-01\",\"toDate\":\"2026-06-15\"}"
+      }
+    },
+    {
+      "id": "call_57292e926e394f59b899bf3e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1996026b6b744b5189ba9350",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt is 16056800. Let's solve allocation over all invoices. Also get statement rows and certificate lines and emails.\n\nLet me call solveAllocation with all invoices first."
+}

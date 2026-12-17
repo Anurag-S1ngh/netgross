@@ -1,0 +1,37 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2b297ce754f642669b1ff037",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1049\", \"INV-2026-1118\", \"INV-2026-1218\", \"INV-2026-1325\", \"INV-2026-1347\", \"INV-2026-1352\", \"INV-2026-1388\"]}"
+      }
+    },
+    {
+      "id": "call_e7507994b0ec44849f145048",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-10-01\", \"toDate\": \"2026-10-31\"}"
+      }
+    },
+    {
+      "id": "call_cb9f470e954a4098a3cbf441",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-09-01\", \"toDate\": \"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_fd31ca8f90224f72bb98172d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-11-01\", \"toDate\": \"2026-11-30\"}"
+      }
+    }
+  ]
+}

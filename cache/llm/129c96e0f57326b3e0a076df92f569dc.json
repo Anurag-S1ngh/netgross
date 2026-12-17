@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_f3a24148298d4b43afa21d93",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_0ae0ed398e2c43088e5834da",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c0fe38a2e37b4002ae526267",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in July-Sept. Let me check wider window, maybe around invoice dates? TDS deducted around payment. Also check certificates and emails. Let me get statement rows much wider (full year) and certificate lines, emails."
+}

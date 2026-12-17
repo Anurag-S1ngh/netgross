@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Deccan Pharma Private Limited",
+    "tan": "BLRA45438Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-05",
+    "amount_paise": 6480000,
+    "mode": "IMPS",
+    "reference": "RRN 624851334665"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1373",
+      "invoice_no": "INV-2026-1373",
+      "gross_paise": 7080000,
+      "tds_paise": 600000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "TDS 1009 @10%",
+      "net_paise": 6480000,
+      "other_deductions": [],
+      "quote": "- Bill No. 2026/1373: gross ₹70,800.00, TDS 1009 @10% kaat ke ₹6,000.00, net ₹64,800.00."
+    }
+  ],
+  "stated_total_paise": 6480000,
+  "instructions_found": []
+}

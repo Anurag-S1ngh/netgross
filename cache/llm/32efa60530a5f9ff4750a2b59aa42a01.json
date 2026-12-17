@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Pinnacle Auto Components Pvt. Ltd.",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-08-05",
+    "amount_paise": 10718400,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1347",
+      "invoice_no": "INV-2026-1347",
+      "gross_paise": 10903200,
+      "tds_paise": 184800,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1026",
+      "net_paise": 10718400,
+      "other_deductions": [],
+      "quote": "| your invoice no. 1347 | ₹1,09,032.00 | 1026 | ₹1,848.00 | ₹1,07,184.00 |"
+    }
+  ],
+  "stated_total_paise": 10718400,
+  "instructions_found": []
+}

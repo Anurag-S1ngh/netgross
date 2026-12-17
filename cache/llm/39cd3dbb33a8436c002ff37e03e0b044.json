@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_00_lcmj9uht4lc2l1c588vm7sah",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_01_9rwh6kw6xnnt69oykbqjcitj",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by investigating."
+}

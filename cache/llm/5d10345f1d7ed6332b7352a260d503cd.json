@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e92106b415be44b881e718e6",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"No exact allocation exists: every open invoice's gross (smallest: INV-2026-1216 ₹128,384) exceeds receipt RCPT-0124 (₹88,420), so solveAllocation is infeasible for all five open invoices (1052, 1088, 1145, 1158, 1216) under every TDS candidate. Narration mentions INV 1088, but that invoice nets to ₹1,72,882–₹1,76,410 — far above the receipt — so this looks like a part payment or a payment net of another deduction. No 26AS/Form 168 statement rows exist for TAN CHNA24629L in Feb–Jun 2026 (including 15 Apr–10 May 2026), so there is no statement evidence to pin any combination. Certificate lines only show invoice-dated 194C law TDS (e.g. 825800 on 05-Apr for INV 1158, 765900 on 27-Mar for INV 1145, 299000 on 23-Feb for INV 1088, 466200 on 01-Feb for INV 1052, 217600 on 14-May for INV 1216); none is dated near 28-Apr-2026. Human should obtain the customer's remittance advice / invoice-wise allocation or the NEFT UTR breakdown confirming which invoice(s) this ₹88,420 part-payment settles.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all. Every open invoice's gross (≥ 12,838,400) exceeds the receipt (8,842,000), so no full settlement is possible; solveAllocation is infeasible. Certificates show only invoice-level law TDS, none near 2026-04-28. Give up."
+}

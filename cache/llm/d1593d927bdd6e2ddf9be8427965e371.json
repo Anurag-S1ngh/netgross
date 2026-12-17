@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d7d32324a65a4ce6940d69c1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-06-10\"}"
+      }
+    },
+    {
+      "id": "call_ed9ba55fe89247b092a3466e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-25\",\"toDate\":\"2026-06-05\"}"
+      }
+    },
+    {
+      "id": "call_1be8a8fbd59642c0a2d9e96d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-01\",\"toDate\":\"2026-07-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all for this TAN? Maybe date window default limited? Hmm. Let's try narrow around cert dates or receipt date. Already empty. Try around 2026-06-01 single day, and 2026-07-01 etc. But broad 2026 whole year empty suggests maybe no statement rows in 26AS. Could try 2025-04-01 to 2026-03-31? Certificates have Q4 FY2025-26 dates Jan-Mar 2026, so rows should be there. But cert lines are not statement rows. Rules: strongest evidence is a TDS row in statements (26AS/Form 168). If none available, maybe give up?\n\nWait, maybe statement rows only unlinked rows in date window; broad query might not support range? It returned empty. Maybe try specific dates matching certificate dates: 2026-06-01. Also try 2026-05-01, 2026-07-01. Let's do parallel."
+}

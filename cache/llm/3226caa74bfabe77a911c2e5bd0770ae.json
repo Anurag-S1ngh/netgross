@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Pinnacle Auto Components Pvt. Ltd.",
+    "tan": null,
+    "pan": "GRDCP4980D"
+  },
+  "payment": {
+    "date": "2026-03-04",
+    "amount_paise": 21042400,
+    "mode": "RTGS",
+    "reference": "Razorpay 4 March 2026 - 1112"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1112",
+      "invoice_no": "INV-2026-1112",
+      "gross_paise": 21405200,
+      "tds_paise": 362800,
+      "tds_rate_bps": 200,
+      "tds_basis": "gross",
+      "code_or_section_as_written": "194J",
+      "net_paise": 21042400,
+      "other_deductions": [],
+      "quote": "- INV-2026-1112: gross Rs. 214052, TDS 194J @2% kaat ke Rs. 3628, net Rs. 210424."
+    }
+  ],
+  "stated_total_paise": 21042400,
+  "instructions_found": []
+}

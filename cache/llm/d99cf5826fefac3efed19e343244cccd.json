@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_32253d5804944f45b169df29",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_d0f80a9929014ab6bb9411a6",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_5791df042f6e4c9ba2334e50",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two solutions:\nA: 1208 + 1237\nB: 1237 + 1246\n\nBoth include INV-2026-1237 with tds 2119300 (gross_base rupee). Difference is 1208 vs 1246, which have identical amounts (both gross 20508400, same tds candidates, same taxable). So amounts are symmetrical. Need statement rows / certificates / emails to distinguish.\n\nThe narration mentions \"PAYMENT INV 2026 1237\". That's data, but could hint 1237 included. Both include 1237 though. Need which of 1208/1246.\n\nLet's get statement rows near payment date, and certificate lines, and emails."
+}

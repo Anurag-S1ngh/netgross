@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_b9490cc1591a4f2cb504de11",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1139\",\"INV-2026-1287\"]}"
+      }
+    },
+    {
+      "id": "call_f5a79e38e0e848bd9f64b9a8",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-20\",\"toDate\":\"2026-07-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me understand the allocation. Receipt: 6,480,000 paise. Invoices gross 7,080,000 each, TDS candidates: 600,000 (law), 708,000 (gross_base), 0 (none).\n\nCash = gross - TDS. For a single invoice: 7,080,000 - 600,000 = 6,480,000. That matches receipt exactly! So one invoice with TDS 600,000 works.\n\nBut wait, \"4+ combinations\". Could multiple invoices combine? Let's think. Each invoice gross 7.08M. Receipt 6.48M. Multiple invoices would exceed unless TDS huge. With 3 invoices, gross 21.24M, TDS max 708k*3=2.124M, cash min ~19M. Not matching. So single invoice combos.\n\nSingle invoice combos: each of the 3 invoices with TDS=600,000 gives cash 6,480,000. That's 3 combos. With TDS=708,000, cash=6,372,000, not matching. With TDS=0, cash 7,080,000, no.\n\nSo there are 3 exact single-invoice combos (candidate TDS 600,000, model \"law\"). All three invoices are identical (rent_building, gross 7,080,000, taxable 6,000,000, all TDS 600,000). They're dated 2026-01-01, 2026-04-01, 2026-07-01.\n\nSo we need statement rows to identify which invoice's TDS was deducted around payment date 2026-07-04.\n\nLet me solve allocation to confirm, and look at statement rows around date, certificates, emails."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a047fef9a4854a25a4c7f479",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1052\",\"INV-2026-1088\",\"INV-2026-1145\",\"INV-2026-1158\"]}"
+      }
+    },
+    {
+      "id": "call_9b6eb11c9f5448b8ba0b26f1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-20\",\"toDate\":\"2026-04-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt is 8,639,600 paise. Invoice INV-2026-1145 gross is 45,185,541, which is bigger than the receipt. Other invoices:\n- 1052: gross 27,505,800\n- 1088: gross 17,641,000\n- 1145: gross 45,185,541\n- 1158: gross 48,722,200\n\nReceipt 8,639,600. Let me check combinations. Single invoice? No gross matches. Hmm, but net = gross - tds. For 1088 gross 17,641,000 with tds maybe large. Not equal to 8.6M.\n\nWait, maybe invoice 1145 is a partial payment? Or maybe combination of invoices. Let me solve allocation over all.\n\nActually let me think: 27,505,800 - 466,200 = 27,039,600. Hmm.\n17,641,000 - 299,000 = 17,342,000.\n45,185,541 - 765,857 = 44,419,684.\n\nNone equals 8.6M. The review says no combination nets to 86,396.00. Wait 8,639,600 paise = ₹86,396.00. Yes.\n\nNone of these invoice nets are near 86k. So maybe part payment. Let's use solveAllocation and check statements.\n\nLet me solve over all invoices to see."
+}

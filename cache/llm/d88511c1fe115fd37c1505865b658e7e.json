@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Orchid Software Labs Limited",
+    "tan": "TAN 1027",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-05",
+    "amount_paise": 23600000,
+    "mode": "NEFT",
+    "reference": "SBINN52026090557271511"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "your inv 1347",
+      "invoice_no": "INV-2026-1347",
+      "gross_paise": 42250896,
+      "tds_paise": 3580600,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 23600000,
+      "other_deductions": [],
+      "quote": "- our PO PO-4433 / your inv 1347: gross ₹4,22,508.96, TDS 1027 @10% kaat ke ₹35,806.00, net ₹2.36 lakh."
+    }
+  ],
+  "stated_total_paise": 23600000,
+  "instructions_found": []
+}

@@ -1,0 +1,21 @@
+{
+  "content": "The certificate lines give useful context (TDS deducted per invoice), but I need statement rows. The narrow window was empty — let me widen it, and also verify subsets numerically.",
+  "tool_calls": [
+    {
+      "id": "call_4ba410c1e23943d0a6d4d156",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_4a038a4d25da4a4bbe9fb84a",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1010\", \"INV-2026-1131\", \"INV-2026-1285\"]}"
+      }
+    }
+  ]
+}

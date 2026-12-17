@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_012a4bd4098b46108dde18b0",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1052\",\"INV-2026-1088\",\"INV-2026-1145\",\"INV-2026-1158\",\"INV-2026-1216\"]}"
+      }
+    },
+    {
+      "id": "call_bad46a09e66b4cfead15d518",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-05-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The narration mentions INV 1088. Let me solve all allocations of the receipt amount 8842000 among open invoices.\n\nCash = gross - tds. Let's just call solveAllocation with all invoices."
+}

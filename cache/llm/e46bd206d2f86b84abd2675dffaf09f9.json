@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_279ef99b392e4c2e9d1fc650",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0039 (₹1,05,000 on 2026-02-25, narration \\\"INV 1059\\\") cannot be tied to a settlement of any subset of C04's open invoices: solveAllocation on all three invoices (1042/1059/1100) and on pairs is infeasible, and INV-2026-1059 alone nets to ₹1,84,092 (18,726,600 − 317,400 TDS), not ₹1,05,000 — so this looks like a part payment/advance rather than a full settlement. No statement rows exist for TAN BLRK74747V in 26AS for any window checked (Oct-2025 to Jun-2026), so no TDS-row evidence can be cited. C04's TDS certificate lines instead suggest those invoices were already covered: 2026-01-25 (amountPaid 41,990,000, TDS 4,199,000, 194J → INV-2026-1042), 2026-02-04 (amountPaid 15,870,000, TDS 317,400, 194C → INV-2026-1059) and 2026-02-26 (amountPaid 43,871,822, TDS 4,387,200, 194J → INV-2026-1100). Human should check: (1) whether the ₹1,05,000 is a part payment against INV-2026-1059 or an advance; (2) the actual 26AS/Form 168 rows for TAN BLRK74747V around Feb-2026; and (3) the bank remittance advice for reference YESBR52026022554133328 to see which invoices it settles.\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9930dc9f696e471db4cddc97",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1052\",\"INV-2026-1088\",\"INV-2026-1145\",\"INV-2026-1158\",\"INV-2026-1216\",\"INV-2026-1258\",\"INV-2026-1289\",\"INV-2026-1309\",\"INV-2026-1353\"]}"
+      }
+    },
+    {
+      "id": "call_e59427cdc4ec481495ecf4de",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-20\",\"toDate\":\"2026-08-05\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 14,700,000 paise = ₹1,47,000. Invoice INV-2026-1309 gross 14,773,600 = ₹1,47,736, TDS candidates 1,252,000 (₹12,520) → net 13,521,600; 1,477,400 → net 13,296,200; 250,400 → net 14,523,200. None equals 14,700,000.\n\nLet's brute force combinations conceptually; better use solveAllocation over all invoices."
+}

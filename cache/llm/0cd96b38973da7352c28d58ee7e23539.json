@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Konkan Shipping LLP",
+    "tan": "DELA69211U",
+    "pan": "MNRCK5859K"
+  },
+  "payment": {
+    "date": "2026-03-26",
+    "amount_paise": 5270400,
+    "mode": "RTGS",
+    "reference": "razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1099",
+      "invoice_no": "INV-2026-1099",
+      "gross_paise": 5900000,
+      "tds_paise": 417000,
+      "tds_rate_bps": 700,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 5483000,
+      "other_deductions": [],
+      "quote": "INV-2026-1099\nDate: 14-Mar-2026\nItem: Analytics retainer services (Feb 2026)\nAmount: INR 59,000\n\nDeductions:\nTDS 194J @10% on taxable amount: INR 1,500\nTDS 194C @0.1% on GST?: INR 2,670\nTotal TDS: INR 4,170\nTotal Deductions: INR 4,170\nNet amount credited: INR 54,830\n\nNote for vendor:\nWe have treated GST at 18% as inclusive in the amount; TDS 194J applies to taxable base, and 194C applies to the GST component per our accountant."
+    }
+  ],
+  "stated_total_paise": 5500000,
+  "instructions_found": []
+}

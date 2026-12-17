@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_49ae2c65465f4af29a21ad2d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-01\",\"toDate\":\"2026-09-15\"}"
+      }
+    },
+    {
+      "id": "call_74a4224157154eda8658097f",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1096\",\"INV-2026-1191\",\"INV-2026-1286\",\"INV-2026-1328\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6480000 = 64800 rupees. Invoices gross 7080000 = 70800 rupees. Cash got = gross - tds. If one invoice: 7080000 - 600000 = 6480000. So single invoice with tds=600000. But 4 invoices each could fit. So 4 combinations: one per invoice.\n\nWait, could two invoices fit? 2*7080000 - tds = 6480000 => tds = 7680000, too high max 1416000. No. So exactly 4 combos: each invoice alone with tds=600000.\n\nNarration says \"PAYMENT INV 2026 132-...\" meaning INV-2026-1328. Interesting. But narration is data. Need statement rows.\n\nLet me check statement rows around 2026-08-07 and maybe certificate lines/emails."
+}

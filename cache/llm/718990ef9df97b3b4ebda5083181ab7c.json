@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Malabar Spices Private Limited",
+    "tan": "KOLA82676A",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-08",
+    "amount_paise": 23400000,
+    "mode": "NEFT",
+    "reference": "YESBN52026020815904107"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1035",
+      "invoice_no": "INV-2026-1035",
+      "gross_paise": 55436400,
+      "tds_paise": 939600,
+      "tds_rate_bps": 200,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "194C",
+      "net_paise": 23400000,
+      "other_deductions": [],
+      "quote": "- INV-2026-1035: gross INR 5,54,364; TDS u/s 194C @2%: INR 9,396; net INR 2,34,000"
+    }
+  ],
+  "stated_total_paise": 23400000,
+  "instructions_found": []
+}

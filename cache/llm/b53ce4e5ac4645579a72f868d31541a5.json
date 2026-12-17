@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9a0d5fa654c14da4b14b6f37",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Empty. Maybe statement rows only exist for specific windows like around payment date? Let me try FY 2025-26? Actually 26AS rows might be quarterly and date maybe after filing. Let me try a broad window 2025-04-01 to 2027-03-31."
+}

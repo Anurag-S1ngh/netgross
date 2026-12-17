@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_eb80923b02874262b9987a9e",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"The ₹2,14,000 receipt cannot be a full settlement of any combination of C21's open invoices: solveAllocation over all six open invoices (INV-2026-1010, -1106, -1127, -1131, -1144, -1150) is infeasible, including with INV-2026-1127 pinned at its law TDS of 8,784 (also infeasible). The smallest single open invoice nets to more than ₹2.14 lakh, so this must be a part payment. Best evidence points to INV-2026-1127 (gross 5,18,256; 194C TDS 8,784; net 5,09,472): the customer's remittance email of 2026-04-02 for UTR CNRBR52026033140263363 names INV-2026-1127, and the Form 16A/131 line dated 2026-03-21 shows TDS of 8,784 on taxable 4,39,200 u/s 194C. A human should confirm the outstanding ₹2,95,472 balance of INV-2026-1127 against other receipts and decide whether to book this as a part payment (or whether a second payment/credit note exists); no 26AS row in the window (2026-03-01..2026-04-15 is empty) can pin a full allocation.\"}"
+      }
+    }
+  ]
+}

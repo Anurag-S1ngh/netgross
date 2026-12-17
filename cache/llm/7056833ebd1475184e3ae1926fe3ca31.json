@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_025768791ad44746b75f4708",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-15\",\"toDate\":\"2026-07-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Now I need statement rows around 2026-06-08 to identify which invoice's TDS was deducted. Let me query a window."
+}

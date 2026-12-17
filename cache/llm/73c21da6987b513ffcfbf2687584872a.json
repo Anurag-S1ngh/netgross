@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_5a0218bf091e419c845d0bc2",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in window. Certificate lines: dates 2026-01-01 ... 2026-09-01. We need statement rows (26AS/168) to cite. Let's check wider statement rows. Payment date 2026-06-05, certificate line dated 2026-06-01 amountPaid 6000000 tds 600000. That certificate line might correspond to invoice date 2026-06-01 (INV-2026-1245). But rules require citing statement rows. Let's query statement rows wider, e.g. 2026-04-01 to 2026-06-10 or maybe monthly. Let's query 2026-05-01 to 2026-06-10 and maybe 2026-06-01 to 2026-06-10. Earlier query returned empty though. Maybe rows exist outside date window? Try broad 2026-01-01 to 2026-12-31. Also could query around each invoice date. Let's do broad."
+}

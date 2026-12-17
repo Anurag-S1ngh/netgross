@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c8aea53e062941549f3b299e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-25\",\"toDate\":\"2026-04-10\"}"
+      }
+    },
+    {
+      "id": "call_739ffa3da7aa4640a11e9ea5",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_8714a76561e2432c9317f935",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No exact combination on gross - tds = receipt. Let's check getStatementRows around date, and getCertificateLines, getEmails."
+}

@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_f4e6a604b6e44a8ea8f7f4e6",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No proof possible. The receipt (₹2,39,720.00, IMPS 2026-06-28, narration \\\"INV 1203\\\") does not correspond to any exact full settlement: solveAllocation over all five open invoices (INV-2026-1003, -1093, -1203, -1263, -1269) returns infeasible, so this is a part payment or a payment with a deduction outside the listed TDS models. The TAN DELA36829F has no unlinked 26AS/Form 168 rows at all (queries over 2026-04-01..07-31 and 2025-04-01..2027-03-31 both empty), and no emails. Certificate lines (16A/131) show TDS of ₹9,84,000 on taxable ₹4,92,000 dated 2026-05-11 for INV-2026-1203 and entries for INV-2026-1263 (₹19,46,000) and INV-2026-1269 (₹48,53,100), but nothing dated around 2026-06-28, and certificates are not statement rows. Human should check: whether RCPT-0188 is an advance/part payment against INV-2026-1203 (gross ₹5,80,560.00 is far larger than the receipt), and obtain the payer's remittance advice or challan for 28-06-2026 to establish the TDS deducted.\"}"
+      }
+    }
+  ]
+}

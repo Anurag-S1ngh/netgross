@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Western Ghats Realty Pvt. Ltd.",
+    "tan": "MUMA88641O",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-17",
+    "amount_paise": 16783200,
+    "mode": "RTGS",
+    "reference": "Razorpay"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "invoice no. 1024",
+      "invoice_no": "INV-2026-1024",
+      "gross_paise": 12059600,
+      "tds_paise": 1022000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "10% u/s 194J",
+      "net_paise": 11037600,
+      "other_deductions": [],
+      "quote": "Your invoice no. 1024: invoice gross INR 1,20,596; TDS u/s 194J @10% INR 10,220; net paid INR 1,10,376."
+    },
+    {
+      "invoice_ref_as_written": "invoice no. 1008",
+      "invoice_no": "INV-2026-1008",
+      "gross_paise": 6277600,
+      "tds_paise": 532000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "10% u/s 194J",
+      "net_paise": 5745600,
+      "other_deductions": [],
+      "quote": "Your invoice no. 1008: invoice gross INR 62,776; TDS u/s 194J @10% INR 5,320; net paid INR 57,456."
+    }
+  ],
+  "stated_total_paise": 16783200,
+  "instructions_found": []
+}

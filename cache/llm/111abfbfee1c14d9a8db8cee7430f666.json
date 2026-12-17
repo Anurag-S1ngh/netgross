@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_863978497e4941f58fdc75ca",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1052\",\"INV-2026-1088\",\"INV-2026-1145\",\"INV-2026-1158\",\"INV-2026-1216\",\"INV-2026-1258\",\"INV-2026-1289\",\"INV-2026-1309\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty. Certificates provide data. Receipt references INV 2026 1216 (gross 12838400). Net of 217600 = 12620800, not 4420800. Hmm.\n\nWe need find combination of open invoices whose sum of (gross - tds) equals 4420800.\n\nLet's compute net for each invoice using law TDS candidates:\n\nINV-1052: 27505800 - 466200 = 27039600\nINV-1088: 17641000 - 299000 = 17342000\nINV-1145: 45185541 - 765857 = 44419684 (or 765900 -> 44419641)\nINV-1158: 48722200 - 825800 = 47896400\nINV-1216: 12838400 - 217600 = 12620800 (others: 12581632, 12581600, 12838400)\nINV-1258: 22278400 - 377600 = 21900800\nINV-1289: 18042200 - 305800 = 17736400\nINV-1309: 14773600 - 1252000 = 13521600 (treat as fees_prof; but note date 2026-07-11 after receipt date 2026-07-07? invoice dated after payment. Hmm.)\n\nNone equals 4420800 alone or combos? Everything is much larger, minimum net is 12.5M. Sum of anything is > 44M. Wait receipt amount is 4420800 paise = ₹44,208. Invoice grosses are in paise: 27505800 paise = ₹275,058. 12838400 paise = ₹128,384. So receipt 4,420,800 paise = ₹44,208.\n\nHmm, the invoice 1216 net is 12,620,800 paise; too large. Could receipt be part payment? The review says no combination nets to 44,208.\n\nWait maybe I misread. Receipt amount 4420800 paise = ₹44,208. Yes.\n\nLet's check solveAllocation for all invoices to see exact combos."
+}

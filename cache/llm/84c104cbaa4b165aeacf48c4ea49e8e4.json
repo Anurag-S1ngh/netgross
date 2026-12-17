@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d24aaed82cb648acaf2d6dcb",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_ab05404974ec4594b9ae4025",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_92c5fb6d82c645baa7ca6fd0",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No exact combination and no statement rows in that window. Hmm. Review reason says no combination nets to ₹1,01,000. Maybe part payment or other deduction. Let me look wider statement window, certificates, emails.\n\nLet me get statement rows wider, certificate lines, and emails."
+}

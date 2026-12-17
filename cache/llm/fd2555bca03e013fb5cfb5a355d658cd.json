@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Kesar Analytics Pvt Ltd",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-21",
+    "amount_paise": 15500000,
+    "mode": "IMPS",
+    "reference": "RRN 605220548585"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1060",
+      "invoice_no": "INV-2026-1060",
+      "gross_paise": 38397200,
+      "tds_paise": 3254000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 15500000,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1060: invoice gross ₹3,83,972.00; TDS u/s 194J @10%: ₹32,540.00; net paid ₹1.55 lakh"
+    }
+  ],
+  "stated_total_paise": 15500000,
+  "instructions_found": []
+}

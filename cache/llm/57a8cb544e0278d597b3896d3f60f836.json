@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_63018af9113c4adfbb629a9e",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1065\",\"INV-2026-1077\",\"INV-2026-1107\",\"INV-2026-1167\",\"INV-2026-1177\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 28900000 on 2026-04-01. Narration says PAYMENT INV 20... likely invoice 2026-1107? Let's solve. Invoices open; note dates after 2026-04-01 (1167, 1177) likely shouldn't be paid yet, but let's solve anyway.\n\nLet's use solveAllocation on all."
+}

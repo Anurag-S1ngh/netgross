@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_9be12f07abbb4a759ef10106",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-02-01\", \"toDate\": \"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_39b46d0e5a0e4ab6a81fff96",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 11,400,000 paise = ₹114,000. Need invoice gross = cash + TDS. So combination nets (gross - tds) = 11,400,000.\n\nLet's compute each invoice net:\nINV-1007 gross 21900800, tds candidates: 1856000, 2190080, 2190100, 371200, 0. Net = 20044800, 19710720, 19710700, 21529600, 21900800. All > 11.4M.\nINV-1024 gross 38196600 > 11.4M alone.\nINV-1064 gross 47624800.\nINV-1078 gross 29641600.\nINV-1101 gross 49099800.\n\nWait all grosses are much bigger than 11.4M. No combination nets to 11.4M? Even single smallest gross 21.9M > 11.4M. So no combination at all. Hmm.\n\nWait maybe amounts include part payment? The review says \"no combination of C07's open invoices nets to ₹1,14,000.00 (part payment or other deduction?)\". So the engine found nothing. We need statement rows to see if there's evidence. But we can only propose match for full settlement of invoices... But if no combination fits 11.4M, maybe receipt is part payment. But then giveUp.\n\nWait let's check statement rows around 2026-02-28. Maybe there's a TDS row showing which invoice was paid. But the receipt amount is 11.4M, smaller than all invoices. Perhaps combination includes partial? The tools only exact allocation over chosen invoices. Let's get statements and emails."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7558a77f3bd440348b37213d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_14d54dda76eb4ed78e20ad27",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1002\",\"INV-2026-1246\",\"INV-2026-1297\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6,480,000 paise on 2026-07-06. Three open invoices each 7,080,000 gross, with TDS candidates 600,000 / 708,000 / 0. Cash per invoice = gross - TDS = 6,480,000 / 6,372,000 / 7,080,000.\n\nSo receipt 6,480,000 = one invoice with TDS 600,000. Any of the three invoices fits. Statement rows in window: none! Let me widen window.\n\nCertificate lines: no statement rows around July 6. Certificate lines dated 2026-07-01 with tds 600,000 and amountPaid 6,000,000 — but wait, amountPaid 6,000,000? Hmm, taxable 6,000,000, tds 600,000. Cash 6,000,000... receipt is 6,480,000. Hmm.\n\nWait: gross 7,080,000; TDS 600,000; cash = 6,480,000. Certificate says amountPaid 6,000,000 (taxable) and tds 600,000. So the certificate for 2026-07-01 shows TDS 600,000. But which invoice? Dates: INV-2026-1002 (Jan 1), INV-2026-1246 (Jun 1), INV-2026-1297 (Jul 1). Certificate rows: 2026-07-01 600,000; also 2026-06-01 600,000; 2026-01-01 600,000. Hmm, matching dates to invoice dates? But those could correspond to invoices paid earlier? Actually invoices open now are only these three. Certificates dated 01 for each month.\n\nStatement rows returned empty within June 15 – July 15. Maybe widen window earlier or later. Let's query wider: 2026-01-01 to 2026-12-31.\n\nAlso certificate lines are not statement rows. Rule says citedRowIds must be statement rows. Let's fetch wider statement rows."
+}

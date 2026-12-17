@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_96575a35545e4de19197c8a1",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1128\",\"INV-2026-1182\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only two open invoices. Let's solve allocations over both, and also each one individually maybe. Let me call solveAllocation on both."
+}

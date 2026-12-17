@@ -1,0 +1,14 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_188555f6dc7f4d8c81540dc5",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1007\", \"INV-2026-1024\", \"INV-2026-1064\", \"INV-2026-1078\", \"INV-2026-1101\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Certificate lines show TDS deductions corresponding to invoices:\n- 2026-01-07 amountPaid 18560000 (taxable of INV-1007) tds 1856000 → INV-2026-1007 law tds.\n- 2026-01-15 amountPaid 32370000 tds 3237000 → INV-1024 law tds.\n- 2026-02-09 amountPaid 47624800 tds 952500 → INV-1064 gross_base/law rupee (952500).\n- 2026-02-18 amountPaid 25120000 tds 2512000 → INV-1078 law tds.\n- 2026-02-19 amountPaid 13120000 tds 1312000 → maybe another invoice not open? invoice 1080?\n- 2026-03-01 amountPaid 41610000 tds 4161000 → INV-1101 law tds.\n\nNote receive date 2026-02-28. Hmm.\n\nBut none of these net to 11.4M. Let's test solveAllocation over all open invoices to see if any combination. Probably infeasible. Let's call solveAllocation with all invoice IDs."
+}

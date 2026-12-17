@@ -1,0 +1,29 @@
+{
+  "content": "The allocation is unique, but I have no statement rows to cite. Let me widen the window and check certificates and emails.",
+  "tool_calls": [
+    {
+      "id": "call_ae2b08753d564568aebacccc",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_c2ce7a0f27ad470f84797c53",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_f0717ec297d246c99f016a6e",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

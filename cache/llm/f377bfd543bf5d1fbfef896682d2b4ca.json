@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_7f2185dcf35448199ebac794",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1053\",\"INV-2026-1101\",\"INV-2026-1144\",\"INV-2026-1191\"]}"
+      }
+    },
+    {
+      "id": "call_c5e2346e93244ccbb5743077",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-05-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt is 6,480,000 paise = 64,800. Invoices gross 7,080,000. So cash = gross - TDS. If TDS = 600,000, cash = 6,480,000. Yes! So a single invoice INV-2026-xxxx with TDS 600,000 = 6,480,000 cash.\n\nBut also combinations of multiple invoices? Wait, cash amount 6,480,000 total. Could be combination of partial? solveAllocation only over chosen invoices - full settlement of invoices. Let me think. Actually each invoice gross 7,080,000. Single invoice cash when TDS=600,000 is 6,480,000. Multiple invoices would sum way more. Wait unless \"cash received\" total is 6,480,000 and multiple invoices... no, minimum cash per invoice is gross - tds = 7,080,000 - 708,000 = 6,372,000. Two invoices min cash = 12,744,000 > 6,480,000. So only single invoice can fit.\n\nBut review says 4+ combinations fit. Hmm - maybe multiple single-invoice solutions (4 invoices each with tds 600,000). Indeed all 5 invoices... but INV-2026-1191 is dated 2026-05-01, after receipt date 2026-04-04. So 4 invoices dated before/on: 1001, 1053, 1101, 1144. Each can settle with tds 600,000 → 4 exact solutions. So need statement rows to identify which.\n\nLet me query statement rows around date and solveAllocation."
+}

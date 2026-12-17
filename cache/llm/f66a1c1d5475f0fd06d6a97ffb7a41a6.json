@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_acfbc0904a3c4cf98dc223b0",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1139\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only two open invoices. Receipt amount 6480000. Each invoice gross 7080000, so cash = gross - tds. If tds=600000, cash = 6480000. Both invoices individually fit with tds 600000.\n\nLet me solveAllocation."
+}

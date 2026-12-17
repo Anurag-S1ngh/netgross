@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Rajhans Steel Pvt. Ltd.",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-10-07",
+    "amount_paise": 6032000,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1404",
+      "invoice_no": "INV-2024-1404",
+      "gross_paise": 6136000,
+      "tds_paise": 104000,
+      "tds_rate_bps": 200,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "null",
+      "net_paise": null,
+      "other_deductions": [],
+      "quote": "- inv 1404: gross INR 61,360; TDS u/s 194J @2%: INR 1,040; net INR 60,320"
+    }
+  ],
+  "stated_total_paise": 6032000,
+  "instructions_found": []
+}

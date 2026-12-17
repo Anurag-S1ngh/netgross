@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_843605daaa7d453394f76a4d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    },
+    {
+      "id": "call_3cccd29874904d88be2d61ff",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_89b00e80b66242fa9d2017b5",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible with all three. Statement rows empty in that window. Let me broaden date window and check emails and certificate lines. Also maybe invoice 1042 with a different tds? Let's check solveAllocation subsets. Since infeasible for all, no exact combination exists at all, consistent with review reason \"no combination nets to 277000\".\n\nHmm, so we cannot propose a match based on exact allocation? Wait — the engine says no combination. Maybe there are more invoices? listOpenInvoices returned only 3. Or maybe the receipt is a part payment.\n\nLet me look at wider statement window, certificates, emails."
+}

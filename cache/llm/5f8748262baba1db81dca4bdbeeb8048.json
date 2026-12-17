@@ -1,0 +1,16 @@
+{
+  "deductor": {
+    "name": "Brahmaputra Tea Limited",
+    "tan": "PNEA95804S",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-26",
+    "amount_paise": 13827200,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [],
+  "stated_total_paise": 13827200,
+  "instructions_found": []
+}

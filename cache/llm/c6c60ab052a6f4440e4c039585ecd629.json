@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_8e75602a0ac24c5c8ccd3362",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_920067f7f4f14a3b9bb53771",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me widen the window — maybe TDS deducted in a different period. Let me check wider range. Also check certificate lines.\n\nINV-2026-1245 is dated 2026-06-01, which is after the receipt date 2026-05-07. A payment on 2026-05-07 can't settle an invoice dated 2026-06-01 (future). But the rules say cite statement rows. Still, let me look for statement rows.\n\nLet me query a wider date window and certificates."
+}

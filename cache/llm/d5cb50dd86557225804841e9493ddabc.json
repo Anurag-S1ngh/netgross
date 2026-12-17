@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_af493a3f46c94c45b32442f0",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Two open invoices fit RCPT-0085 (₹64,800.00 cash) exactly at TDS ₹6,000: INV-2026-1095 (2026-03-01) and INV-2026-1143 (2026-04-01) — identical gross ₹70,800 and identical TDS candidates; solveAllocation returns both as valid solutions. No TDS statement rows exist for TAN MUMS65734U in any window queried (2026-01-01→2026-05-31 and 2026-03-20→2026-04-20 both empty), so no statement-row citation can be made. Certificate lines (Form 16A/131: ZOLPCAF, AREDZFT, BEIHTME) all show ₹6,000 TDS against ₹60,000 paid on the 1st of each month, including 2026-04-01, but certificate lines are not statement rows and do not discriminate between the two invoices. Emails: none. Human should pull the customer's 26AS/Form 168 for April 2026 or the remittance advice/26Q challan detail mapping the ₹6,000 TDS on the 2026-04-04 payment to either INV-2026-1095 or INV-2026-1143.\"}"
+      }
+    }
+  ]
+}

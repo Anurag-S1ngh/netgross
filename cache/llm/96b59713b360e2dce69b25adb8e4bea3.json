@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Orchid Software Labs Limited",
+    "tan": "CHNA30895T",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-06-01",
+    "amount_paise": 19100000,
+    "mode": "NEFT",
+    "reference": "KKBKN52026060182681504"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1231",
+      "invoice_no": "INV-2026-1231",
+      "gross_paise": 38881000,
+      "tds_paise": 659000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1024",
+      "net_paise": 19100000,
+      "other_deductions": [],
+      "quote": "| Bill No. 2026/1231 | INR 3,88,810 | 1024 | INR 6,590 | INR 1,91,000 |"
+    }
+  ],
+  "stated_total_paise": 19100000,
+  "instructions_found": []
+}

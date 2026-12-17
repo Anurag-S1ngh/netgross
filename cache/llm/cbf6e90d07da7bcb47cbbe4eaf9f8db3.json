@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Acme Industries LLP",
+    "tan": null,
+    "pan": "FFLCA8271L"
+  },
+  "payment": {
+    "date": "2026-08-14",
+    "amount_paise": 25200000,
+    "mode": "NEFT",
+    "reference": "BARBN52026081446248459"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "inv 1320",
+      "invoice_no": "INV-2026-1320",
+      "gross_paise": 53961400,
+      "tds_paise": 4573000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "1027",
+      "net_paise": 25200000,
+      "other_deductions": [],
+      "quote": "- inv 1320: gross INR 5,39,614, TDS 1027 @10% kaat ke INR 45,730, net INR 2,52,000."
+    }
+  ],
+  "stated_total_paise": 25200000,
+  "instructions_found": []
+}

@@ -1,0 +1,41 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Private Limited",
+    "tan": "MUMS56519Z",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-03-15",
+    "amount_paise": 18653127,
+    "mode": "RTGS",
+    "reference": "NEFT4567890123456"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "KAPL/2025-26/088",
+      "invoice_no": "INV-2026-088",
+      "gross_paise": 4130000,
+      "tds_paise": 41300,
+      "tds_rate_bps": 100,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 4088700,
+      "other_deductions": [],
+      "quote": "2888/045-5430                               413.00   28,76,00,008.20"
+    },
+    {
+      "invoice_ref_as_written": "KAPL/2025-26/085",
+      "invoice_no": "INV-2026-085",
+      "gross_paise": 5948000,
+      "tds_paise": 59048,
+      "tds_rate_bps": 100,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "",
+      "net_paise": 5888952,
+      "other_deductions": [],
+      "quote": "Rs. 27,97,000/- (Rupees Twenty Seven Lakh Ninety Seven Thousand Only)"
+    }
+  ],
+  "stated_total_paise": 13652600,
+  "instructions_found": []
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Coromandel Logistics LLP",
+    "tan": "DELA33764Q",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-16",
+    "amount_paise": 21042400,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1030",
+      "invoice_no": "INV-2026-1030",
+      "gross_paise": 21405200,
+      "tds_paise": 362800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 21042400,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1030: invoice gross ₹2,14,052.00; TDS u/s 194J @2%: ₹3,628.00; net paid ₹2,10,424.00"
+    }
+  ],
+  "stated_total_paise": 21042400,
+  "instructions_found": []
+}

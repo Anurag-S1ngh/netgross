@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_180d3cf89141421d96c3f4cf",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-01\",\"toDate\":\"2026-04-15\"}"
+      }
+    },
+    {
+      "id": "call_65da7de726a34b55a7504b01",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_84d6397e56064911aab458ca",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 12,424,800 paise. Let's compute net amounts possible for each invoice.\n\nINV-2026-1034 gross 20,980,400. TDS candidates: 355600 -> 20,624,800; 419608 -> 20,560,792; 419600 -> 20,560,800; 0 -> 20,980,400.\n\nINV-2026-1060 gross 38,397,200. TDS: 3254000 -> 35,143,200; 3839720 -> 34,557,480; 3839700 -> 34,557,500; 650800 -> 37,746,400; 0 -> 38,397,200.\n\nINV-2026-1130 gross 35,813,000. TDS: 607000 -> 35,206,000; 716260 -> 35,096,740; 716300 -> 35,096,700; 0 -> 35,813,000.\n\nAll individual nets are way bigger than 12,424,800. Hmm. So no combination of full invoices nets to 12.4L. Wait, maybe the receipt is partial payment, or maybe the open invoices listed are only these three? Any combination of these nets sums will be at least ~20M (if including invoice 1034) — actually two invoices would be > 40M. So no exact combination. But the review reason says no combination nets to amount.\n\nHmm, but solveAllocation over open invoices can't find any. Unless part payment is allowed? The tool says \"Exact allocation over chosen open invoices\". Let me think - maybe the invoice amounts: 12424800 is much smaller. Could the invoice be listed with gross in paise? 20,980,400 paise = ₹209,804.00. Receipt 12,424,800 paise = ₹124,248.00. So the receipt is smaller than all invoices.\n\nHmm, maybe email mentions that this payment is part payment or relates to a specific invoice. Or maybe there's an unlisted invoice? Let's check statement rows around date and emails and certificates.\n\nActually maybe the amount 12,424,800 could match... none of the TDS candidates. Let me check: invoice 1060 net with tds 3,254,000 = 35,143,200. Not matching. Difference from gross 38,397,200: 25,972,400.\n\nMaybe there's another invoice not in the open list? The open invoices list is all we have. Let me check statement rows and emails.\n\nLet me get statement rows around 2026-03-25 and emails, and certificate lines."
+}

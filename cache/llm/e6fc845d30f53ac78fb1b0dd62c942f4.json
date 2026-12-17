@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ae1f6d5329c348f4adf60a7e",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-09-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    },
+    {
+      "id": "call_7fdd7690f2f649cca8bf3126",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in Aug 1 - Oct 9. Hmm. Maybe statement rows exist for narrower window or different dates. The cert lines show Sept 1 tds 600000 amountPaid 6000000 (taxable) — certificate with date 2026-09-01, likely corresponds to invoice INV-2026-1381 (dated 2026-09-01). But rules say evidence should be TDS row in statements (26AS / Form 168). Let me try wider date windows, maybe statement rows dated around 2026-09-09 or a slightly different window. Let me query broader range and maybe zero within months.\n\nTry from 2026-01-01 to 2026-12-31? The tool says rows within a date window. Let's query wider. Also could query around the payment date specifically. Let's do multiple windows in parallel: 2026-09-01 to 2026-09-30; 2026-01-01 to 2026-12-31; 2025-04-01 to 2026-12-31."
+}

@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Konkan Shipping Private Limited",
+    "tan": "MUMA35957T",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-04-14",
+    "amount_paise": 34209200,
+    "mode": "NEFT",
+    "reference": "ICICN52026041450252812"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1097",
+      "invoice_no": "INV-2026-1097",
+      "gross_paise": 19198600,
+      "tds_paise": 325400,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 18873200,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1097: invoice gross ₹1,91,986.00; TDS u/s 194J @2%: ₹3,254.00; net paid ₹1,88,732.00"
+    }
+  ],
+  "stated_total_paise": null,
+  "instructions_found": []
+}

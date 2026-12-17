@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_77b46b620f514c95a2f904cc",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1192\",\"INV-2026-1245\",\"INV-2026-1281\",\"INV-2026-1328\"]}"
+      }
+    },
+    {
+      "id": "call_843aaac7029d4677be12add4",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-08-15\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Four invoices, each gross 7,080,000. Receipt 6,480,000. So invoice gross - cash = TDS. If one invoice settled: TDS = 7,080,000 - 6,480,000 = 600,000. That's the \"law\" candidate.\n\nBut there are multiple combos? Wait, if invoice settles several invoices at once, sum of gross - sum of TDS = cash. Let's think. Four invoices each 7,080,000. If settle k invoices, gross total = k*7,080,000, cash = 6,480,000, so TDS total = k*7,080,000 - 6,480,000. For k=1: 600,000. For k=2: 7,680,000 (too much, max TDS per invoice 708,000, so 2 invoices max TDS 1,416,000 < 7,680,000 — infeasible). So only k=1 feasible? Wait, maybe combination... Actually cash 6,480,000 which is less than one invoice gross 7,080,000. Two invoices gross 14,160,000, TDS would need 7,680,000 which exceeds possible. So only single-invoice settlements feasible, four of them (each of the four invoices with TDS 600,000).\n\nLet me solveAllocation across all four."
+}

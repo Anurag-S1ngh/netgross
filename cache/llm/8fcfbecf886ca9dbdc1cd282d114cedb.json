@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_aa6e94ceae274e45921a16d9",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    },
+    {
+      "id": "call_43abf84e0a6a4c4688cf536e",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d07217240e9749c0b082d2ae",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No exact solutions. No statement rows in April. Let me check wider statement window and certificates, emails.\n\nMaybe the receipt is a part payment. Let me check statement rows around March-April and certificate lines and emails."
+}

@@ -1,0 +1,16 @@
+{
+  "deductor": {
+    "name": "Falcon Retail LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-09",
+    "amount_paise": 8676800,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [],
+  "stated_total_paise": 0,
+  "instructions_found": []
+}

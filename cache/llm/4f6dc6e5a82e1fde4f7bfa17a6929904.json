@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Pinnacle Auto Components India Private Limited",
+    "tan": "CHNA25613M",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-04-02",
+    "amount_paise": 27306400,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1179",
+      "invoice_no": "INV-2026-1179",
+      "gross_paise": 27777200,
+      "tds_paise": 470800,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "TDS u/s 1026 @2%",
+      "net_paise": 27306400,
+      "other_deductions": [],
+      "quote": "- Bill No. 2026/1179: gross Rs. 277772; TDS u/s 1026 @2%: Rs. 4708; net Rs. 273064"
+    }
+  ],
+  "stated_total_paise": 27306400,
+  "instructions_found": []
+}

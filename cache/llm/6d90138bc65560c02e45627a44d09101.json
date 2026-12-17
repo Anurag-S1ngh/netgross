@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_fb2dc854b98a426593ee4f04",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_dae2313b35ab44c489b6c9f1",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me widen the window. Check around invoice dates maybe TDS deposited later. Let me query wider, and certificates."
+}

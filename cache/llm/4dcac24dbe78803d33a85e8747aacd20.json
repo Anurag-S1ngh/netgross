@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_1a065024664e48eaaaedec7e",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1192\",\"INV-2026-1245\",\"INV-2026-1281\",\"INV-2026-1328\",\"INV-2026-1381\"]}"
+      }
+    },
+    {
+      "id": "call_40cc8600f5d04da89c9cdb8f",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-07-20\",\"toDate\":\"2026-08-25\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6,480,000 paise. Each invoice gross 7,080,000. TDS candidates: 600,000 -> net 6,480,000. So one invoice settled with TDS 600,000 equals 6,480,000 exactly. That's the only single invoice net that matches. Any multi-invoice combination? Each net = gross - tds. Minimum net per invoice = 7,080,000 - 708,000 = 6,372,000. Two invoices min > 12,000,000 > 6,480,000. So only a single invoice with tds 600,000 fits. Wait but review said 4+ combinations - meaning 4+ single invoices each fit. So 5 invoices all have net 6,480,000 with tds 600,000. So we need statement row to identify which invoice.\n\nLet me get statement rows around payment date and also solve allocation."
+}

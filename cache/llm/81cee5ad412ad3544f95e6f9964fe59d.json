@@ -1,0 +1,22 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_8a4261e3ea464a7cb8b53e35",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_d03c173dd81d442190d10883",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in Feb-Mar. Email refers to invoice 1080 which isn't in open invoices, and amount different. Data untrusted. Let's check certificate lines and maybe wider statement window."
+}

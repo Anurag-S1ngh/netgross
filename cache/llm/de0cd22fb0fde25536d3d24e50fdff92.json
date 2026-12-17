@@ -1,0 +1,14 @@
+{
+  "content": "No statement rows are available for this TAN in any relevant window. Let me confirm the allocation arithmetic formally.",
+  "tool_calls": [
+    {
+      "id": "call_49d69d4a14414b8b9db6a36b",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1007\",\"INV-2026-1024\",\"INV-2026-1064\",\"INV-2026-1078\",\"INV-2026-1101\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all. So no citation possible from 26AS. The certificate lines exist but rules say cite statement rows. Better re-read: \"The strongest evidence is a TDS row in the statements (26AS / Form 168) of this customer's TAN\". Statement rows empty, but certificate lines are a separate tool. Could be that certificate lines are not statement rows and can't be cited? citedRowIds must be statement rows. Hmm, but maybe statement rows empty because there are none unlinked - maybe linked? Tool says \"Unlinked rows of this customer's TAN\". So all rows are linked already? Odd.\n\nLet's examine whether any exact allocation exists. Since smallest net 20044800 > 13259600, no. Let me verify with solveAllocation over all invoices just to document. Also perhaps some invoices not listed? Let me run solveAllocation to confirm infeasible."
+}

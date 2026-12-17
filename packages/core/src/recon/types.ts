@@ -6,7 +6,10 @@ import type { ParsedCertificate } from "./certificate-pdf.ts";
 import type { DeductorModel } from "./tds-candidates.ts";
 
 /** The merchant's inputs, with certificates as parsed from PDFs (never the generator's structured copy). */
-export type Observed = Omit<World, "certificates" | "emails"> & { certificates: ParsedCertificate[] };
+export type ObservedEmail = { id: string; from: string; date: string; subject: string; raw: string };
+
+/** The merchant's inputs: certificates parsed from PDFs, emails read from raw .eml files. */
+export type Observed = Omit<World, "certificates" | "emails"> & { certificates: ParsedCertificate[]; emails: ObservedEmail[] };
 
 export type Actor = "rule" | "solver" | "llm" | "verifier" | "human";
 
@@ -22,7 +25,24 @@ export type Decision = {
 
 export type MatchLine = { invoiceId: string; cash: Paise; tds: Paise; rateBps: number; model: DeductorModel };
 
-export type ReceiptTier = "razorpay_notes" | "narration_refs" | "solver_unique";
+export type ReceiptTier = "razorpay_notes" | "narration_refs" | "solver_unique" | "remaining_balance" | "email" | "agent";
+
+/**
+ * A suggestion from the AI layer for a receipt the rules could not settle. It is only a
+ * suggestion: reconcile() re-verifies it in code and records why it was accepted or rejected.
+ */
+export type Proposal = {
+  receiptId: string;
+  source: "email" | "agent";
+  customerId: string;
+  lines: { invoiceId: string; cash: Paise; tds: Paise }[];
+  /** Statement rows the proposer relies on (required for agent proposals). */
+  citedRowIds: string[];
+  evidence: string[];
+  reasoning: string | null;
+};
+
+export type ProposalVerdict = { receiptId: string; source: Proposal["source"]; accepted: boolean; reasons: string[] };
 
 export type ReceiptMatch = {
   receiptId: string;
@@ -55,7 +75,7 @@ export type InvoiceStatus = {
   status: "settled" | "settled_with_exception" | "open" | "partly_open";
 };
 
-export type ReconExceptionType = ExceptionType | "ambiguous_allocation";
+export type ReconExceptionType = ExceptionType | "ambiguous_allocation" | "llm_unavailable" | "needs_human" | "document_disagreement" | "prompt_injection";
 
 export type ReconException = {
   type: ReconExceptionType;
@@ -86,4 +106,6 @@ export type ReconResult = {
   duplicateRows: string[];
   /** Statement rows not tied to any invoice. */
   unlinkedRows: string[];
+  /** What happened to each AI proposal. */
+  verdicts: ProposalVerdict[];
 };

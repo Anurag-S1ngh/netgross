@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Yamuna Media Private Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-24",
+    "amount_paise": 24200000,
+    "mode": "IMPS",
+    "reference": "IMPS RRN 614442049169"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1208",
+      "invoice_no": "INV-2026-1208",
+      "gross_paise": 37323400,
+      "tds_paise": 632600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "u/s 1024",
+      "net_paise": 24200000,
+      "other_deductions": [],
+      "quote": "your invoice no. 1208: gross ₹3,73,234.00; TDS u/s 1024 @2%: ₹6,326.00; net ₹2,42,000.00"
+    }
+  ],
+  "stated_total_paise": 24200000,
+  "instructions_found": []
+}

@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c04a42ef8d8c4f7ab34fe9c4",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\",\"INV-2026-1131\",\"INV-2026-1178\",\"INV-2026-1180\",\"INV-2026-1216\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me solve allocation. Net amounts per invoice = gross - tds. Let me check all combinations. Let me just call solveAllocation over all invoices to see.\n\nActually let me think. Receipt 26857200.\n\nLet me compute net values for various TDS.\n\nINV-1024: gross 45630600; tds candidates: 773400 → net 44857200; 912612→44717988; 912600→44718000; 0→45630600.\nINV-1075: gross 38916400; tds 659600→38256800; 778328→38138072; 778300→38138100; 0→38916400.\nINV-1131: gross 42680600; tds 723400→41957200; 853612→41826988; 853600→41827000; 0→42680600.\nINV-1178: gross 35848400; tds 3038000→32810400; 3584840→32263560; 3584800→32263600; 607600→35240800; 0→35848400.\nINV-1180: gross 15918200; tds 269800→15648400; 318364→15599836; 318400→15599800; 0→15918200.\nINV-1216: gross 42680600; tds 723400→41957200; 853612→41826988; 853600→41827000; 0→42680600.\n\nReceipt is 26857200. Small compared to individual invoices. Maybe combination of two smaller invoices? Let me try combos.\n\nINV-1180 net max 15918200, plus something. 26857200 - 15918200 = 10939000. No invoice net that small.\n\nLet me just use solveAllocation over all invoices."
+}

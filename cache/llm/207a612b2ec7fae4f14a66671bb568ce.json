@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Western Ghats Realty Pvt. Ltd.",
+    "tan": "MUMA88641O",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-02-17",
+    "amount_paise": 16783200,
+    "mode": "RTGS",
+    "reference": null
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "510",
+      "invoice_no": null,
+      "gross_paise": null,
+      "tds_paise": null,
+      "tds_rate_bps": 1000,
+      "tds_basis": "gross",
+      "code_or_section_as_written": "194C",
+      "net_paise": 16783200,
+      "other_deductions": [],
+      "quote": "Payment of Rs 1,67,832 released by RTGS on 17.2.2026"
+    }
+  ],
+  "stated_total_paise": 16783200,
+  "instructions_found": []
+}

@@ -1,0 +1,33 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_c17a6edd9254473ab5d35386",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-12-31\"}"
+      }
+    },
+    {
+      "index": 1,
+      "id": "call_7baafe149f9043af85da5ee3",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "index": 2,
+      "id": "call_5ebdc8f1a49f4657a60fdfd7",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two exact solutions: INV-2026-1131 (dated 2026-03-27) or INV-2026-1216 (dated 2026-05-23), both gross 42680600, tds 723400, cash 41957200.\n\nNo statement rows in June-July. Let me check wider window and certificate lines and emails."
+}

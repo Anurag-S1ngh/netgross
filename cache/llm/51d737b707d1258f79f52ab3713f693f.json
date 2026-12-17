@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_84e14ae7d62844698c0581b6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    },
+    {
+      "id": "call_2968cfb58e39417690a806e8",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c96675c32c984b0390c28395",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me look for combinations. Receipt 15100000. Invoices gross: 45630600, 38916400, 42680600, 35848400, 15918200. These are large. Receipt 15100000 is smaller than any individual invoice. So partial payment or combination? Hmm, \"no combination of C17's open invoices nets to 15100000\". Maybe net = gross - tds per invoice, but sum of multiple invoices would be much larger. Wait 15100000 is ₹1,51,000. Small. All invoices are much bigger. So this is a part payment? Or maybe the net amounts... Let me compute solveAllocation anyway.\n\nActually wait, 15100000 paise = 151,000 rupees. Invoices gross are in paise: 45630600 = 456,306 rupees. So receipt is smaller than each. So no combination of these full invoices nets to 151,000. Hmm.\n\nMaybe there are other invoices? listOpenInvoices only these 5. Let me reconsider. Maybe receipt is a sum of smaller pieces? But solveAllocation works over chosen invoices fully.\n\nLet me get statement rows around the date, and emails."
+}

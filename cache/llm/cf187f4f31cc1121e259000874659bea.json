@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_756dfa72f8f640ae8faae5af",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\"]}"
+      }
+    },
+    {
+      "id": "call_512b3cff00164f92ad58d205",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1106\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Still empty. So no statement rows to cite at all. solveAllocation infeasible. Certificate lines don't match receipt. Email is a different payment.\n\nThus giveUp.\n\nActually, wait. Let me reconsider whether proposeMatch could be appropriate with an \"exact combination\" not requiring full invoice? The rules say receipt settles invoices; fixedTds pins an invoice's TDS. solveAllocation returns infeasible for both open invoices. Could a single invoice be settled? Let's test single invoice allocations maybe irrelevant—solveAllocation with both covers subsets? The tool \"Exact allocation over chosen open invoices\" likely tries subsets including each individually. It returned infeasible, meaning no subset works. Let me verify by testing single invoices to be thorough? If solveAllocation over both includes subsets, then it's already covered. But maybe it requires all chosen invoices to be used. Let me test each individually. Two calls, cheap. Step 3."
+}

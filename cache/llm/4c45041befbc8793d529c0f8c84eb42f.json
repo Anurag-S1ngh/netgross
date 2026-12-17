@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Indus Health Services India Private Limited",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-04",
+    "amount_paise": 11100000,
+    "mode": "RTGS",
+    "reference": "YESBR52026090495841026"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1342",
+      "invoice_no": "INV-2026-1342",
+      "gross_paise": 39081600,
+      "tds_paise": 3312000,
+      "tds_rate_bps": null,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 11100000,
+      "other_deductions": [],
+      "quote": "| INV-2026-1342 | Rs. 390816 | 1027 | Rs. 33120 | Rs. 111000 |"
+    }
+  ],
+  "stated_total_paise": 11100000,
+  "instructions_found": []
+}

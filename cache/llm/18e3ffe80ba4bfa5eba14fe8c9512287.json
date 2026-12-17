@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ecf2043d94c44eefbca3125d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The statement rows are empty though. Certificate lines: there is a row dated 2026-03-01 (quarter Q4 FY2025-26) for tds 600000 section 194-I. But the instructions say strongest evidence is a TDS row in statements (26AS/Form 168). However getStatementRows returned empty for the full range. Hmm.\n\nCertificate lines aren't \"statement rows.\" The rule says only proposeMatch if you cite statement rows AND those rows leave exactly one exact combination. But there are no statement rows. Hmm, but maybe statement rows require narrower date window? I queried 2026-01-01 to 2026-06-30, nothing. Perhaps the tool only returns unlinked rows for the customer's TAN within window. Maybe date range must be around payment date but wider. We got nothing. Let me try querying around the certificate dates, e.g., 2026-03-01. Actually maybe the statement rows exist at a different date. Let me try a broad range 2025-04-01 to 2027-03-31."
+}

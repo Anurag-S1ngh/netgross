@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_a1e4ab3990b04d65bea70a65",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1024\",\"INV-2026-1075\",\"INV-2026-1131\",\"INV-2026-1178\",\"INV-2026-1180\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt amount 22,200,000. Invoice 1075 gross 38,916,400. If TDS 778,300 then net 38,138,100, not 22,200,000. Hmm. Receipt narration mentions INV 1075 but amount doesn't match. Let me solve allocations.\n\nLet me try solveAllocation with all invoices."
+}

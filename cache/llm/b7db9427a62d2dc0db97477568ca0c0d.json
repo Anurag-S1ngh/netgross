@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Ganga Textiles Limited",
+    "pan": null,
+    "tan": "BLRK51171P"
+  },
+  "instructions_found": [],
+  "lines": [
+    {
+      "code_or_section_as_written": "1026",
+      "gross_paise": 34338000,
+      "invoice_no": "INV-2026-1160",
+      "invoice_ref_as_written": "your invoice no. 1160",
+      "net_paise": 33756000,
+      "other_deductions": [],
+      "quote": "| your invoice no. 1160 | Rs. 343380 | 1026 | Rs. 5820 | Rs. 337560 |",
+      "tds_basis": "taxable",
+      "tds_paise": 582000,
+      "tds_rate_bps": null
+    }
+  ],
+  "payment": {
+    "amount_paise": 33756000,
+    "date": "2026-04-29",
+    "mode": "RTGS",
+    "reference": "1160"
+  },
+  "stated_total_paise": 33756000
+}

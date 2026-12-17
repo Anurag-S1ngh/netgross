@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Himalaya Foods India Private Limited",
+    "tan": "BLRK59652N",
+    "pan": "GVVCH2581B"
+  },
+  "payment": {
+    "date": "2026-05-22",
+    "amount_paise": 10242800,
+    "mode": "RTGS",
+    "reference": "INDBR52026052206144989"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "1166",
+      "invoice_no": "INV-2026-1166",
+      "gross_paise": 10419400,
+      "tds_paise": 176600,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1024",
+      "net_paise": 10242800,
+      "other_deductions": [],
+      "quote": "- your invoice no. 1166: invoice gross ₹1,04,194.00; TDS u/s 1024 @2%: ₹1,766.00; net paid ₹1,02,428.00"
+    }
+  ],
+  "stated_total_paise": 10242800,
+  "instructions_found": []
+}

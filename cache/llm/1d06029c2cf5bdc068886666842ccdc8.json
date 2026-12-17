@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_891f525be0014f349ccf8ed1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_472d71024ed141d595755b5b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Interesting. Statement rows empty, certificate lines show monthly 600000 TDS on 6000000 amountPaid (rent). Receipt date 2026-03-06. There's a certificate line dated 2026-03-01, amountPaid 6000000, tds 600000. But certificates are not statement rows (citedRowIds must be statement rows). getStatementRows returned empty. Hmm.\n\nWait review says 2+ combinations of C11's open invoices fit ₹64,800.00 exactly. But listOpenInvoices gave only ONE invoice (7080000 gross, candidates 600000, 708000, 0). Only tds 600000 gives 6480000. So unique. Weird inconsistency. Maybe listOpenInvoices has pagination? Or perhaps there are invoices hidden? Let me call listOpenInvoices again maybe. Actually maybe the tool returns only invoices currently open with remaining balance? Perhaps there's another invoice paid partially? Let's re-call listOpenInvoices. Hmm.\n\nWait maybe there are multiple invoices but only one was returned because the list is small. The review reason may refer to \"2+ combinations\" from prior engine with all invoices including those already settled? But we can only allocate open invoices.\n\nLet me look at the invoice ID: INV-2026-1096, gross 7080000, tds candidates 600000. Receipt 6480000. Unique.\n\nCould there be another invoice with gross 6480000 and tds 0? listOpenInvoices would show it. It doesn't.\n\nMaybe there are invoices under different customer id? No.\n\nHmm, statement rows empty. Maybe I should query specific small window around payment dates. getStatementRows returned [] even for wide window. Could the date format be issue? It accepted fromDate/toDate. Let's try fromDate 2026-03-01 toDate 2026-03-31.\n\nAlso maybe statement rows use a different TAN? The customer tan KOLA02735J. The tool is scoped to customer's TAN. Empty means no rows.\n\nLet me reconsider: rules: \"Only call proposeMatch if you cite statement rows AND those rows leave exactly one exact combination\". There are no statement rows. Even if solveAllocation unique, cannot propose. But maybe statement rows exist if I query correctly.\n\nLet's try narrower ranges and also broad 2025-2026."
+}

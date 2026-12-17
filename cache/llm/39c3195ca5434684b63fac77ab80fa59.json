@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_72ea477310604d2bac4bc5d3",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1095\", \"INV-2026-1143\"]}"
+      }
+    }
+  ]
+}

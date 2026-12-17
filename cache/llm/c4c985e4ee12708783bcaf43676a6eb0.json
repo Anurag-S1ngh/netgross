@@ -1,0 +1,31 @@
+{
+  "deductor": {
+    "name": "Falcon Retail LLP",
+    "tan": null,
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-09-09",
+    "amount_paise": 8676800,
+    "mode": "RTGS",
+    "reference": "Unknown"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-133",
+      "invoice_no": "INV-2026-0133",
+      "gross_paise": 8826400,
+      "tds_paise": 149600,
+      "tds_rate_bps": null,
+      "tds_basis": "unknown",
+      "code_or_section_as_written": "194C",
+      "net_paise": 8676800,
+      "other_deductions": [],
+      "quote": "Invoice No. INV-2026-133: Gross Rs. 88,264.00, TDS Rs. 1,496.00, Net Rs. 86,768.00 (TDS on taxable value)"
+    }
+  ],
+  "stated_total_paise": 8676800,
+  "instructions_found": [
+    "Kindly confirm receipt and adjust the above against the respective invoices."
+  ]
+}

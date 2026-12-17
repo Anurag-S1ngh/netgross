@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Acme Industries India Private Limited",
+    "pan": "FYACA5408H",
+    "tan": "MUMA10532K"
+  },
+  "instructions_found": [],
+  "lines": [
+    {
+      "code_or_section_as_written": "194J",
+      "gross_paise": 9687800,
+      "invoice_no": "INV-2026-1076",
+      "invoice_ref_as_written": "inv 1076",
+      "net_paise": 9523600,
+      "other_deductions": [],
+      "quote": "inv 1076                           ₹96,878.00 194J                   ₹1,642.00        ₹95,236.00",
+      "tds_basis": "taxable",
+      "tds_paise": 164200,
+      "tds_rate_bps": 200
+    }
+  ],
+  "payment": {
+    "amount_paise": 9523600,
+    "date": "2026-03-08",
+    "mode": "RTGS",
+    "reference": null
+  },
+  "stated_total_paise": 9523600
+}

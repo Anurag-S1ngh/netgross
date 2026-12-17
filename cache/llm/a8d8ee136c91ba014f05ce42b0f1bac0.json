@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Everest Cloud Systems Private Limited",
+    "tan": "MUMA06962D",
+    "pan": "VEICE6147N"
+  },
+  "payment": {
+    "date": "2026-10-20",
+    "amount_paise": 25110000,
+    "mode": "RTGS",
+    "reference": "PUNBR52026102037282690"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "INV-2026-1391",
+      "invoice_no": "INV-2026-1391",
+      "gross_paise": 27435000,
+      "tds_paise": 2325000,
+      "tds_rate_bps": 1000,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "1027",
+      "net_paise": 25110000,
+      "other_deductions": [],
+      "quote": "- INV-2026-1391: gross INR 2,74,350, TDS 1027 @10% kaat ke INR 23,250, net INR 2,51,100."
+    }
+  ],
+  "stated_total_paise": 25110000,
+  "instructions_found": []
+}

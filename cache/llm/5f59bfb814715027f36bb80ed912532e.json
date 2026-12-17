@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_22afd6780d49401ea0d0ad77",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in that window. Maybe 26AS rows are dated differently, maybe around payment date in another window? We got wide Aug 15-Dec 31 and empty. Hmm maybe statement rows use date format? Or maybe rows are for Q2 but dated earlier? Wait getCertificateLines gives certificate lines. Statement rows empty maybe because rows are \"unlinked\" and quarter? Let's try broader date window e.g., 2026-01-01 to 2027-03-31. Also maybe date window uses payment date and requires narrower? Let's call broad."
+}

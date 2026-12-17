@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_50d915044f9e411e94567e82",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Empty. Maybe statement rows only exist in certain window? Let's query wide 2025-04-01 to 2026-06-30? Could be too big but try."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_8ab66bec2eee4058bee5aaea",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-08-01\",\"toDate\":\"2026-11-30\"}"
+      }
+    },
+    {
+      "id": "call_50a32350a57544e0817b9575",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "The unique solution without fixed TDS is INV-2026-1354 with TDS 4554000 (law model), cash 49183200. That alone is not enough—we need statement rows to cite. Statement rows in 2026-09-20 to 2026-10-15 returned empty. Let me look at broader windows. Perhaps the statement row is dated on invoice/payment date or earlier. Let me try a wider window around the payment date, e.g., 2026-08-01 to 2026-11-30. Also check certificates and emails.\n\nWait, but the rule: only call proposeMatch if we cite statement rows AND they leave exactly one exact combination. If no statement rows exist, we might need to giveUp. But let's search wider.\n\nLet me get statement rows with broader range and certificates."
+}

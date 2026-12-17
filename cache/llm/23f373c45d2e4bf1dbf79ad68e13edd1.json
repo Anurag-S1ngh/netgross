@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ec53857851c04a409d9f92a2",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-05-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in window 3/25–4/20. Certificate lines: dates 2026-01-01, 02-01, 03-01 (Q4 FY25-26), then 04-01, 05-01, 06-01 (Q1 26-27), etc. Each amountPaid 6000000, tds 600000, all same. No distinguishing info between INV-1001 (2026-01-01) and INV-1139 (2026-04-01).\n\nWait, the statement rows returned empty. Maybe widen window. Let me query wider range, say 2026-01-01 to 2026-04-30 or so. But we have 8 steps max; used 3. Let's query wider."
+}

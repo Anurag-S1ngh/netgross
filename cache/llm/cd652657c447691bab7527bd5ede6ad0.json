@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4b16715dbb3c4beba91d0b4b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-09-09\"}"
+      }
+    },
+    {
+      "id": "call_f90ef358bb8841ed918bad66",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-09-09\",\"toDate\":\"2027-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all? Strange. Maybe unlinked rows were available only in a window around date. Let me try 2025-04-01 to 2026-09-09, and maybe the 26AS is for FY. Also try 2026-10-01 to 2027-03-31."
+}

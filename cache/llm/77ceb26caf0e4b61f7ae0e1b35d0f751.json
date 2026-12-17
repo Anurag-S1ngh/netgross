@@ -1,0 +1,29 @@
+{
+  "deductor": {
+    "name": "Lotus Hospitality India Private Limited",
+    "tan": "AHMA48837V",
+    "pan": null
+  },
+  "payment": {
+    "date": "2026-05-17",
+    "amount_paise": 15149600,
+    "mode": "RTGS",
+    "reference": "1202"
+  },
+  "lines": [
+    {
+      "invoice_ref_as_written": "Bill No. 2026/1202",
+      "invoice_no": "INV-2026-1202",
+      "gross_paise": 15410800,
+      "tds_paise": 261200,
+      "tds_rate_bps": 200,
+      "tds_basis": "taxable",
+      "code_or_section_as_written": "194J",
+      "net_paise": 15149600,
+      "other_deductions": [],
+      "quote": "Bill No. 2026/1202: invoice gross ₹1,54,108.00; TDS u/s 194J @2% ₹2,612.00; net paid ₹1,51,496.00."
+    }
+  ],
+  "stated_total_paise": 15149600,
+  "instructions_found": []
+}

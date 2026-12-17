@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_6b8e8eb2b3164b45bad474a8",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1154\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice INV-2026-1154 gross 7080000. Cash 6480000, so TDS 600000. That fits candidate 600000. But review says 2+ combinations fit 6480000. Wait, maybe there are more open invoices. listOpenInvoices returned only one. Hmm. But the review says 2+ combinations of C24's open invoices fit. Maybe listOpenInvoices is limited? Let me solve allocation with this invoice.\n\nActually gross 7080000 - 600000 = 6480000. That's one combination. Let me solveAllocation."
+}

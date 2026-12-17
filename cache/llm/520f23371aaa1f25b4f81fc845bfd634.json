@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_8c32f7f537b84c3f962f0d78",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-12-31\"}"
+      }
+    },
+    {
+      "id": "call_4a981bf5bc8e4b2e8a875c09",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_5d9e113d45b749548858c33c",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows in that window. Let me widen the window. Also check certificates and emails.\n\nLet me think — receipt 15800000. Statement rows empty for May-June. Maybe TDS deducted earlier or income year different. Let me get wider date window and certificates/emails."
+}

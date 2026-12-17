@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_4cdac37f39b7428a8e7f1821",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-01\",\"toDate\":\"2026-04-15\"}"
+      }
+    },
+    {
+      "id": "call_50dc4f36f46e4748b3181f0c",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_19bcbe4ec21148788b0f309d",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice: INV-2026-1005 gross 22691400. Receipt 14006800. Let's compute net possibilities: 22691400 - tds.\n- tds 384600 -> 22306800\n- tds 453828 -> 22237572\n- tds 453800 -> 22237600\n- tds 0 -> 22691400\n\nNone equals 14006800. So no exact combination. Hmm. Maybe part payment or other deduction. Wait solveAllocation only over open invoices. Only one invoice.\n\nLet's check statement rows around receipt date and certificate lines and emails. Also maybe solveAllocation with fixed tds to see. But there's only one invoice so any combination must be this invoice, which doesn't match. Unless partial? Let's gather evidence.\n\nStatement window around date."
+}
