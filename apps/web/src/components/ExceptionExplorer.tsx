@@ -51,7 +51,7 @@ export function ExceptionExplorer({ exceptions, initialType }: { exceptions: Dem
           </button>
         ))}
       </div>
-      <p className="muted" aria-live="polite" style={{ marginBottom: 14 }}>
+      <p className="results-line" aria-live="polite">
         Showing {num(filtered.length)} of {num(exceptions.length)} exceptions · total value {inr(total)}
       </p>
 

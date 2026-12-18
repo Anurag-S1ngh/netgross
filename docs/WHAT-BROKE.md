@@ -94,7 +94,18 @@ Real incidents logged while building NetGross. Numbers are from the synthetic ev
 - Sign-up with an undeliverable fake domain was rejected (`This address cannot receive email`) — expected email-deliverability validation, not a bug; real domains or social login work. Automated sign-in tests used temporary verified WorkOS users, which were deleted afterwards.
 - Confirmed: unauth `/` redirects through `/auth/callback` to AuthKit; signed-in session cookie is `httpOnly` and `Secure` on Vercel; `/invoices` and invoice pages require session; `/netgross-pitch.mp4` stays public (200) and `/api/razorpay/webhook` stays signature-only (405 GET, not an auth redirect); `next build` still succeeds with no WorkOS env vars (pages are dynamic), so CI is unaffected. Re-ran axe on the signed-in production desk: 0 violations, keyboard approval reaches the button in 38 Tabs.
 
-## 15. Still open (honest list)
+
+## 15. Panacea-inspired redesign: centered header, long invoice pill, cramped tables
+
+**Broke after rebuilding the desk around the withpanacea.com language** (warm cream `#FCF6EF`, espresso `#2B180A`, self-hosted Halant display + Geist UI, beige pill labels, rounded cards, CSS sunrise + dot-matrix hero, navy aurora glass stats):
+
+- **Centered header clipped the last nav item.** With a 3-column header (nav left, 32px serif wordmark center, auth right), the 6-link nav (~514px) overflowed its half column (~472px) and "Invoices" rendered as "Ir". Fixed by tightening nav type/gap (14px, 15px gap) and collapsing the header to brand + auth on row 1 with centered nav on row 2 at `≤1180px`; below 640px the nav wraps to two centered rows instead of scrolling off-screen.
+- **Long invoice meta pill caused a 15px mobile overflow.** The "Customer · credited date" pill is `white-space: nowrap` and reached 389px+16px margin at 390px on the invoice audit page. Fix: `.invoice-title .pill-label { max-width:100%; white-space:normal; overflow-wrap:anywhere; border-radius:14px }`; all four pages now measure 0px overflow at 390px.
+- **Auto-laid-out tables crushed identifiers.** Invoice IDs broke across three lines ("INV-/2026-/1001") and deductor names stacked one word per line. Added dedicated `invoices-table` / `deductors-table` density rules (13px/12.5px mono figures, compact 10–11px cell padding, 980–1010px min-width, non-wrapping invoice ID/date columns, 230px first column). Both fit inside the 1132px content width on desktop and scroll inside their focusable `.table-scroll` containers on smaller screens.
+- **Fonts and art kept local.** Halant via `@fontsource/halant` (400/500) and Geist/Geist Mono via `geist`; the hero gradient, dot matrix, noise and aurora are pure CSS/SVG — no runtime third-party image or font requests. Auth (WorkOS AuthKit), data, approvals, keyboard flow and `next build` without secrets remain unchanged.
+- **Re-verified:** axe-core 0 violations on 4 signed-in pages, 0px mobile overflow on all 4, keyboard-only approval reached in 41 Tabs with visible focus and persisted across reload; `check-types` clean; build passes. (A11y tab count rose from 38 to 41 because the redesigned hero/banner add call-to-action links before the exception list.)
+
+## 16. Still open (honest list)
 
 - **Stress degradation:** at 10× volume the rules-only close rate drops to 6.2% (precision 100%, ₹0 wrongly cleared) because most narrations carry no invoice reference and customers have ~10× more open invoices; 2,211 receipts went to review, 1,452 of them hitting the ">16 open invoices and no reference" safety cap. Not fixed by loosening caps — next step is richer reference extraction.
 - **No live Razorpay test-mode run:** test keys were not present; the client is mocked/fixture-tested and Settlement Recon shape is doc-verified only.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InvoiceExplorer, type InvoiceRow } from "@/components/InvoiceExplorer";
 import { demo } from "@/lib/demo";
 
@@ -17,22 +18,16 @@ export default function InvoicesPage() {
     exceptionCount: i.exceptionIds.length,
   }));
   return (
-    <div className="wrap">
-      <div className="section">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">Synthetic demo · {demo.invoices.length} invoices</p>
-            <h1 style={{ fontSize: "clamp(2rem, 3.6vw, 2.8rem)" }}>Invoices</h1>
-            <p className="lede" style={{ marginTop: 10 }}>
-              Open any invoice to see its equation, TDS position, exceptions, drafts and full audit trail.
-            </p>
-          </div>
-          <a className="btn btn-secondary" href="/#overview">
-            Back to overview
-          </a>
-        </div>
-        <InvoiceExplorer rows={rows} />
-      </div>
+    <div className="wrap page-head">
+      <span className="pill-label">Synthetic demo · {demo.invoices.length} invoices</span>
+      <h1>Invoices</h1>
+      <p className="page-lede">
+        Open any invoice to see its equation, TDS position, exceptions, drafts and full audit trail.
+      </p>
+      <Link className="btn btn-soft btn-small" href="/#overview">
+        Back to overview
+      </Link>
+      <InvoiceExplorer rows={rows} />
     </div>
   );
 }

@@ -100,7 +100,12 @@ export function ApprovalQueue({ drafts }: { drafts: DemoDraft[] }) {
           const state = decisions[d.id];
           const meta = [d.customerName, d.to ? `to ${d.to}` : "internal note"].filter(Boolean).join(" · ");
           return (
-            <article className="draft-card" key={d.id} data-status={state ?? "pending"} aria-labelledby={`draft-${d.id}-title`}>
+            <article
+              className={`draft-card${d.kind === "certificate_request" ? " is-featured" : ""}`}
+              key={d.id}
+              data-status={state ?? "pending"}
+              aria-labelledby={`draft-${d.id}-title`}
+            >
               <div className="draft-top">
                 <div className="draft-title">
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>

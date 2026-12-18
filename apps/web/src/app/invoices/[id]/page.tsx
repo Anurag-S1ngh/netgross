@@ -37,36 +37,35 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
       : `${inr(invoice.deducted)}${invoice.deductedFrom ? ` · via ${DEDUCTED_FROM_LABELS[invoice.deductedFrom]}` : ""}`;
 
   return (
-    <div className="wrap">
+    <div className="wrap invoice-page">
       <Link className="back-link" href="/invoices">
         ← All invoices
       </Link>
-      <div className="invoice-head">
+      <header className="invoice-head">
         <div className="invoice-title">
-          <p className="eyebrow">
+          <span className="pill-label">
             {invoice.customerName} · credited {invoice.date}
-          </p>
-          <h1 style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>{invoice.id}</h1>
-          <p className="lede">
+          </span>
+          <h1>{invoice.id}</h1>
+          <p className="page-lede">
             {NATURE_LABELS[invoice.nature] ?? invoice.nature} — {invoice.description}
           </p>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
+        <div className="invoice-status">
           <span className={`chip ${statusChip(invoice.status)}`}>{STATUS_LABELS[invoice.status] ?? invoice.status}</span>
-          <span className="muted mono">{invoice.act}</span>
+          <span className="mono">{invoice.act}</span>
         </div>
-      </div>
+      </header>
 
-      <div className="section stack">
-        <section className="card" aria-labelledby="invoice-equation">
-          <div className="section-head" style={{ marginBottom: 12 }}>
-            <div>
-              <h2 id="invoice-equation">Invoice equation</h2>
-              <p className="muted">
-                Gross invoice = cash received + TDS credit proven in 26AS / Form 168 + open balance. All amounts are integer
-                paise.
-              </p>
-            </div>
+      <div className="invoice-sections">
+        <section className="surface-card" aria-labelledby="invoice-equation">
+          <div className="surface-head">
+            <span className="pill-label">The equation</span>
+            <h2 id="invoice-equation">Invoice equation</h2>
+            <p>
+              Gross invoice = cash received + TDS credit proven in 26AS / Form 168 + open balance. All amounts are integer
+              paise.
+            </p>
           </div>
           <Waterfall
             gross={invoice.gross}
@@ -78,8 +77,8 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
         </section>
 
         <div className="detail-grid">
-          <section className="card" aria-labelledby="tds-position">
-            <h2 id="tds-position" style={{ fontSize: "1.4rem", marginBottom: 12 }}>
+          <section className="surface-card" aria-labelledby="tds-position">
+            <h2 id="tds-position" className="surface-title">
               TDS position
             </h2>
             <dl className="kv">
@@ -99,15 +98,16 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
               <dd className="mono">{invoice.duplicateRowIds.length ? invoice.duplicateRowIds.join(", ") : "—"}</dd>
               <dt>Taxable value / GST</dt>
               <dd className="mono">
-                {inr(invoice.taxable)} + {inr(invoice.gst)} {invoice.gstShownSeparately ? "(GST shown separately)" : "(GST not shown separately)"}
+                {inr(invoice.taxable)} + {inr(invoice.gst)}{" "}
+                {invoice.gstShownSeparately ? "(GST shown separately)" : "(GST not shown separately)"}
               </dd>
               <dt>PO number</dt>
               <dd className="mono">{invoice.poNumber ?? "—"}</dd>
             </dl>
           </section>
 
-          <section className="card" aria-labelledby="matched-receipts">
-            <h2 id="matched-receipts" style={{ fontSize: "1.4rem", marginBottom: 12 }}>
+          <section className="surface-card" aria-labelledby="matched-receipts">
+            <h2 id="matched-receipts" className="surface-title">
               Matched receipts
             </h2>
             {invoice.receipts.length === 0 ? (
@@ -133,9 +133,9 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
           </section>
         </div>
 
-        <section className="card" aria-labelledby="invoice-exceptions">
-          <h2 id="invoice-exceptions" style={{ fontSize: "1.4rem", marginBottom: 12 }}>
-            Exceptions on this invoice ({exceptions.length})
+        <section className="surface-card" aria-labelledby="invoice-exceptions">
+          <h2 id="invoice-exceptions" className="surface-title">
+            Exceptions on this invoice <span className="title-count">{exceptions.length}</span>
           </h2>
           {exceptions.length === 0 ? (
             <p className="muted">No exceptions on this invoice.</p>
@@ -165,9 +165,9 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
           )}
         </section>
 
-        <section className="card" aria-labelledby="invoice-drafts">
-          <h2 id="invoice-drafts" style={{ fontSize: "1.4rem", marginBottom: 12 }}>
-            Drafts for this invoice ({drafts.length})
+        <section className="surface-card" aria-labelledby="invoice-drafts">
+          <h2 id="invoice-drafts" className="surface-title">
+            Drafts for this invoice <span className="title-count">{drafts.length}</span>
           </h2>
           {drafts.length === 0 ? (
             <p className="muted">No follow-up draft for this invoice.</p>
@@ -195,13 +195,16 @@ export default async function InvoiceDetailPage({ params }: { params: Params }) 
           )}
         </section>
 
-        <section className="card" aria-labelledby="audit-trail">
-          <h2 id="audit-trail" style={{ fontSize: "1.4rem", marginBottom: 6 }}>
-            Audit trail
-          </h2>
-          <p className="muted" style={{ marginBottom: 14 }}>
-            Every decision that produced or checked this invoice&apos;s numbers, with its inputs hash. {invoice.audit.length} entries.
-          </p>
+        <section className="surface-card" aria-labelledby="audit-trail">
+          <div className="surface-head">
+            <h2 id="audit-trail" className="surface-title">
+              Audit trail
+            </h2>
+            <p>
+              Every decision that produced or checked this invoice&apos;s numbers, with its inputs hash. {invoice.audit.length}{" "}
+              entries.
+            </p>
+          </div>
           {invoice.audit.length === 0 ? (
             <p className="muted">No decisions recorded for this invoice.</p>
           ) : (

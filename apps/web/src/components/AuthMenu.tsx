@@ -30,7 +30,7 @@ export function AuthMenu() {
         {user.email ?? name}
       </span>
       <form action={signOutAction}>
-        <button type="submit" className="btn btn-secondary btn-small">
+        <button type="submit" className="btn btn-primary btn-small">
           Sign out
         </button>
       </form>

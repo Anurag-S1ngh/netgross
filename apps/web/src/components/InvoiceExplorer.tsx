@@ -75,11 +75,11 @@ export function InvoiceExplorer({ rows }: { rows: InvoiceRow[] }) {
           ))}
         </div>
       </div>
-      <p className="muted" aria-live="polite" style={{ marginBottom: 12 }}>
+      <p className="results-line" aria-live="polite">
         Showing {visible.length} of {filtered.length} invoices ({rows.length} total)
       </p>
       <div className="table-scroll" tabIndex={0} role="region" aria-label="Invoice list, scroll horizontally if needed">
-        <table className="data">
+        <table className="data invoices-table">
           <caption>Every invoice is proved as gross = cash received + TDS credit proven + open balance.</caption>
           <thead>
             <tr>

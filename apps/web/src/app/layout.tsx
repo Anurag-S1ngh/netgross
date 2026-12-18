@@ -1,5 +1,9 @@
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { withAuth } from "@workos-inc/authkit-nextjs";
+import "@fontsource/halant/400.css";
+import "@fontsource/halant/500.css";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -23,54 +27,47 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const { accessToken: _accessToken, ...initialAuth } = auth;
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <AuthKitProvider initialAuth={initialAuth}>
-        <header className="site-header">
-          <div className="wrap header-inner">
-            <Link className="brand" href="/">
-              <span className="brand-mark" aria-hidden="true">
-                NG
-              </span>
-              <span className="brand-text">
-                <span className="brand-name">NetGross</span>
-                <span className="brand-sub">TDS reconciliation desk</span>
-              </span>
-            </Link>
-            <div className="header-right">
+          <header className="site-header">
+            <div className="wrap header-inner">
               <nav className="site-nav" aria-label="Primary">
                 <Link href="/#overview">Overview</Link>
                 <Link href="/#exceptions">Exceptions</Link>
-                <Link href="/#approvals">
-                  Approvals <span className="nav-pill">{demo.drafts.length}</span>
-                </Link>
+                <Link href="/#approvals">Approvals</Link>
                 <Link href="/#deductors">Deductors</Link>
                 <Link href="/#quarters">Quarter view</Link>
                 <Link href="/invoices">Invoices</Link>
               </nav>
-              <AuthMenu />
+              <Link className="brand" href="/" aria-label="NetGross — TDS reconciliation desk">
+                NetGross
+              </Link>
+              <div className="header-right">
+                <AuthMenu />
+              </div>
             </div>
-          </div>
-        </header>
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <footer className="site-footer">
-          <div className="wrap footer-inner">
-            <p>
-              <strong>Synthetic demo.</strong> Every name, invoice, receipt, email and ID is fictional (seed 1). No real
-              taxpayer data is present. PANs are masked in the UI, logs and agent responses. Sign-in is handled by WorkOS
-              AuthKit.
-            </p>
-            <p className="footer-meta">
-              Merchant: {demo.merchant.name} · PAN {demo.merchant.panMasked} · as of {demo.asOf} ·{" "}
-              <a href="/netgross-pitch.mp4">5-minute pitch video</a>
-            </p>
-          </div>
-        </footer>
+          </header>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <footer className="site-footer">
+            <div className="wrap footer-inner">
+              <p className="footer-brand">NetGross</p>
+              <p>
+                <strong>Synthetic demo.</strong> Every name, invoice, receipt, email and ID is fictional (seed 1). No real
+                taxpayer data is present. PANs are masked in the UI, logs and agent responses. Sign-in is handled by WorkOS
+                AuthKit.
+              </p>
+              <p className="footer-meta">
+                {demo.merchant.name} · PAN {demo.merchant.panMasked} · as of {demo.asOf} ·{" "}
+                <a href="/netgross-pitch.mp4">5-minute pitch video</a>
+              </p>
+            </div>
+          </footer>
         </AuthKitProvider>
       </body>
     </html>
