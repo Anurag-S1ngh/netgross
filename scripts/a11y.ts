@@ -1,7 +1,11 @@
 /**
  * Accessibility + gate check for the review desk (runs against a local production server).
  *
- *   BASE_URL=http://127.0.0.1:3217 bun scripts/a11y.ts
+ *   BASE_URL=https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app \
+ *     A11Y_EMAIL=... A11Y_PASSWORD=... bun scripts/a11y.ts
+ *
+ * The desk is protected by WorkOS AuthKit; the script signs in once through the hosted page and
+ * reuses the sealed session cookie (storageState) for every page/viewport check.
  *
  * Checks:
  *  - axe-core 0 violations on the home, filtered exception queue, invoice list and an invoice audit page
@@ -13,7 +17,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { chromium, type Page } from "playwright-core";
+import { type BrowserContext, chromium, type Page } from "playwright-core";
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -52,10 +56,36 @@ const failures: string[] = [];
 const axeSummary: string[] = [];
 const lines: string[] = [];
 
+// Authenticate once through WorkOS AuthKit hosted sign-in; reuse the session cookie afterwards.
+const authEmail = process.env.A11Y_EMAIL;
+const authPassword = process.env.A11Y_PASSWORD;
+if (!(authEmail && authPassword)) {
+  throw new Error("A11Y_EMAIL and A11Y_PASSWORD are required: the review desk is protected by WorkOS AuthKit.");
+}
+let storageState: Awaited<ReturnType<BrowserContext["storageState"]>>;
+{
+  const loginContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const loginPage = await loginContext.newPage();
+  await loginPage.goto(`${BASE}/`, { waitUntil: "load" });
+  if (/authkit\.app|workos\.com/.test(loginPage.url())) {
+    await loginPage.locator('input[type="email"]').first().fill(authEmail);
+    await loginPage.getByRole("button", { name: /Continue with email/i }).click();
+    await loginPage.waitForURL(/\/password/, { timeout: 30000 });
+    await loginPage.locator('input[type="password"]').fill(authPassword);
+    await loginPage.getByRole("button", { name: /^Sign in$/ }).click();
+  }
+  await loginPage.waitForURL((u) => u.origin === new URL(BASE).origin, { timeout: 30000 });
+  await loginPage.waitForSelector("h1");
+  storageState = await loginContext.storageState();
+  await loginContext.close();
+  lines.push("Signed in through WorkOS AuthKit hosted page; session cookie stored httpOnly");
+}
+const newContext = (viewport: { width: number; height: number }) => browser.newContext({ viewport, storageState });
+
 try {
   /* axe on each page (fresh context each time) */
   for (const p of PAGES) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await newContext({ width: 1280, height: 900 });
     const page = await context.newPage();
     await page.goto(`${BASE}${p.path}`, { waitUntil: "load" });
     await page.waitForSelector("h1");
@@ -75,7 +105,7 @@ try {
 
   /* mobile overflow check */
   for (const p of PAGES) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const context = await newContext({ width: 390, height: 844 });
     const page = await context.newPage();
     await page.goto(`${BASE}${p.path}`, { waitUntil: "load" });
     await page.waitForSelector("h1");
@@ -88,11 +118,15 @@ try {
   }
 
   /* landing gate + keyboard-only approval flow */
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await newContext({ width: 1280, height: 900 });
   const page = await context.newPage();
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   await page.waitForSelector("h1");
   const bodyText = await page.evaluate(() => document.body.innerText);
+  lines.push(`Signed-in user email shown in header: ${bodyText.includes(authEmail)}`);
+  if (!bodyText.includes(authEmail)) {
+    failures.push("Signed-in user email is not shown in the header");
+  }
   for (const needle of ["Deducted, not deposited", "₹1,20,295.00", "Approve", "Certificate request"]) {
     if (!bodyText.includes(needle)) {
       failures.push(`Landing page is missing expected text: ${needle}`);

@@ -84,7 +84,17 @@ Real incidents logged while building NetGross. Numbers are from the synthetic ev
 
 **Fixed:** Excluded `test` from `apps/web/tsconfig.json` (tests still run under `bun test`). The redeploy succeeded; production project `netgross` is live at <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/>. Production initially redirected to Vercel SSO; SSO protection was disabled for this demo project so reviewers can open it.
 
-## 13. Still open (honest list)
+
+## 14. WorkOS login: test IdP detour, stale sign-out redirect, and fake-domain sign-up
+
+**Broke while adding production auth:**
+
+- The WorkOS environment we wired in (reused from another local project, with API key, client ID and a fresh cookie password) initially sent `example.com` emails to its staging **test IdP**, which redirects to `dashboard.workos.com` and needs a WorkOS dashboard login. Testing with a normal domain (`netgross-demo.dev`) reached the real **email + password** page, and the hosted page also exposes working Google/Microsoft/GitHub/Apple buttons (Google redirects to `accounts.google.com`).
+- Sign-out landed on the other project's URL (`orca-server-live-…workers.dev`) because the shared WorkOS environment's default sign-out URI points there and our origin wasn't allowed. **Fixed** by registering `http://localhost:3217/` and the production origin via `POST /user_management/logout_uris`; `signOut({ returnTo: origin + "/" })` now returns to NetGross (which immediately redirects to AuthKit sign-in). Redirect URIs were registered the same way (`POST /user_management/redirect_uris`).
+- Sign-up with an undeliverable fake domain was rejected (`This address cannot receive email`) — expected email-deliverability validation, not a bug; real domains or social login work. Automated sign-in tests used temporary verified WorkOS users, which were deleted afterwards.
+- Confirmed: unauth `/` redirects through `/auth/callback` to AuthKit; signed-in session cookie is `httpOnly` and `Secure` on Vercel; `/invoices` and invoice pages require session; `/netgross-pitch.mp4` stays public (200) and `/api/razorpay/webhook` stays signature-only (405 GET, not an auth redirect); `next build` still succeeds with no WorkOS env vars (pages are dynamic), so CI is unaffected. Re-ran axe on the signed-in production desk: 0 violations, keyboard approval reaches the button in 38 Tabs.
+
+## 15. Still open (honest list)
 
 - **Stress degradation:** at 10× volume the rules-only close rate drops to 6.2% (precision 100%, ₹0 wrongly cleared) because most narrations carry no invoice reference and customers have ~10× more open invoices; 2,211 receipts went to review, 1,452 of them hitting the ">16 open invoices and no reference" safety cap. Not fixed by loosening caps — next step is richer reference extraction.
 - **No live Razorpay test-mode run:** test keys were not present; the client is mocked/fixture-tested and Settlement Recon shape is doc-verified only.

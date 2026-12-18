@@ -138,11 +138,43 @@ a:hover {
   letter-spacing: 0.02em;
 }
 
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 6px;
   align-items: center;
+}
+
+.auth-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-menu form {
+  margin: 0;
+}
+
+.auth-user {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.auth-status {
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .site-nav a {
