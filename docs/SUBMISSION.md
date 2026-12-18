@@ -13,7 +13,7 @@ Form (reopened on a rolling basis as of Dec 2026): <https://forms.gle/d9r2gvxp8c
 | Architecture | **Done** | `docs/ARCHITECTURE.md` (diagram, verifier rules, data flow) |
 | What broke & how fixed | **Done** | `docs/WHAT-BROKE.md` (13 incidents with numbers) |
 | Scorecard / stress / a11y evidence | **Done** | `docs/scorecard.md`, `docs/stress.md`, `docs/a11y.md`, `docs/perf.md` |
-| 5-minute pitch video | **To record** | Script + shot list in `docs/PITCH.md`; upload and paste link |
+| 5-minute pitch video | **Done (auto-narrated screencast)** | <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/netgross-pitch.mp4> · 5:01 · `docs/netgross-pitch.mp4` · script in `docs/PITCH.md` (re-record with your own voice if preferred) |
 | Buildathon form | **To submit** | Use copy below; enter your own personal/college details |
 
 ## Copy for the form
@@ -40,12 +40,12 @@ Bun, TypeScript, Next.js 16 / React 19, exact DP + HiGHS MILP (WASM), DeepSeek V
 
 - GitHub: <https://github.com/Anurag-S1ngh/netgross>
 - Live demo: <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/>
-- Video: _(paste after uploading the recording)_
+- Video: <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/netgross-pitch.mp4>
 - Scorecard: `docs/scorecard.md` in repo
 
 ## Before submitting
 
-- [ ] Upload the pitch video and add its link.
+- [x] Pitch video generated and hosted on the live desk (`/netgross-pitch.mp4`, 5:01, 6.6 MB).
 - [ ] Confirm GitHub repo is public and visible while logged out.
 - [ ] Confirm live desk opens while logged out (Vercel SSO is disabled for project `netgross`).
 - [ ] Fill personal details (name, email, college, graduation year 2027–2029 if applicable, team details) — not stored in this repo.

@@ -53,7 +53,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               taxpayer data is present. PANs are masked in the UI, logs and agent responses.
             </p>
             <p className="footer-meta">
-              Merchant: {demo.merchant.name} · PAN {demo.merchant.panMasked} · as of {demo.asOf}
+              Merchant: {demo.merchant.name} · PAN {demo.merchant.panMasked} · as of {demo.asOf} ·{" "}
+              <a href="/netgross-pitch.mp4">5-minute pitch video</a>
             </p>
           </div>
         </footer>

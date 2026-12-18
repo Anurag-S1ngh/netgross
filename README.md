@@ -8,7 +8,7 @@ gross invoice = cash received + TDS credit proven in old AIS/26AS or Form 168 + 
 
 and explains every rupee that does not add up. Built for **Razorpay AI Buildathon — Track 04: AI Finance Controller**.
 
-**Live demo (synthetic data, masked PANs):** <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/>
+**Live demo (synthetic data, masked PANs):** <https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/> · **[5-minute pitch video](https://netgross-anuragsingh2313-gmailcoms-projects.vercel.app/netgross-pitch.mp4)**
 
 > A reconciliation aid, not tax advice. All names, invoices, receipts, emails and IDs in the demo are synthetic (seed 1); no real taxpayer data exists in this repository.
 
@@ -156,6 +156,7 @@ Requires Bun 1.4.4. `bun install` from the repo root.
 | `bun run stress` | 10× volume, high noise, unmodelled mistakes → `docs/stress.md` (slow, ~4 min) |
 | `bun run perf` | latency and throughput measurement → `docs/perf.md` |
 | `bun run a11y` | Playwright + axe check against a running server (set `BASE_URL`) |
+| `bun scripts/pitch-video.ts` | rebuild the 5-minute pitch video (`docs/netgross-pitch.mp4` and `apps/web/public/netgross-pitch.mp4`) from the live desk |
 
 Environment: copy `.env.schema` to `.env` locally (gitignored) if you need LLM, Razorpay test keys or a webhook secret. Offline `bun run eval` needs none.
 
@@ -179,4 +180,4 @@ docs               scorecard, architecture, what-broke, a11y, stress, perf, plan
 
 - [Scorecard](docs/scorecard.md) · [Architecture](docs/ARCHITECTURE.md) · [What broke and how we fixed it](docs/WHAT-BROKE.md)
 - [Accessibility & gate check](docs/a11y.md) · [Stress run](docs/stress.md) · [Performance](docs/perf.md)
-- [Pitch script](docs/PITCH.md) · [Submission checklist](docs/SUBMISSION.md) · [TDS law verification](docs/research/tds-rules-verification.md)
+- [Pitch script](docs/PITCH.md) · [Pitch video](docs/netgross-pitch.mp4) · [Submission checklist](docs/SUBMISSION.md) · [TDS law verification](docs/research/tds-rules-verification.md)
