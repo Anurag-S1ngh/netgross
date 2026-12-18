@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_47f5111f837044ea86d554e8",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0139 (₹2,95,472.00, 2026-05-08, RTGS, narration \\\"INV 1127\\\") matches no exact combination — not even a subset — of C21 Sahyadri Power's (TAN DELD00471E) open invoices (INV-2026-1010, 1106, 1127, 1131, 1144, 1150), even allowing every listed TDS candidate (solveAllocation over the full set is infeasible; the smallest invoice net is ~₹1,67,909, and no pair sums to the receipt). amount also equals no single invoice gross minus any TDS candidate. Statement rows in 26AS/Form 168 for the customer's TAN return nothing for Apr–Jun 2026 or any window, no emails exist, and the available TDS certificates only cover the existing invoices' own deduction dates (Jan–Mar 2026) plus later quarters — none dated around 2026-05-08 and none whose paid/TDS amount ties to ₹2,95,472.00. This looks like a part payment or an advance (narration points at INV-2026-1127, gross ₹5,18,256.00, net ₹5,09,47,200 paise), but there is no statement/certificate row to prove it. A human should obtain the customer's payment advice or ledger for 2026-05-08 and a 26AS/Form 168 row for TAN DELD00471E around that date to confirm whether this is an on-account payment against INV-2026-1127 and how the balance is to be split.\"}"
+      }
+    }
+  ]
+}

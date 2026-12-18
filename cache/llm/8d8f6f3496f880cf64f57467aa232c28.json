@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_fe368b9b3aa74adaa0e9480d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2027-03-31\"}"
+      }
+    }
+  ]
+}

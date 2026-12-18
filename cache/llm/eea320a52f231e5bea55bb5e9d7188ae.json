@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_46f14cb8eb784f388676b8cd",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all? Hmm. Maybe getStatementRows only returns unlinked rows; all rows might be linked? Or maybe date window should be around the receipt date — empty. Let's try wider: entire FY."
+}

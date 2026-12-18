@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_16c1c4f15b2c4e66a80ee94d",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1128\",\"INV-2026-1182\",\"INV-2026-1208\",\"INV-2026-1237\",\"INV-2026-1246\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me solve allocations over the open invoices. Receipt amount 27639400.\n\nLet me try solveAllocation with all invoices."
+}

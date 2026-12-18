@@ -1,0 +1,21 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_f26509492fed4651890ea2ab",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-04-01\", \"toDate\": \"2026-06-30\"}"
+      }
+    },
+    {
+      "id": "call_81a3c72ba43746d58302cd9c",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

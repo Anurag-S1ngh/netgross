@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_da2593c059a14848a4668064",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0142 (₹1,93,000 on 2026-05-12, narration mentions \\\"INV 1144\\\") cannot be matched: no exact combination of C21's open invoices nets to ₹1,93,000.00 (INV-2026-1144 alone nets ₹4,37,235.84 / ₹4,37,222.84 / ₹4,37,230 depending on TDS model). No 26AS/168 statement rows exist for C21's TAN (DELD00471E) in any window (Apr–Jun, or full year), and the TDS certificate lines (certificate KXIPRNB etc.) contain no entry around 2026-05-12, no entry for 19,300,000 / ₹1,93,000, and no invoice matching this amount. A human should check the bank credit advice/remittance slip for the full remittance breakdown, confirm whether RCPT-0142 is a part payment or is net of an additional deduction (e.g. retention, penalty, or a different TDS section), and reconcile against Sahyadri Power's payment ledger for INV-2026-1144.\"}"
+      }
+    }
+  ]
+}

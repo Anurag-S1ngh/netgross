@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_58050f39e460464ea4b1bcf5",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No 26AS/Form 168 statement rows exist for TAN MUMS16925X covering this period (queried 01-Apr-2026 to 31-Dec-2026, all empty), so no admissible evidence can be cited. Exact allocation is ambiguous between two mirror solutions: {INV-2026-1208 TDS 20,50,800 + INV-2026-1237 TDS 21,19,300} and {INV-2026-1237 TDS 21,19,300 + INV-2026-1246 TDS 20,50,800}. INV-2026-1208 and INV-2026-1246 have identical gross (₹2,05,084) and identical TDS candidates, so certificate rows cannot discriminate either (Form 131/16A lines dated 2026-05-12 and 2026-06-03 both show amountPaid 20,508,400 / TDS 2,050,800). Human should check the invoice-level payment advice or the payer's remittance letter (narration mentions \\\"INV 2026 1237\\\" only), and confirm whether ₹2,05,084 was settled against the 12-May invoice or the 03-Jun invoice.\"}"
+      }
+    }
+  ]
+}

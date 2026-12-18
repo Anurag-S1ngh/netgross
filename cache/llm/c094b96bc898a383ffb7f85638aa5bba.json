@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_25c3957f42114c31ad094e04",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No exact full-settlement combination exists for RCPT-0236 (₹68,000.00 / 6,800,000 paise). solveAllocation over all 8 open invoices is infeasible, and it stays infeasible even when INV-2026-1349's TDS is pinned to 3,594,000 (the value on the 2026-08-08 certificate/TDS line). The smallest net invoice is INV-2026-1285 at ₹1,35,372.00, well above ₹68,000, so this receipt is a part payment, not a full settlement. Note: getStatementRows returned no 26AS/168 rows for any window. However, the Form 131/16A certificate lines contain a row dated 2026-08-08 (amountPaid 35,940,000? no — 35,940,000 is taxable 3,594,000? see row) with TDS 3,594,000 / section 1027 that matches INV-2026-1349 (dated 2026-08-08, taxable 3,594,000, TDS candidate 3,594,000). Human should check whether RCPT-0236 is a part-payment/advance toward INV-2026-1349 and locate the remaining receipts that, together with this one, settle it (full net = ₹3,88,152.00), or confirm another deduction explained the shortfall. Candidates: INV-2026-1349 appears the intended invoice given the same-day TDS row, but proof of full settlement is missing.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed. Even with the certificate-pinned TDS, infeasible. Give up."
+}

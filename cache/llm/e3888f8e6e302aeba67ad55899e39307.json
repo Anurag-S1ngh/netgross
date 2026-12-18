@@ -1,0 +1,30 @@
+{
+  "content": "I'll investigate this receipt. Let me gather the receipt details, open invoices, and statement rows.\n\n",
+  "tool_calls": [
+    {
+      "id": "call_8c02ffa9122a46cdb20293df",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_2b76a3d6dc3441d78d14505b",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_b30b76882b014674ab939266",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-10-16\", \"toDate\": \"2026-11-05\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me start by gathering data."
+}

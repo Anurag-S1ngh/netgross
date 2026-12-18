@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_32f8a49c82c34b9aac17d41d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-04-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_c58ed806f6814eeb89b454ae",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-04\",\"toDate\":\"2026-03-08\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt settles both open invoices with the law-model TDS. Now the key: rules say only call proposeMatch if I cite statement rows AND those rows leave exactly one exact combination. Statement rows returned empty in Feb-Apr! But certificate lines exist, not statement rows. Hmm.\n\nWait—the rule states \"The strongest evidence is a TDS row in the statements (26AS / Form 168)\". getStatementRows returned []. Maybe I queried wrong window? The receipt date is 2026-03-20. TDS rows in 26AS might be dated on payment date. Let me try narrower window around 2026-03-20 or FY ranges. Actually I already queried Feb-Apr and got []. Perhaps statement rows are only unlinked rows and these already linked? Hmm.\n\nLet me try querying around the dates of invoices and receipt, e.g., 2026-03-04 to 2026-03-20, or maybe 2025-04-01 to 2026-03-31. Let me try broader."
+}

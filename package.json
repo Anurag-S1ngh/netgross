@@ -2,11 +2,18 @@
   "name": "netgross",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "test": "bun test",
     "check-types": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/synth && tsc --noEmit -p packages/eval",
-    "eval": "bun scripts/eval.ts",
+    "eval": "bun scripts/scorecard.ts",
+    "eval:run": "bun scripts/eval.ts",
+    "ci:gate": "bun scripts/ci-gate.ts",
+    "stress": "bun scripts/stress.ts",
+    "perf": "bun scripts/perf.ts",
     "gen": "bun scripts/gen.ts"
   },
   "devDependencies": {

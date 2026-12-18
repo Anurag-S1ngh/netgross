@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_671bdb4018c3420ca81f82bf",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"fixedTds\": [{\"invoiceId\": \"INV-2026-1349\", \"tds\": 3594000}], \"invoiceIds\": [\"INV-2026-1285\", \"INV-2026-1349\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me do a final check to be thorough. The certificate line dated 2026-08-08 for amountPaid 35940000 / tds 3594000 matches INV-2026-1349. Let me verify solveAllocation with pinned TDS to confirm, and check whether any single invoice could work. But we know all nets exceed 68,000 rupees. Actually let me verify: receipt 6800000 paise; smallest invoice net ~12,600,000 paise. No combination.\n\nLet me just confirm with solveAllocation on INV-2026-1349 with fixedTds from certificate, to demonstrate.\n\nActually, I should just give up, but let me run one confirm call to be safe."
+}

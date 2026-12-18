@@ -1,0 +1,21 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_3dacb729a5d94463802c3b01",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1128\", \"INV-2026-1182\", \"INV-2026-1208\", \"INV-2026-1237\", \"INV-2026-1246\", \"INV-2026-1305\"]}"
+      }
+    },
+    {
+      "id": "call_fdb8c4e0273c4c9597af4516",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-05-01\", \"toDate\": \"2026-07-31\"}"
+      }
+    }
+  ]
+}

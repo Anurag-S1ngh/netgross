@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_1b991cc5297540a7be8e7b4d",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_68deacec79c546b3b6b4b546",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_cb2a7fde1bf8403a9a250df8",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-04-01\",\"toDate\":\"2026-09-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible with all open invoices. No statement rows in June. Maybe statement rows elsewhere. Let me check wider window and emails, certificates.\n\nNote INV-2026-1285 dated 2026-06-27, after receipt 2026-06-21 - probably irrelevant but included.\n\nLet me get emails and certificate lines. Also statement rows wider window (April-July?)."
+}

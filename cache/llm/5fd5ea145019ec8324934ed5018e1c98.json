@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ba0d3af3670a4921817cf1e9",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Infeasible with all. Maybe 1285 dated after receipt, but infeasible anyway. Hmm maybe need to consider that receipts can settle several invoices at once. Let's exclude 1285. Also maybe some invoices not in listOpenInvoices? The review said 11 invoices open, but only 7 returned. Perhaps listOpenInvoices only returns 7 because 4 already linked? Hmm.\n\nWait, maybe the receipt amount is net, and we need sum net = 22084800. Let's brute force. Let me try solve with subsets. Actually solveAllocation over chosen invoices: \"Exact allocation over chosen open invoices.\" It presumably tries to allocate receipt amount among chosen invoices. But it returned infeasible for all 7. Maybe because invoice 1285 after date isn't the issue. Let me try excluding 1285."
+}

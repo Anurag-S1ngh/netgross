@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_0a165776149247f9813ae67c",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    },
+    {
+      "id": "call_bd3cb04f30cf4396b38616b1",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-20\",\"toDate\":\"2026-04-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 21,400,000 paise = ₹214,000. Need net = gross - tds = 21,400,000.\n\nCheck invoices around date (receipt 2026-03-31). Ledger open invoices include future dated invoices (April). Let's look for combinations.\n\nConsider INV-2026-1010 gross 17511200. With tds 296800: net=17214400. Not.\nLet's solveAllocation across all to see exact combos."
+}

@@ -1,0 +1,45 @@
+{
+  "content": "I'll start by gathering the receipt details, open invoices, and related documents.",
+  "tool_calls": [
+    {
+      "id": "call_941f12952f1041359de57dc7",
+      "type": "function",
+      "function": {
+        "name": "getReceipt",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_80730400ac6549448a25565b",
+      "type": "function",
+      "function": {
+        "name": "listOpenInvoices",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_2b5a84cffc3543ee9f26107f",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-04-11\", \"toDate\": \"2026-05-01\"}"
+      }
+    },
+    {
+      "id": "call_b46e403b7cd6424f8fcac868",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_12f1a3145d914bb7b2f290b0",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_e3d35cc53e11492aaf6f6836",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\": [\"INV-2026-1001\", \"INV-2026-1139\", \"INV-2026-1287\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 6480000. Invoices gross 7080000 each. TDS candidates: 600000, 708000, 0. Cash = gross - tds. For one invoice: 7080000 - 600000 = 6480000. That matches single invoice with tds 600000. But maybe combinations of multiple invoices? Let's solveAllocation with all three and one invoice... The review says 4+ combinations fit.\n\nLet's solve allocation. Sum cash for each invoice could be 6480000 or 7080000 or 0? Each invoice settled fully? Let's run solveAllocation with all 3 invoices."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_ecfb7f505e1a410993575256",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1100\",\"INV-2026-1104\"]}"
+      }
+    },
+    {
+      "id": "call_82f4afd16c8c47cdb727a3d6",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1100\",\"INV-2026-1104\"],\"fixedTds\":[{\"invoiceId\":\"INV-2026-1100\",\"tds\":2143000},{\"invoiceId\":\"INV-2026-1104\",\"tds\":3538000}]}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows returned empty for Feb-Apr? Odd. But certificate lines show rows. Maybe statement rows require different dates or the 26AS has nothing? Let's reconsider.\n\nReceipt: 61,354,800 paise = ₹6,13,548.00 on 2026-03-20.\n\nOpen invoices: only 2 listed: INV-2026-1100 gross 25,287,400 (₹2,52,874.00), INV-2026-1104 gross 41,748,400 (₹4,17,484.00). Sum of gross = 67,035,800. Receipt 61,354,800. Difference = 5,681,000. Hmm.\n\nWait 25,287,400 + 41,748,400 = 67,035,800. Minus receipt 61,354,800 = 5,681,000. That's the total TDS if both paid. Let's check candidates: invoice 1100 has tds 2,143,000 (law), 2,528,740, 2,528,700, 428,600, 0. Invoice 1104 has 3,538,000, 4,174,840, 4,174,800, 707,600, 0.\n\nSum possibilities: 2,143,000 + 3,538,000 = 5,681,000! Exactly the difference. So both invoices paid with law TDS: 10% of taxable (21430000 → 2,143,000 and 35380000 → 3,538,000). Indeed certificate lines show for dates 2026-03-04 amountPaid 21430000 tds 2143000, and 2026-03-06 amountPaid 35380000 tds 3538000.\n\nSo the exact combination is both invoices with law TDS. Let me verify with solveAllocation and fixedTds.\n\nWait, but there might be other solutions using other tds combos. Let's solve all allocation over both invoices. Actually sum = fixed. Let me solveAllocation invoiceIds both, no fixed. Also test with fixed TDS.\n\nLet me call solveAllocation."
+}

@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_3081d94a3f23404e8ac3ce27",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-03-31\"}"
+      }
+    },
+    {
+      "id": "call_2f98087d4a5741ccaa805cd6",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_54e4630301e843f2b3e21cfa",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Receipt 10,700,000 paise. Invoices:\n\nINV-1010 gross 17,511,200. With tds candidates, net = 17,511,200 - tds:\n- 296800 -> 17,214,400\n- 350224 -> 17,160,976\n- 350200 -> 17,161,000\n- 0 -> 17,511,200\n\nINV-1106 gross 38,774,800. Net:\n- 3,286,000 -> 35,488,800\n- 3,877,480 -> 34,897,320\n- 3,877,500 -> 34,897,300\n- 657,200 -> 38,117,600\n- 0 -> 38,774,800\n\nNeither alone nets 10,700,000. Sum both too large. So no combination. Customer paid part? Maybe statement rows reveal. Let's get statement rows around date, and certificate lines and emails."
+}

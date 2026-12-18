@@ -37,7 +37,7 @@ export const reconcileWithAi = async (obs: Observed, llm: LlmClient | null, laye
     const e = await emailProposals(obs, rulesOnly, llm);
     findings = e.findings;
     proposals = e.proposals;
-    state = await reconcile(obs, { proposals });
+    state = proposals.length ? await reconcile(obs, { proposals }) : rulesOnly;
   }
   if (llm && layers.investigator) {
     const targets = state.receipts.filter((r) => r.status === "needs_review" && r.customerId !== null).map((r) => r.receiptId);

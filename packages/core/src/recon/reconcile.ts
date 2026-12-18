@@ -62,7 +62,28 @@ const addDays = (d: string, n: number): string => {
 const hash = (x: unknown): string => new Bun.CryptoHasher("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 16);
 const rs = (p: Paise) => `₹${(p / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-export type ReconcileOptions = { proposals?: readonly Proposal[] };
+export type ReconcileOptions = {
+  proposals?: readonly Proposal[];
+  /** The exact-allocation layer over open invoices (ablation switch; default on). */
+  solver?: boolean;
+};
+
+/** Confidence (basis points) attached to a verified match, by evidence tier and search size. */
+export const confidenceBps = (tier: ReceiptTier, openCount = 0): number => {
+  if (tier === "razorpay_notes" || tier === "email") {
+    return 9900;
+  }
+  if (tier === "narration_refs") {
+    return 9800;
+  }
+  if (tier === "agent") {
+    return 9600;
+  }
+  if (tier === "remaining_balance") {
+    return 9500;
+  }
+  return openCount <= 4 ? 9700 : openCount <= 8 ? 9500 : 9200;
+};
 
 export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Promise<ReconResult> => {
   const proposalsFor = new Map<string, Proposal[]>();
@@ -308,7 +329,7 @@ export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Pro
       }
       const lines: MatchLine[] = p.lines.map((l) => ({ invoiceId: l.invoiceId, cash: l.cash, tds: l.tds, rateBps: optionsFor(inv.get(l.invoiceId) as Invoice).find((o) => o.tds === l.tds)?.rateBps ?? 0, model: modelOf(inv.get(l.invoiceId) as Invoice, l.tds) }));
       applyLines(receipt, lines);
-      receipts.push({ receiptId: receipt.id, status: "matched", customerId: p.customerId, lines, tier: p.source, reason: null });
+      receipts.push({ receiptId: receipt.id, status: "matched", customerId: p.customerId, lines, tier: p.source, confidenceBps: confidenceBps(p.source), reason: null });
       for (const rid of p.citedRowIds) {
         const r = liveRows.find((x) => x.id === rid) as StatementRow;
         const target = lines.find((l) => l.tds === r.taxDeducted && !rowOfInvoice.has(l.invoiceId));
@@ -361,7 +382,7 @@ export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Pro
       if (acceptProposal(receipt, identity, fragment, evidence)) {
         return;
       }
-      receipts.push({ receiptId: receipt.id, status: "needs_review", customerId: identity.customerId, lines: [], tier: null, reason });
+      receipts.push({ receiptId: receipt.id, status: "needs_review", customerId: identity.customerId, lines: [], tier: null, confidenceBps: 0, reason });
       decide({ actor: "rule", kind: "receipt:review", subject: receipt.id, summary: reason, evidence }, { receipt, refs, identity });
     };
 
@@ -384,7 +405,7 @@ export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Pro
       customerId = identity.customerId;
     } else {
       if (!receipt.razorpay && identity.strength === "none" && fragment) {
-        receipts.push({ receiptId: receipt.id, status: "unidentified", customerId: null, lines: [], tier: null, reason: "payer matches no customer and cites no invoice" });
+        receipts.push({ receiptId: receipt.id, status: "unidentified", customerId: null, lines: [], tier: null, confidenceBps: 0, reason: "payer matches no customer and cites no invoice" });
         raise("unexplained_receipt", { receiptId: receipt.id, amount: receipt.amount, owner: "accounts_receivable", why: `credit from "${fragment}" matches no customer and cites no invoice`, evidence });
         continue;
       }
@@ -406,6 +427,11 @@ export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Pro
         }
       }
     }
+    if (!tier && opts.solver === false) {
+      review("exact invoice references did not settle this receipt (allocation solver disabled)");
+      continue;
+    }
+    let openCount = refs.length;
     if (!tier) {
       if (open.length === 0) {
         review(`no open invoice of ${c.id} fits`);
@@ -439,10 +465,11 @@ export const reconcile = async (obs: Observed, opts: ReconcileOptions = {}): Pro
         continue;
       }
       tier = a.res.solution.some((l) => paid.has(l.invoiceId)) ? "remaining_balance" : "solver_unique";
+      openCount = open.length;
       lines = a.res.solution.map((l) => ({ invoiceId: l.invoiceId, cash: l.cash, tds: l.tds, rateBps: l.rateBps, model: modelOf(inv.get(l.invoiceId) as Invoice, l.tds) }));
     }
     applyLines(receipt, lines);
-    receipts.push({ receiptId: receipt.id, status: "matched", customerId, lines, tier, reason: null });
+    receipts.push({ receiptId: receipt.id, status: "matched", customerId, lines, tier, confidenceBps: confidenceBps(tier, openCount), reason: null });
     decide(
       {
         actor: tier === "solver_unique" ? "solver" : "rule",

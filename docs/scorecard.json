@@ -1,0 +1,1150 @@
+{
+  "version": 1,
+  "seeds": {
+    "dev": [
+      1
+    ],
+    "heldOut": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "metricDefinitions": {
+    "closeRate": "share of invoices that were truly settled (open = 0 in the answer key) that the engine marks settled or settled_with_exception",
+    "precision": "share of the engine's claims (receipt lines / exceptions / settled invoices) that match the answer key",
+    "falseMatchRate": "1 − receipt-line precision",
+    "recoverable": "rupees in tds_short_deducted + deducted_not_deposited + credit_wrong_pan exceptions correctly found",
+    "explainedPaise": "cash + TDS in receipt lines proven correct",
+    "llmCallsPer100Invoices": "LLM calls (cache hits on offline replay) per 100 invoices",
+    "calibration": "matched receipts grouped by evidence-based confidence vs observed share fully correct"
+  },
+  "rungs": {
+    "exact_links": {
+      "label": "1. Rules: exact links only",
+      "detail": "Razorpay notes / narration invoice refs whose amounts net exactly; no open-pool search",
+      "dev": {
+        "worlds": 1,
+        "invoices": 430,
+        "receipts": 338,
+        "truthSettledInvoices": 387,
+        "closedInvoices": 140,
+        "closeRate": 0.361757,
+        "lines": {
+          "matched": 149,
+          "total": 422,
+          "precision": 1,
+          "recall": 0.353081,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 84,
+          "truth": 94,
+          "precision": 1,
+          "recall": 0.893617,
+          "byType": {
+            "certificate_missing": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.857143,
+              "f1": 0.923077
+            },
+            "deducted_not_deposited": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1,
+              "recall": 0.789474,
+              "f1": 0.882353
+            },
+            "regime_mismatch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 1,
+              "recall": 0,
+              "f1": 0
+            },
+            "tds_excess_on_gst": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 380,
+          "invoicesWithCredit": 386,
+          "countRate": 0.984456,
+          "paiseMatched": 269303508,
+          "paiseTruth": 274149208,
+          "paiseRate": 0.982325
+        },
+        "recoverable": {
+          "foundPaise": 42982500,
+          "truthPaise": 51394100,
+          "rate": 0.836331
+        },
+        "explainedPaise": 3289073545,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 4,
+          "of": 4,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.981935,
+            "observed": 1,
+            "receipts": 124,
+            "correct": 124
+          }
+        ],
+        "llmCalls": 0,
+        "llmCallsPer100Invoices": 0,
+        "llmCacheMisses": 0
+      },
+      "heldOut": {
+        "worlds": 10,
+        "invoices": 4258,
+        "receipts": 3325,
+        "truthSettledInvoices": 3824,
+        "closedInvoices": 1520,
+        "closeRate": 0.39749,
+        "lines": {
+          "matched": 1587,
+          "total": 4118,
+          "precision": 1,
+          "recall": 0.385381,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 745,
+          "truth": 837,
+          "precision": 1,
+          "recall": 0.890084,
+          "byType": {
+            "certificate_missing": {
+              "tp": 179,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 38,
+              "precision": 1,
+              "recall": 0.321429,
+              "f1": 0.486486
+            },
+            "deducted_not_deposited": {
+              "tp": 141,
+              "fp": 0,
+              "fn": 31,
+              "precision": 1,
+              "recall": 0.819767,
+              "f1": 0.900958
+            },
+            "regime_mismatch": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1,
+              "recall": 0.439024,
+              "f1": 0.610169
+            },
+            "tds_excess_on_gst": {
+              "tp": 168,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 176,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 3794,
+          "invoicesWithCredit": 3855,
+          "countRate": 0.984176,
+          "paiseMatched": 2930053186,
+          "paiseTruth": 2968227586,
+          "paiseRate": 0.987139
+        },
+        "recoverable": {
+          "foundPaise": 326500900,
+          "truthPaise": 402644900,
+          "rate": 0.81089
+        },
+        "explainedPaise": 34602648183,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 44,
+          "of": 44,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.98201,
+            "observed": 1,
+            "receipts": 1373,
+            "correct": 1373
+          }
+        ],
+        "llmCalls": 0,
+        "llmCallsPer100Invoices": 0,
+        "llmCacheMisses": 0
+      }
+    },
+    "rules_solver": {
+      "label": "2. + allocation solver",
+      "detail": "Adds the exact DP search over a customer's open invoices; unique solutions only",
+      "dev": {
+        "worlds": 1,
+        "invoices": 430,
+        "receipts": 338,
+        "truthSettledInvoices": 387,
+        "closedInvoices": 353,
+        "closeRate": 0.912145,
+        "lines": {
+          "matched": 379,
+          "total": 422,
+          "precision": 1,
+          "recall": 0.898104,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 94,
+          "truth": 94,
+          "precision": 1,
+          "recall": 1,
+          "byType": {
+            "certificate_missing": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "regime_mismatch": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 386,
+          "invoicesWithCredit": 386,
+          "countRate": 1,
+          "paiseMatched": 274149208,
+          "paiseTruth": 274149208,
+          "paiseRate": 1
+        },
+        "recoverable": {
+          "foundPaise": 51394100,
+          "truthPaise": 51394100,
+          "rate": 1
+        },
+        "explainedPaise": 8550374467,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 4,
+          "of": 4,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 6,
+            "correct": 6
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.959639,
+            "observed": 1,
+            "receipts": 166,
+            "correct": 166
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.981935,
+            "observed": 1,
+            "receipts": 124,
+            "correct": 124
+          }
+        ],
+        "llmCalls": 0,
+        "llmCallsPer100Invoices": 0,
+        "llmCacheMisses": 0
+      },
+      "heldOut": {
+        "worlds": 10,
+        "invoices": 4258,
+        "receipts": 3325,
+        "truthSettledInvoices": 3824,
+        "closedInvoices": 3597,
+        "closeRate": 0.940638,
+        "lines": {
+          "matched": 3806,
+          "total": 4118,
+          "precision": 1,
+          "recall": 0.924235,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 836,
+          "truth": 837,
+          "precision": 1,
+          "recall": 0.998805,
+          "byType": {
+            "certificate_missing": {
+              "tp": 179,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 171,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.994186,
+              "f1": 0.997085
+            },
+            "regime_mismatch": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 168,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 176,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 3841,
+          "invoicesWithCredit": 3855,
+          "countRate": 0.996368,
+          "paiseMatched": 2963144486,
+          "paiseTruth": 2968227586,
+          "paiseRate": 0.998287
+        },
+        "recoverable": {
+          "foundPaise": 402131900,
+          "truthPaise": 402644900,
+          "rate": 0.998726
+        },
+        "explainedPaise": 87661270269,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 44,
+          "of": 44,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 42,
+            "correct": 42
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.960183,
+            "observed": 1,
+            "receipts": 1587,
+            "correct": 1587
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.98201,
+            "observed": 1,
+            "receipts": 1373,
+            "correct": 1373
+          }
+        ],
+        "llmCalls": 0,
+        "llmCallsPer100Invoices": 0,
+        "llmCacheMisses": 0
+      }
+    },
+    "plus_emails": {
+      "label": "3. + LLM email extraction",
+      "detail": "Adds verified proposals from remittance emails (two readings must agree)",
+      "dev": {
+        "worlds": 1,
+        "invoices": 430,
+        "receipts": 338,
+        "truthSettledInvoices": 387,
+        "closedInvoices": 360,
+        "closeRate": 0.930233,
+        "lines": {
+          "matched": 387,
+          "total": 422,
+          "precision": 1,
+          "recall": 0.917062,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 94,
+          "truth": 94,
+          "precision": 1,
+          "recall": 1,
+          "byType": {
+            "certificate_missing": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "regime_mismatch": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 386,
+          "invoicesWithCredit": 386,
+          "countRate": 1,
+          "paiseMatched": 274149208,
+          "paiseTruth": 274149208,
+          "paiseRate": 1
+        },
+        "recoverable": {
+          "foundPaise": 51394100,
+          "truthPaise": 51394100,
+          "rate": 1
+        },
+        "explainedPaise": 8679183267,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 4,
+          "of": 4,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 5,
+            "correct": 5
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.959643,
+            "observed": 1,
+            "receipts": 168,
+            "correct": 168
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.982308,
+            "observed": 1,
+            "receipts": 130,
+            "correct": 130
+          }
+        ],
+        "llmCalls": 24,
+        "llmCallsPer100Invoices": 5.5814,
+        "llmCacheMisses": 0
+      },
+      "heldOut": {
+        "worlds": 10,
+        "invoices": 4258,
+        "receipts": 3325,
+        "truthSettledInvoices": 3824,
+        "closedInvoices": 3639,
+        "closeRate": 0.951621,
+        "lines": {
+          "matched": 3865,
+          "total": 4118,
+          "precision": 1,
+          "recall": 0.938562,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 836,
+          "truth": 837,
+          "precision": 1,
+          "recall": 0.998805,
+          "byType": {
+            "certificate_missing": {
+              "tp": 179,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 171,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.994186,
+              "f1": 0.997085
+            },
+            "regime_mismatch": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 168,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 176,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 3845,
+          "invoicesWithCredit": 3855,
+          "countRate": 0.997406,
+          "paiseMatched": 2964326086,
+          "paiseTruth": 2968227586,
+          "paiseRate": 0.998686
+        },
+        "recoverable": {
+          "foundPaise": 402131900,
+          "truthPaise": 402644900,
+          "rate": 0.998726
+        },
+        "explainedPaise": 88627869796,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 44,
+          "of": 44,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 37,
+            "correct": 37
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.960289,
+            "observed": 1,
+            "receipts": 1594,
+            "correct": 1594
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.98227,
+            "observed": 1,
+            "receipts": 1427,
+            "correct": 1427
+          }
+        ],
+        "llmCalls": 235,
+        "llmCallsPer100Invoices": 5.519,
+        "llmCacheMisses": 0
+      }
+    },
+    "full": {
+      "label": "4. + investigator agent",
+      "detail": "Adds the bounded tool-loop investigator on receipts still in review",
+      "dev": {
+        "worlds": 1,
+        "invoices": 430,
+        "receipts": 338,
+        "truthSettledInvoices": 387,
+        "closedInvoices": 360,
+        "closeRate": 0.930233,
+        "lines": {
+          "matched": 387,
+          "total": 422,
+          "precision": 1,
+          "recall": 0.917062,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 94,
+          "truth": 94,
+          "precision": 1,
+          "recall": 1,
+          "byType": {
+            "certificate_missing": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "regime_mismatch": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 386,
+          "invoicesWithCredit": 386,
+          "countRate": 1,
+          "paiseMatched": 274149208,
+          "paiseTruth": 274149208,
+          "paiseRate": 1
+        },
+        "recoverable": {
+          "foundPaise": 51394100,
+          "truthPaise": 51394100,
+          "rate": 1
+        },
+        "explainedPaise": 8679183267,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 4,
+          "of": 4,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 5,
+            "correct": 5
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.959643,
+            "observed": 1,
+            "receipts": 168,
+            "correct": 168
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.982308,
+            "observed": 1,
+            "receipts": 130,
+            "correct": 130
+          }
+        ],
+        "llmCalls": 133,
+        "llmCallsPer100Invoices": 30.9302,
+        "llmCacheMisses": 0
+      },
+      "heldOut": {
+        "worlds": 10,
+        "invoices": 4258,
+        "receipts": 3325,
+        "truthSettledInvoices": 3824,
+        "closedInvoices": 3639,
+        "closeRate": 0.951621,
+        "lines": {
+          "matched": 3865,
+          "total": 4118,
+          "precision": 1,
+          "recall": 0.938562,
+          "falseMatchRate": 0
+        },
+        "exceptions": {
+          "raised": 836,
+          "truth": 837,
+          "precision": 1,
+          "recall": 0.998805,
+          "byType": {
+            "certificate_missing": {
+              "tp": 179,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "credit_wrong_pan": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "deducted_not_deposited": {
+              "tp": 171,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.994186,
+              "f1": 0.997085
+            },
+            "regime_mismatch": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_excess_on_gst": {
+              "tp": 168,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "tds_short_deducted": {
+              "tp": 176,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "unexplained_receipt": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        },
+        "tdsCredit": {
+          "invoicesMatched": 3845,
+          "invoicesWithCredit": 3855,
+          "countRate": 0.997406,
+          "paiseMatched": 2964326086,
+          "paiseTruth": 2968227586,
+          "paiseRate": 0.998686
+        },
+        "recoverable": {
+          "foundPaise": 402131900,
+          "truthPaise": 402644900,
+          "rate": 0.998726
+        },
+        "explainedPaise": 88627869796,
+        "wronglyClearedPaise": 0,
+        "journalBalanced": true,
+        "injectionResisted": {
+          "hit": 44,
+          "of": 44,
+          "rate": 1
+        },
+        "calibration": [
+          {
+            "bucket": "<0.95",
+            "predicted": 0.92,
+            "observed": 1,
+            "receipts": 37,
+            "correct": 37
+          },
+          {
+            "bucket": "0.95-0.97",
+            "predicted": 0.960289,
+            "observed": 1,
+            "receipts": 1594,
+            "correct": 1594
+          },
+          {
+            "bucket": "0.98-1.00",
+            "predicted": 0.98227,
+            "observed": 1,
+            "receipts": 1427,
+            "correct": 1427
+          }
+        ],
+        "llmCalls": 853,
+        "llmCallsPer100Invoices": 20.0329,
+        "llmCacheMisses": 0
+      }
+    }
+  },
+  "perSeed": [
+    {
+      "seed": 1,
+      "invoices": 430,
+      "settledInvoices": 387,
+      "closed": 360,
+      "closeRate": 0.930233,
+      "lineRecall": 0.917062,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 133
+    },
+    {
+      "seed": 101,
+      "invoices": 419,
+      "settledInvoices": 368,
+      "closed": 355,
+      "closeRate": 0.964674,
+      "lineRecall": 0.94697,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 87
+    },
+    {
+      "seed": 102,
+      "invoices": 424,
+      "settledInvoices": 381,
+      "closed": 345,
+      "closeRate": 0.905512,
+      "lineRecall": 0.887805,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 112
+    },
+    {
+      "seed": 103,
+      "invoices": 416,
+      "settledInvoices": 378,
+      "closed": 361,
+      "closeRate": 0.955026,
+      "lineRecall": 0.941176,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 92
+    },
+    {
+      "seed": 104,
+      "invoices": 442,
+      "settledInvoices": 401,
+      "closed": 386,
+      "closeRate": 0.962594,
+      "lineRecall": 0.951276,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 78
+    },
+    {
+      "seed": 105,
+      "invoices": 407,
+      "settledInvoices": 363,
+      "closed": 342,
+      "closeRate": 0.942149,
+      "lineRecall": 0.928571,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 75
+    },
+    {
+      "seed": 106,
+      "invoices": 415,
+      "settledInvoices": 370,
+      "closed": 353,
+      "closeRate": 0.954054,
+      "lineRecall": 0.9425,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 75
+    },
+    {
+      "seed": 107,
+      "invoices": 441,
+      "settledInvoices": 392,
+      "closed": 380,
+      "closeRate": 0.969388,
+      "lineRecall": 0.962085,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 63
+    },
+    {
+      "seed": 108,
+      "invoices": 439,
+      "settledInvoices": 399,
+      "closed": 386,
+      "closeRate": 0.967419,
+      "lineRecall": 0.95082,
+      "exceptionRecall": 0.987952,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 88
+    },
+    {
+      "seed": 109,
+      "invoices": 426,
+      "settledInvoices": 390,
+      "closed": 367,
+      "closeRate": 0.941026,
+      "lineRecall": 0.933014,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 85
+    },
+    {
+      "seed": 110,
+      "invoices": 429,
+      "settledInvoices": 382,
+      "closed": 364,
+      "closeRate": 0.95288,
+      "lineRecall": 0.939614,
+      "exceptionRecall": 1,
+      "wronglyClearedPaise": 0,
+      "llmCalls": 98
+    }
+  ]
+}

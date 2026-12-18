@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_52fd81b70d2c455886450eec",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"No exact allocation exists and no statement evidence is available. Details: (1) SolveAllocation over all six open invoices (1010, 1106, 1127, 1131, 1144, 1150) returns INFEASIBLE — the smallest net receivable is INV-2026-1131 at ~₹1,67,90,928–1,68,43,200, and every invoice's gross is above ₹1,71,33,600, so ₹1,42,00,000 cannot settle any invoice in full. This looks like a part payment/advance instalment, not a TDS-variation problem. (2) getStatementRows returned zero unlinked rows across FY2025-26 through FY2026-27 (check both 20-Mar–10-May-2026 and the full-year window), so there are no 26AS/Form 168 rows I can cite. (3) Form 131/16A certificate lines (JRZKSPH) do line up with other invoices (03-Apr-2026: ₹3,78,10,000 / TDS ₹7,56,200 → INV-2026-1144; 07-Apr-2026: ₹3,12,80,000 / TDS ₹6,25,600 → INV-2026-1150), but they include an unmatched entry dated 16-Apr-2026 for amount paid ₹3,59,40,000 with TDS of ₹7,18,800 (200-1024 series, challan 21876), two days before this receipt, for which no invoice exists among C21's open list. Human should obtain from the customer the invoice/work-order allocation for the 16-Apr challan (₹3,59,40,000 / ₹7,18,800) and confirm whether ₹1,42,00,000 is an instalment against it or an advance; if it is a part payment, this receipt needs partial-settlement handling, not invoice matching.\"}"
+      }
+    }
+  ]
+}

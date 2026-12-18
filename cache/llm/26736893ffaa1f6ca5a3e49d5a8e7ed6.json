@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_100784163c1a4627ade8afb3",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me solve allocation over all open invoices. The receipt is 12100000.\n\nLet me look at invoices and candidate TDS:\n- 1010: gross 17511200, net options: 17214400 (tds 296800), 17160976, 17161000, 17511200\n- 1106: gross 38774800, net: 35488800, 34897320, 34897300, 38107600, 38774800\n- 1127: gross 51825600, net: 50947200, 50789088, 50789100, 51825600\n- 1131: gross 17133600, net: 16843200, 16790928, 16790900, 17133600\n- 1144: gross 44615800, net: 43859600, 43723484, 43723500, 44615800\n- 1150: gross 36910400, net: 36284800, 36172192, 36172200, 36910400\n\nReceipt is 12100000. Single invoices? None near. Combinations of 2+? Let me solveAllocation.\n\nLet me just call solveAllocation with all."
+}

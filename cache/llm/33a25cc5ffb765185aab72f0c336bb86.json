@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_d72139e9daae41928361be4c",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"Receipt RCPT-0025 (₹1,07,000, 2026-02-15) cannot be matched to any exact combination of C21's two open invoices: INV-2026-1010 nets to ₹1,71,609.76–₹1,75,112 and INV-2026-1106 nets to ₹3,48,97,300–₹3,87,74,800, and solveAllocation over both is infeasible. No 26AS/168 rows exist for the Jan–Mar 2026 window to anchor it. A remittance email dated 2026-02-18 mentions invoice no. 1057 (gross ₹3,47,982, TDS ₹29,490 under 194J, net ₹1,91,000) with a different UTR/amount, not this receipt. Human should check whether this is a part payment, an on-account credit, or a receipt for a different/unbilled invoice; obtain the bank remittance advice or ledger entry quoting UTR MAHBN52026021572277028 / reference MAHBN52026021572277028 and confirm which invoice or advance it settles.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Confirmed infeasible. No exact combination. Also statement rows within Jan-Mar empty. So giveUp. Mention candidates and documents: both open invoices are much larger; receipt may be part payment or relate to invoice 1057 mentioned in remittance email (not open); need remittance advice/UTR matching or ledger. Also check bank credit narration reference.\n\nCite certificate? No—rules say only proposeMatch with statement rows; giveUp short note."
+}

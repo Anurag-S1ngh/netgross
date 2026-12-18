@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e6fc0f734ddc409eaed3b8a7",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-05-31\"}"
+      }
+    },
+    {
+      "id": "call_5bd7d2199b8e43c7b464d78c",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_1ed8964db2e84f0789809fda",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two solutions: either invoice 1001 with tds 600000 or invoice 1139 with tds 600000. Need statement rows to disambiguate. The statement rows in window are empty. Let me widen the date window. TDS around payment date. Rent building, TDS maybe deducted at payment (April 7) or when credited. Let me query wider, and also look at certificate lines and emails."
+}

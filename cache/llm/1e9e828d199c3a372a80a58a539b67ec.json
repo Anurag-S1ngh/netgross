@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e255c0516b3243c99b9cc52d",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-05-01\",\"toDate\":\"2026-06-20\"}"
+      }
+    },
+    {
+      "id": "call_25d09b30766b42eaa0e3a641",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Two solutions: INV-1182 + INV-1208 or INV-1182 + INV-1246. Both TDS for 1182 = 187400, and 2080/1246 tds = 2050800 (gross_base rupee).\n\nNow investigate statement rows around 2026-06-06. Let me query statement rows. Receipt date 2026-06-06. Invoices 1208 dated 05-12 and 1246 dated 06-03. Let me look at statement rows within window. Also certificate lines and emails."
+}

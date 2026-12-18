@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_55b56e56cb8f49c4955558ff",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2025-04-01\", \"toDate\": \"2026-12-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "No statement rows at all? Try wider, maybe fiscal year? Let's try 2025-04-01 to 2026-07-31."
+}

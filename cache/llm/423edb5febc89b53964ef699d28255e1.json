@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c522544d21064058b8d2bd7d",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0115 (₹76,000, 2026-04-21, NEFT, TAN DELD00471E) has no 26AS/Form 168 statement rows in any window (2026-01-01 to 2026-06-30 returned []) and no emails. solveAllocation over all six open invoices (INV-2026-1010, -1106, -1127, -1131, -1144, -1150) is infeasible even before any fixed TDS, so this is not a full settlement of any invoice combination. The Form 131/16A certificates only corroborate earlier invoices (dated 2026-01-04 through 2026-03-24, plus later Q1/Q2 entries 2026-05-25 onward) — none dated near 2026-04-21, and one 2026-04-16 line (amountPaid 35,940,000, TDS 718,800) matches no open invoice and cannot be used as evidence. A human should check whether this ₹76,000 is a part-payment/advance against one of the open invoices, and obtain the customer's remittance advice or the 26AS/challan entry covering 2026-04-21 to identify the invoice and TDS.\"}"
+      }
+    }
+  ]
+}

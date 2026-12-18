@@ -50,6 +50,8 @@ export type ReceiptMatch = {
   customerId: string | null;
   lines: MatchLine[];
   tier: ReceiptTier | null;
+  /** Evidence-based confidence in basis points (0..10000) for a matched receipt; 0 otherwise. */
+  confidenceBps: number;
   /** Why it was left for review (ambiguous, infeasible, part payment suspected, ...). */
   reason: string | null;
 };

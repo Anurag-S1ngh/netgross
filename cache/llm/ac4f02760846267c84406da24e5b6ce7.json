@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_82709c72d3854da980d83a1f",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-01-01\",\"toDate\":\"2026-02-15\"}"
+      }
+    },
+    {
+      "id": "call_2255b06916c64215b17441ea",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_c84d7c7c9fb9449aa1a80a36",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Unique solution. But rules: \"Only call proposeMatch if you cite statement rows AND those rows leave exactly one exact combination\". We need statement rows. Let's query statement rows around the payment date. The TDS deduction for January 2026 might be deposited later, around Feb 2026. Let's query a window around 2026-01-07 and maybe later. Also getCertificateLines and emails."
+}

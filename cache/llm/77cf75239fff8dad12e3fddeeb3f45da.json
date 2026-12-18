@@ -1,0 +1,15 @@
+{
+  "content": "",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_ed8452fadc734c7c9c76bff6",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\": \"2026-01-01\", \"toDate\": \"2026-07-31\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Statement rows empty in window 2026-06-20 to 2026-07-15. Maybe wider? Let's try wider window, e.g., 2026-06-01 to 2026-08-01, or around invoice dates. Statement rows might be available in a different range. Let's query 2026-01-01 to 2026-07-31.\n\nActually the tool says \"Unlinked rows of this customer's TAN in the merchant's 26AS / Form 168 within a date window. A row dated on a payment date often shows which invoice was paid that day.\" No rows around payment. Let's broaden."
+}

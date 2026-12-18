@@ -758,16 +758,18 @@ export const renderCertificatePdf = async (cert: TdsCertificate, rng: Rng): Prom
 
   const is131 = cert.form === "131";
   const codeLabel = is131 ? "Payment code" : "Section";
-  const tdsWidth = CONTENT_W - 26 - 152 - 96 - 106;
+  // The serial column grows with the number of rows: 3-digit serials (100+) need 30pt, not 26.
+  const slWidth = Math.max(26, 12 + 6 * String(cert.lines.length).length);
+  const tdsWidth = CONTENT_W - slWidth - 152 - 96 - 106;
   const paymentColumns: Column[] = [
-    { header: "Sl.", width: 26, align: "center" },
+    { header: "Sl.", width: slWidth, align: "center" },
     { header: "Amount paid/credited (Rs.)", width: 152, align: "right" },
     { header: codeLabel, width: 96, align: "center" },
     { header: "Date of payment/credit", width: 106, align: "center" },
     { header: "TDS (Rs.)", width: tdsWidth, align: "right" },
   ];
   const depositColumns: Column[] = [
-    { header: "Sl.", width: 26, align: "center" },
+    { header: "Sl.", width: slWidth, align: "center" },
     { header: "BSR code", width: 122, align: "center" },
     { header: "Challan serial", width: 126, align: "center" },
     { header: "Amount (Rs.)", width: tdsWidth, align: "right" },

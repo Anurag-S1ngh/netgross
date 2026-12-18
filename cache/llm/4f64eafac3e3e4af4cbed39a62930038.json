@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_998eb88ac29647e5a3264e9b",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2025-12-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The statement rows returned empty in Jan 1 to Feb 15 window. Maybe statement rows need wider window? The certificate lines include one dated 2026-01-01 with amountPaid 6,000,000, tds 600,000, section 194-I (rent). Hmm certificate lines, not statement rows. Rules say cite statement rows. getStatementRows returned empty for Jan 1 - Feb 15. Maybe the statement rows are elsewhere; let's query a wider window, e.g., 2025-12-01 to 2026-04-30."
+}

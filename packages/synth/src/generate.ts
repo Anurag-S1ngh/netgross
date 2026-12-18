@@ -42,9 +42,13 @@ export type Knobs = {
   clubbing: number;
   /** Extra late-depositor customers (replacing punctual ones). */
   lateDepositors: number;
+  /** Invoice volume multiplier (1 = normal; 10 = stress). */
+  volume: number;
+  /** 0..1: share of deductions made at a rate outside every deductor model (deliberately unexplainable). */
+  unknownMistakes: number;
 };
 
-export const DEFAULT_KNOBS: Knobs = { noise: 0.3, clubbing: 1, lateDepositors: 1 };
+export const DEFAULT_KNOBS: Knobs = { noise: 0.3, clubbing: 1, lateDepositors: 1, volume: 1, unknownMistakes: 0 };
 
 export const AS_OF = "2026-11-20";
 const START = "2026-01-01";
@@ -143,6 +147,8 @@ export const generateWorld = (seed: number, knobs: Knobs = DEFAULT_KNOBS): Gener
   const rStat = root.fork("statements");
   const rDoc = root.fork("documents");
   const rNoise = root.fork("noise");
+  // Forked after every existing fork so default-seed streams do not move.
+  const rUnknown = root.fork("unknown");
 
   const planted: Planted[] = [];
   const plant = (type: PlantedType, o: Partial<Omit<Planted, "type">> & { note: string }) =>
@@ -176,7 +182,7 @@ export const generateWorld = (seed: number, knobs: Knobs = DEFAULT_KNOBS): Gener
   for (const cust of customers) {
     const p = cust.profile;
     for (let m = 1; m <= 9; m++) {
-      const n = rInv.int(p.perMonth[0], p.perMonth[1]);
+      const n = rInv.int(p.perMonth[0], p.perMonth[1]) * (knobs.volume > 1 ? knobs.volume : 1);
       for (let k = 0; k < n; k++) {
         const monthStr = pad(m, 2);
         // transition traps cluster their March invoices late in the month
@@ -319,6 +325,13 @@ export const generateWorld = (seed: number, knobs: Knobs = DEFAULT_KNOBS): Gener
     const y = custYtd(inv.customerId, inv.nature, pl.custEvent);
     pl.actual = expectedTds(toTds(inv, pl.custEvent, nature, shown), { ...y }, { panValid: true, lowerCertificate: cert }, p.rounding);
     advance(y, pl.actual, shown ? inv.taxable : inv.gross);
+    if (knobs.unknownMistakes > 0 && rUnknown.chance(knobs.unknownMistakes)) {
+      // A mistake no model in the reconciler knows: 5% flat, or the right rate on 40% of the base.
+      const odd = rUnknown.chance(0.5) ? Math.round((inv.taxable * 500) / 10_000) : Math.round((inv.taxable * pl.actual.rateBps * 0.4) / 10_000);
+      if (Math.abs(odd - pl.actual.tds) > 200 && odd > 0) {
+        pl.actual = { ...pl.actual, tds: odd, reasons: [...pl.actual.reasons, "deducted at a rate outside every modelled convention"] };
+      }
+    }
     if (cert && pl.actual.reasons.some((r) => r.startsWith("lower-deduction"))) {
       certUsedCust.set(cert.id, (certUsedCust.get(cert.id) ?? 0) + pl.actual.base);
     }

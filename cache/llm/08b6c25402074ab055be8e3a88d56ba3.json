@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_216f24f199e543dc84599d92",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Only one open invoice INV-2026-1001 with gross 7,080,000 paise. Receipt is 6,480,000. Cash = 6,480,000, so TDS = 600,000. That's one candidate (ts=600000, law model). Let's solveAllocation.\n\nWait, why review reason says 2+ combinations of C14's open invoices fit exactly? But only one open invoice listed. Maybe invoice 1001 with different TDS candidates: tds 600000 fits (7080000-6480000=600000). Only one. Hmm. Let's call solveAllocation to see."
+}

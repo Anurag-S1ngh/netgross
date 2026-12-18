@@ -18,6 +18,8 @@ const { values } = parseArgs({
     noise: { type: "string" },
     clubbing: { type: "string" },
     "late-depositors": { type: "string" },
+    volume: { type: "string" },
+    "unknown-mistakes": { type: "string" },
     "no-pdf": { type: "boolean" },
     out: { type: "string" },
   },
@@ -32,6 +34,8 @@ const knobs = {
   noise: values.noise ? Number(values.noise) : DEFAULT_KNOBS.noise,
   clubbing: values.clubbing ? Number(values.clubbing) : DEFAULT_KNOBS.clubbing,
   lateDepositors: values["late-depositors"] ? Number(values["late-depositors"]) : DEFAULT_KNOBS.lateDepositors,
+  volume: values.volume ? Number(values.volume) : DEFAULT_KNOBS.volume,
+  unknownMistakes: values["unknown-mistakes"] ? Number(values["unknown-mistakes"]) : DEFAULT_KNOBS.unknownMistakes,
 };
 
 for (const seed of seeds) {

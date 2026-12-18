@@ -1,0 +1,13 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_83ea3b636fb04a1ea49bf226",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\": \"Receipt RCPT-0157 (₹92,432.00 on 2026-05-26) cannot be allocated to any of C21's six open invoices: solveAllocation over all of them is infeasible, and in fact every single invoice's net-of-TDS value exceeds ₹92,432.00 (smallest is INV-2026-1131, gross ₹1,71,336.00 / net ≈ ₹1,68,432.00), so this is clearly a part payment or an on-account advance, not a settlement of one or more invoices. No TDS statement rows (26AS / Form 168) exist for TAN DELD00471E in any window queried, so there is no statement evidence to single anything out. Certificates do show a deduction on 2026-05-25 of ₹8,82,200 under s.194C on amount paid ₹4,41,100.00, but that does not correspond to any open invoice here. For a human: obtain the payer's remittance advice / invoice reference for UTR SBINN52026052674438960 (narration mentions \\\"P LTD/1131\\\", possibly a reference to INV-2026-1131), and confirm with the customer whether this is a part payment to be parked as an advance rather than matched.\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_40d5e770718a468c85be7b41",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1001\",\"INV-2026-1139\"]}"
+      }
+    },
+    {
+      "id": "call_f03917eb67c64d8ab3520ca4",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-03-25\",\"toDate\":\"2026-04-20\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Only two invoices listed? Each gross 7,080,000. Receipt is 6,480,000. Hmm, 7,080,000 - 600,000 = 6,480,000. That fits one invoice each. But receipt amount 6,480,000, invoice gross 7,080,000, so TDS = 600,000. Let me solve all allocations.\n\nWait 3+ combinations — maybe invoices can be settled with tds options. Let's solve."
+}

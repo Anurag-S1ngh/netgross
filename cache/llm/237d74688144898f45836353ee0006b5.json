@@ -1,0 +1,14 @@
+{
+  "content": "Both exact-allocation attempts return **infeasible**. The receipt of ₹58,036.00 cannot fully settle any invoice or combination — every open invoice's net cash (gross − TDS) is at least ₹1,72,14,400, far above ₹58,036.00. The only nearby signal is the TDS certificate row dated 2026-09-14 (tds ₹2,35,800 on ₹1,17,900 taxable), which points to INV-2026-1406, but even with that fixed TDS the full-settlement equation fails (cash would need to be ₹1,36,76,400, not ₹58,036).",
+  "tool_calls": [
+    {
+      "id": "call_46080a4d6cf54da8a0aaaef1",
+      "type": "function",
+      "function": {
+        "name": "giveUp",
+        "arguments": "{\"reason\":\"No exact full-settlement combination exists: the ₹58,036.00 receipt is smaller than the net cash of every open invoice (smallest net is ₹1,72,14,400), so it cannot fully settle any invoice or subset (solveAllocation returns infeasible overall and for INV-2026-1406 with TDS pinned at 235,800). The TDS certificate row dated 2026-09-14 (tds ₹2,35,800 on ₹1,17,900) ties the day's TDS to INV-2026-1406, whose gross ₹1,39,122 would require cash of ₹1,36,76,400 — far more than this receipt. This looks like a part payment against INV-2026-1406 (or another invoice). A human should check the customer's payment advice/ledger and other receipts around 2026-09-14 to confirm whether this is a part payment toward INV-2026-1406 and where the remaining ₹78,72,800 balance was received.\"}"
+      }
+    }
+  ],
+  "reasoning_content": "Both infeasible. The receipt amount 5803600 cannot be matched to any full settlement. So this is a part payment, and no exact combination exists.\n\nLet me double-check that the TDS certificate actually indicates payment for INV-2026-1406, but the cash received is less. Let me compute: gross 13912200, tds 235800, so net cash should be 13676400. Receipt is 5803600. Difference = 7872800. That's another part.\n\nHmm, could the receipt 5803600 correspond to something else? Let me see 5803600 + 235800 = 6039400. Is that a taxable of something? No.\n\nActually, could there be an invoice partially settled earlier? But no partial handling in engine.\n\nGiven the rules: only call proposeMatch if statement rows + exact combination unique. Here no exact combination exists at all. So giveUp.\n\nLet me give a concise human note: candidates, what document would decide it.\n\nWhich invoices are candidates? The TDS certificate dated 2026-09-14 with tds 235800 → INV-2026-1406. But cash doesn't match full invoice. So likely a part payment against INV-2026-1406, with the remainder paid by another receipt. A human should check the payment advice/ledger for INV-2026-1406 to confirm the ₹58,036 is a part payment and whether the balance was received separately.\n\nLet me write giveUp."
+}

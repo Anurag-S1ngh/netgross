@@ -1,0 +1,14 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_e00605ca1d7d4889b59c3b5d",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\"]}"
+      }
+    }
+  ],
+  "reasoning_content": "Let me solve allocation over all open invoices. Receipt = 6514400. Which combinations of gross - tds = 6514400?\n\nLet me think. Each invoice net = gross - tds.\n\nLet me just call solveAllocation with all invoice ids."
+}

@@ -1,0 +1,22 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_2bfe2fd25ef742bc8a241f09",
+      "type": "function",
+      "function": {
+        "name": "solveAllocation",
+        "arguments": "{\"invoiceIds\":[\"INV-2026-1010\",\"INV-2026-1106\",\"INV-2026-1127\",\"INV-2026-1131\",\"INV-2026-1144\",\"INV-2026-1150\",\"INV-2026-1285\"]}"
+      }
+    },
+    {
+      "id": "call_94f13ecca86f4610af26c1e9",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-06-01\",\"toDate\":\"2026-07-10\"}"
+      }
+    }
+  ],
+  "reasoning_content": "The receipt narration mentions \"INV 1144\". Gross of INV-1144 is 44615800. Cash 24559600 + TDS would need 44615800 - 24559600 = 20056200 TDS, not a candidate. So it's likely multiple invoices or part payment.\n\nLet me solveAllocation across all open invoices to see exact combos.\n\nAlso get statement rows around 2026-06-21."
+}

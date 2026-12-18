@@ -1,0 +1,30 @@
+{
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_9b52269fb414444a9eb23ad0",
+      "type": "function",
+      "function": {
+        "name": "getStatementRows",
+        "arguments": "{\"fromDate\":\"2026-02-01\",\"toDate\":\"2026-04-30\"}"
+      }
+    },
+    {
+      "id": "call_1ad28101c418439eb4e7f79d",
+      "type": "function",
+      "function": {
+        "name": "getCertificateLines",
+        "arguments": "{}"
+      }
+    },
+    {
+      "id": "call_fe26c0a2f4604deca15067c8",
+      "type": "function",
+      "function": {
+        "name": "getEmails",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "reasoning_content": "Only 2 open invoices listed, not 9? The review says 9 open, but listOpenInvoices returns 2. Interesting. Let me check statement rows in a broader window. Receipt date 2026-03-20. TDS rows might be dated near payment. Let me widen the window."
+}
