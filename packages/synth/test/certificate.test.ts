@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { mkdir, stat, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PDFDocument } from "pdf-lib";
 import { extractText, getDocumentProxy } from "unpdf";
 import type { Paise } from "@netgross/core/money.ts";
@@ -8,8 +9,7 @@ import type { TdsCertificate } from "@netgross/core/world/types.ts";
 import { formatIndianPaise, renderCertificatePdf, rupeesInWords } from "../src/render/certificate.ts";
 import { makeRng } from "../src/rng.ts";
 
-const SAMPLE_PATH =
-  "/private/tmp/claude-501/-Users-adityasingh-Downloads-FullStack-Web-Development-Projects-hackathon/b15e25a9-eb96-4af2-a722-df43d67d178e/scratchpad/sample-form131.pdf";
+const SAMPLE_PATH = join(tmpdir(), "netgross-sample-form131.pdf");
 
 const extractPages = async (bytes: Uint8Array): Promise<string[]> => {
   // pdf.js may take ownership of the buffer it is handed, so give it a copy.
@@ -269,8 +269,7 @@ describe("renderCertificatePdf — Form 131", () => {
     expect(rawPdf).not.toContain("/ObjStm");
     expect(rawPdf).not.toContain("/XRefStm");
 
-    // Sample artifact for manual inspection
-    await mkdir(dirname(SAMPLE_PATH), { recursive: true });
+    // Sample artifact for manual inspection (OS temp dir so it works on any runner)
     await writeFile(SAMPLE_PATH, bytes);
     const written = await stat(SAMPLE_PATH);
     expect(written.size).toBe(bytes.byteLength);
