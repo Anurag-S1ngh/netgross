@@ -8,16 +8,26 @@
   ],
   "scripts": {
     "test": "bun test",
-    "check-types": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/synth && tsc --noEmit -p packages/eval",
+    "check-types": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/synth && tsc --noEmit -p packages/eval && tsc --noEmit -p apps/web",
     "eval": "bun scripts/scorecard.ts",
     "eval:run": "bun scripts/eval.ts",
     "ci:gate": "bun scripts/ci-gate.ts",
     "stress": "bun scripts/stress.ts",
     "perf": "bun scripts/perf.ts",
-    "gen": "bun scripts/gen.ts"
+    "gen": "bun scripts/gen.ts",
+    "build:demo": "bun scripts/build-demo.ts",
+    "web:dev": "bun run --cwd apps/web dev",
+    "web:build": "bun run --cwd apps/web build",
+    "web:start": "bun run --cwd apps/web start",
+    "a11y": "bun scripts/a11y.ts",
+    "mcp": "bun packages/mcp/src/server.ts",
+    "mcp:demo": "bun scripts/mcp-demo.ts",
+    "razorpay:smoke": "bun scripts/razorpay-smoke.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.9.0"
   }
 }

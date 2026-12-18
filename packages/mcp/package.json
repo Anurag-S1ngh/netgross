@@ -1,0 +1,11 @@
+{
+  "name": "@netgross/mcp",
+  "private": true,
+  "type": "module",
+  "bin": { "netgross-mcp": "./src/server.ts" },
+  "scripts": { "start": "bun src/server.ts" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "zod": "latest"
+  }
+}

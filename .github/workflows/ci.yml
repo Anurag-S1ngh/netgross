@@ -7,7 +7,7 @@ on:
 jobs:
   test-and-scorecard:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -18,11 +18,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Typecheck
-        run: bun run check-types
-
       - name: Unit tests
         run: bun test
+
+      - name: Typecheck
+        run: bun run check-types
 
       - name: Offline scorecard from the committed LLM cache
         run: bun run eval
@@ -30,5 +30,14 @@ jobs:
       - name: Scorecard reproduces byte-for-byte
         run: git diff --exit-code -- docs/scorecard.md docs/scorecard.json
 
+      - name: Demo snapshot reproduces byte-for-byte
+        run: bun run build:demo && git diff --exit-code -- apps/web/src/data/demo.json
+
       - name: Precision and recall regression gate
         run: bun run ci:gate
+
+      - name: Razorpay offline smoke
+        run: bun run razorpay:smoke
+
+      - name: Build review desk
+        run: bun run web:build
